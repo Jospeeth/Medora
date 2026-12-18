@@ -1,0 +1,32 @@
+# Registro de desarrollo
+
+- Fases 1–2. Navegación, osteología, SQLite versionado y reanudación local.
+- Fase 3A. Corazón 3D y sesiones independientes por lección.
+- Fase 3B. Tarjetas de imagen y texto, FSRS-6 y repaso de errores.
+- Fase 4. Molecular Lab con 20 láminas locales, conformación seleccionable de L-alanina, búsqueda e identificación con el motor común. Los fallos pasan a Memory Lab. La aceptación técnica se registra en [TESTING.md](TESTING.md).
+- Fase 5. Simulación esquemática del corazón izquierdo, con curvas sincronizadas, eventos valvulares, reproducción lenta y controles de frecuencia y llenado.
+- Fase 5, ECG. Derivación II esquemática de dos latidos, cursor temporal, anotaciones P/PR/QRS/ST/T y cinco ejercicios con reanudación y conexión a Memory Lab.
+- Fase 5, Clinical Lab. Primer caso ficticio de fatiga y microcitosis con tres decisiones, hallazgos progresivos, retroalimentación por alternativa y reanudación local.
+- Fase 5, Clinical Lab. Segundo caso ficticio de palpitaciones, con medición de intervalos R–R en un ECG sintético y tres decisiones diagnósticas con retroalimentación.
+- Fase 5, Clinical Lab. Tercer caso ficticio de disnea de esfuerzo con comparación de presiones durante el ciclo cardíaco, tres decisiones y reanudación local.
+- Fase 5, Clinical Lab. Cuarto caso ficticio de tamiz neonatal con comparación de fenilalanina y tirosina en Molecular Lab, tres decisiones y reanudación local.
+- Fase 5, Clinical Lab. Quinto caso ficticio de soplo continuo con orientación de los grandes vasos en 3D y diagnóstico por Doppler.
+- Fase 5, Clinical Lab. Sexto caso ficticio de fractura de cadera con exploración de la pelvis y el fémur en osteología, tres decisiones y reanudación local.
+- Fase 5, Clinical Lab. Séptimo caso ficticio de anemia macrocítica con tres decisiones y tres tarjetas que se desbloquean en Memory Lab al finalizar.
+- Fase 5, Clinical Lab. Octavo caso ficticio de taquicardia sinusal con medición R–R, comparación de la diástole a dos frecuencias y reanudación local.
+- Fase 5, Clinical Lab. Noveno caso ficticio de traumatismo torácico con comparación de esternón y costillas, orientación de los ventrículos en 3D y localización de una fractura en un informe tomográfico.
+- Fase 5, Clinical Lab. Décimo caso ficticio sobre aminoácidos ramificados, comparación molecular y repaso visual programado en Memory Lab.
+- Fase 5, Clinical Lab. Undécimo caso ficticio de conducción AV con medición del PR en dos latidos y un mazo con un trazado reutilizado en Memory Lab.
+- Fase 5, Clinical Lab. Duodécimo caso ficticio de disnea y fracción de eyección reducida, con comparación del volumen ventricular y tarjetas de repaso programado.
+- Fase 5, Clinical Lab. Decimotercer caso ficticio de comunicación interauricular, con comparación de aurículas en 3D, decisiones diagnósticas y tarjeta anatómica en Memory Lab.
+- Fase 5, Clinical Lab. Decimocuarto caso ficticio de dolor de hombro con lámina de osteología, interpretación radiográfica y tarjeta visual de repaso.
+- Fase 5, Clinical Lab. Decimoquinto caso ficticio de conducción AV 2:1 con ECG, comparación del gasto cardíaco y repaso de ambas vistas en Memory Lab.
+- Fase 5, Clinical Lab. Decimosexto caso ficticio sobre presión diferencial entre extremidades, cambios costales y localización aórtica, con dos tarjetas visuales en Memory Lab.
+- Fase 5, Clinical Lab. Decimoséptimo caso ficticio sobre hiperpotasemia y acidosis tubular renal, con ECG interactivo, comparación molecular y tres tarjetas de repaso FSRS.
+- Fase 5, Clinical Lab. Decimoctavo caso ficticio sobre enfermedad de Graves, con comparación molecular, simulación del gasto cardíaco y tres tarjetas de repaso FSRS.
+- Fase 5, Clinical Lab. Decimonoveno caso ficticio sobre embolia pulmonar y homocistinuria clásica, con grandes vasos en 3D, comparación de aminoácidos azufrados y tarjetas FSRS.
+- Fase 5, Clinical Lab. Vigésimo caso ficticio sobre osteogénesis imperfecta, con identificación del fémur proximal, comparación de glicina y alanina y tres tarjetas FSRS.
+- Fase 5, Clinical Lab. Vigésimo primer caso ficticio sobre bloqueo de rama derecha, con comparación de ECG V1 y V6, exploración de los ventrículos en 3D y tres tarjetas FSRS.
+- Fase 5, Clinical Lab. Vigésimo segundo caso ficticio de osteomalacia, con comparación del QT, localización pélvica de pseudofracturas y tres tarjetas FSRS.
+- Fase 5, Clinical Lab. Caso 23 de taponamiento cardíaco con comparación del llenado ventricular, cavidades 3D y tres tarjetas FSRS.
+- Fase 5, Clinical Lab. Caso 24 de trauma pélvico y choque hemorrágico, con identificación de la sínfisis púbica, comparación del gasto cardíaco y tres tarjetas FSRS.

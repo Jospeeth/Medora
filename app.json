@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Medora",
+    "slug": "medora",
+    "version": "0.1.0",
+    "scheme": "medora",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["ios"],
+    "ios": { "bundleIdentifier": "app.medora.prototype", "supportsTablet": false },
+    "plugins": ["expo-router", "expo-sqlite"]
+  }
+}

@@ -1,0 +1,10 @@
+# Matriz de funcionalidades
+
+| Área | Disponible | Pendiente |
+|---|---|---|
+| Anatomía | Osteología 2D, corazón 3D y ejercicios | Más sistemas y regiones |
+| Bioquímica | 20 aminoácidos con fórmula 2D, consulta por nombre o código, L-alanina 3D e identificación | Más conformaciones y rutas metabólicas |
+| Estudio | Retroalimentación, sesiones reanudables por lección y XP | Dominio por objetivos, simulacros y misiones |
+| Memoria | Catálogo inicial de tarjetas, FSRS y errores registrados | Creación de tarjetas y nuevos mazos |
+| Simulación y clínica | Ciclo cardíaco izquierdo y ECG esquemático con cursor y práctica, y casos ficticios de anemia ferropénica, palpitaciones con ECG, disnea de esfuerzo con simulación del ciclo cardíaco, tamiz neonatal con Molecular Lab, soplo continuo con anatomía 3D, fractura de cadera con osteología, anemia macrocítica con tarjetas FSRS, taquicardia sinusal con ECG y ciclo cardíaco, fractura esternal con anatomía 3D y osteología, aminoácidos ramificados con Molecular Lab y Memory Lab, bloqueo AV con ECG y Memory Lab, insuficiencia cardíaca con ciclo cardíaco y Memory Lab, comunicación interauricular con anatomía 3D y Memory Lab, fractura humeral con osteología y Memory Lab, conducción AV 2:1 con ECG, ciclo cardíaco y Memory Lab y coartación aórtica con anatomía 3D, osteología y Memory Lab. El caso de hiperpotasemia combina ECG, comparación de aminoácidos y tarjetas FSRS. El caso de Graves combina Molecular Lab, ciclo cardíaco y tarjetas FSRS. El caso de homocistinuria vincula Molecular Lab, anatomía 3D y Memory Lab. El caso de fragilidad ósea combina Molecular Lab, osteología y tarjetas FSRS. El caso de bloqueo de rama derecha combina ECG V1/V6, ventrículos en 3D y Memory Lab. El caso de osteomalacia combina QT interactivo, osteología pélvica y Memory Lab. El caso de taponamiento combina llenado ventricular, anatomía 3D y Memory Lab. El caso de trauma pélvico combina osteología, ciclo cardíaco y Memory Lab. | Más ritmos, nuevos simuladores y casos clínicos |
+| Localización | Interfaz y catálogo ES/EN, modo claro y oscuro | Pruebas completas con VoiceOver y texto ampliado |
