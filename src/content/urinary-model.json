@@ -1,0 +1,8 @@
+[
+  {"id":"right-kidney","en":"Right kidney","es":"Riñón derecho","parts":["FJ3147"]},
+  {"id":"left-kidney","en":"Left kidney","es":"Riñón izquierdo","parts":["FJ3145"]},
+  {"id":"right-ureter","en":"Right ureter and collecting system","es":"Uréter derecho y sistema colector","parts":["FJ3146"]},
+  {"id":"left-ureter","en":"Left ureter and collecting system","es":"Uréter izquierdo y sistema colector","parts":["FJ3144"]},
+  {"id":"bladder","en":"Urinary bladder","es":"Vejiga urinaria","parts":["FJ3149"]},
+  {"id":"urethra","en":"Urethra","es":"Uretra","parts":["FJ3148"]}
+]

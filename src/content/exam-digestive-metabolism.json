@@ -1,0 +1,331 @@
+{
+  "id": "digestive-metabolism-exam",
+  "version": 1,
+  "title": {
+    "en": "Digestive physiology and metabolism mock exam",
+    "es": "Simulacro de fisiología digestiva y metabolismo"
+  },
+  "specialty": "digestive-physiology-and-metabolism",
+  "simulated": false,
+  "status": "PENDING_MEDICAL_REVIEW",
+  "sourceUrls": [
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-5-metabolic-states-of-the-body"
+  ],
+  "origin": "Original bilingual questions based on cited OpenStax sections.",
+  "start": "duodenal-secretin",
+  "activities": [
+    {
+      "id": "duodenal-secretin",
+      "kind": "choice",
+      "prompt": {
+        "en": "Acidic chyme enters the duodenum. Which hormone stimulates pancreatic duct cells to release bicarbonate?",
+        "es": "El quimo ácido entra en el duodeno. ¿Qué hormona estimula a las células de los conductos pancreáticos para que liberen bicarbonato?"
+      },
+      "correct": "secretin",
+      "choices": [
+        {
+          "id": "cck",
+          "label": {
+            "en": "Cholecystokinin (CCK)",
+            "es": "Colecistocinina (CCK)"
+          }
+        },
+        {
+          "id": "secretin",
+          "label": {
+            "en": "Secretin",
+            "es": "Secretina"
+          }
+        },
+        {
+          "id": "insulin",
+          "label": {
+            "en": "Insulin",
+            "es": "Insulina"
+          }
+        }
+      ],
+      "feedback": {
+        "cck": {
+          "en": "CCK mainly stimulates pancreatic acinar cells to release digestive enzymes.",
+          "es": "La CCK estimula principalmente a las células acinares pancreáticas para que liberen enzimas digestivas."
+        },
+        "secretin": {
+          "en": "Acid in the duodenum triggers secretin release. Secretin promotes bicarbonate secretion, which buffers the acid.",
+          "es": "El ácido en el duodeno provoca la liberación de secretina. Esta promueve la secreción de bicarbonato, que amortigua la acidez."
+        },
+        "insulin": {
+          "en": "Insulin helps regulate blood glucose. Secretin is the signal that stimulates ductal bicarbonate secretion in response to acid.",
+          "es": "La insulina ayuda a regular la glucemia. La secretina estimula la secreción de bicarbonato en los conductos en respuesta al ácido."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+      "explanation": {
+        "en": "Acid in the duodenum triggers secretin release. Secretin promotes bicarbonate secretion, which buffers the acid.",
+        "es": "El ácido en el duodeno provoca la liberación de secretina. Esta promueve la secreción de bicarbonato, que amortigua la acidez."
+      },
+      "next": "bile-emulsification"
+    },
+    {
+      "id": "bile-emulsification",
+      "kind": "choice",
+      "prompt": {
+        "en": "How do bile salts help pancreatic lipase digest dietary triglycerides?",
+        "es": "¿Cómo ayudan las sales biliares a la lipasa pancreática a digerir los triglicéridos de la dieta?"
+      },
+      "correct": "smaller-droplets",
+      "choices": [
+        {
+          "id": "smaller-droplets",
+          "label": {
+            "en": "They disperse fat into smaller droplets.",
+            "es": "Dispersan la grasa en gotas más pequeñas."
+          }
+        },
+        {
+          "id": "hydrolysis",
+          "label": {
+            "en": "They hydrolyze triglycerides directly.",
+            "es": "Hidrolizan directamente los triglicéridos."
+          }
+        },
+        {
+          "id": "protease-activation",
+          "label": {
+            "en": "They activate trypsinogen.",
+            "es": "Activan el tripsinógeno."
+          }
+        }
+      ],
+      "feedback": {
+        "smaller-droplets": {
+          "en": "Smaller droplets provide more surface area for lipase to act on.",
+          "es": "Las gotas pequeñas ofrecen más superficie para la acción de la lipasa."
+        },
+        "hydrolysis": {
+          "en": "Pancreatic lipase hydrolyzes triglycerides. Bile salts help expose the fat to the enzyme.",
+          "es": "La lipasa pancreática hidroliza los triglicéridos. Las sales biliares ayudan a exponer la grasa a la enzima."
+        },
+        "protease-activation": {
+          "en": "Enteropeptidase initiates trypsinogen activation for protein digestion. Bile salts aid fat digestion by emulsifying droplets.",
+          "es": "La enteropeptidasa inicia la activación del tripsinógeno para la digestión de proteínas. Las sales biliares ayudan a digerir la grasa al emulsionar las gotas."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+      "explanation": {
+        "en": "Smaller droplets provide more surface area for lipase to act on.",
+        "es": "Las gotas pequeñas ofrecen más superficie para la acción de la lipasa."
+      },
+      "next": "chylomicron-route"
+    },
+    {
+      "id": "chylomicron-route",
+      "kind": "choice",
+      "prompt": {
+        "en": "After enterocytes package dietary long-chain lipids into chylomicrons, where do those particles enter first?",
+        "es": "Después de que los enterocitos empaquetan los lípidos de cadena larga de la dieta en quilomicrones, ¿en qué vasos entran primero estas partículas?"
+      },
+      "correct": "lacteals",
+      "choices": [
+        {
+          "id": "portal-blood",
+          "label": {
+            "en": "Blood capillaries of the villi",
+            "es": "Capilares sanguíneos de las vellosidades"
+          }
+        },
+        {
+          "id": "hepatic-artery",
+          "label": {
+            "en": "The hepatic artery",
+            "es": "La arteria hepática"
+          }
+        },
+        {
+          "id": "lacteals",
+          "label": {
+            "en": "Lymphatic capillaries of the villi (lacteals)",
+            "es": "Capilares linfáticos de las vellosidades (vasos quilíferos)"
+          }
+        }
+      ],
+      "feedback": {
+        "portal-blood": {
+          "en": "Glucose and amino acids take this route. Chylomicrons enter lymphatic capillaries.",
+          "es": "La glucosa y los aminoácidos siguen esta vía. Los quilomicrones entran en los capilares linfáticos."
+        },
+        "hepatic-artery": {
+          "en": "The hepatic artery supplies blood to the liver. Chylomicrons leave the villus through lymphatic capillaries.",
+          "es": "La arteria hepática lleva sangre al hígado. Los quilomicrones salen de la vellosidad por los capilares linfáticos."
+        },
+        "lacteals": {
+          "en": "Chylomicrons enter lacteals and travel through lymph before reaching the bloodstream.",
+          "es": "Los quilomicrones entran en los vasos quilíferos y viajan por la linfa antes de llegar a la sangre."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look",
+      "explanation": {
+        "en": "Chylomicrons enter lacteals and travel through lymph before reaching the bloodstream.",
+        "es": "Los quilomicrones entran en los vasos quilíferos y viajan por la linfa antes de llegar a la sangre."
+      },
+      "next": "glucose-portal-route"
+    },
+    {
+      "id": "glucose-portal-route",
+      "kind": "choice",
+      "prompt": {
+        "en": "After glucose leaves an enterocyte and enters a villus blood capillary, which route takes it to the liver?",
+        "es": "Una vez que la glucosa sale del enterocito y entra en un capilar sanguíneo de la vellosidad, ¿qué vía la lleva al hígado?"
+      },
+      "correct": "portal-vein",
+      "choices": [
+        {
+          "id": "thoracic-duct",
+          "label": {
+            "en": "The thoracic duct",
+            "es": "El conducto torácico"
+          }
+        },
+        {
+          "id": "portal-vein",
+          "label": {
+            "en": "The hepatic portal vein",
+            "es": "La vena porta hepática"
+          }
+        },
+        {
+          "id": "hepatic-veins",
+          "label": {
+            "en": "The hepatic veins",
+            "es": "Las venas hepáticas"
+          }
+        }
+      ],
+      "feedback": {
+        "thoracic-duct": {
+          "en": "The thoracic duct carries lymph, including newly absorbed chylomicrons. Glucose travels from the intestine to the liver in portal blood.",
+          "es": "El conducto torácico transporta linfa, que puede llevar quilomicrones recién absorbidos. La glucosa llega del intestino al hígado en la sangre portal."
+        },
+        "portal-vein": {
+          "en": "Blood from the intestinal capillaries drains into the portal circulation, carrying absorbed glucose to the liver.",
+          "es": "La sangre de los capilares intestinales drena a la circulación portal y lleva la glucosa absorbida al hígado."
+        },
+        "hepatic-veins": {
+          "en": "The hepatic veins drain blood from the liver. Intestinal venous blood reaches the liver through the portal vein.",
+          "es": "Las venas hepáticas drenan sangre del hígado. La sangre venosa intestinal llega al hígado por la vena porta."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look",
+      "explanation": {
+        "en": "Blood from the intestinal capillaries drains into the portal circulation, carrying absorbed glucose to the liver.",
+        "es": "La sangre de los capilares intestinales drena a la circulación portal y lleva la glucosa absorbida al hígado."
+      },
+      "next": "fed-glycogen"
+    },
+    {
+      "id": "fed-glycogen",
+      "kind": "choice",
+      "prompt": {
+        "en": "After a carbohydrate-rich meal, which process does insulin favor in the liver and skeletal muscle?",
+        "es": "Después de una comida rica en carbohidratos, ¿qué proceso favorece la insulina en el hígado y el músculo esquelético?"
+      },
+      "correct": "glycogen-synthesis",
+      "choices": [
+        {
+          "id": "glycogen-breakdown",
+          "label": {
+            "en": "Breakdown of glycogen",
+            "es": "Degradación del glucógeno"
+          }
+        },
+        {
+          "id": "ketone-production",
+          "label": {
+            "en": "Increased ketone production",
+            "es": "Aumento de la producción de cuerpos cetónicos"
+          }
+        },
+        {
+          "id": "glycogen-synthesis",
+          "label": {
+            "en": "Synthesis of glycogen from glucose",
+            "es": "Síntesis de glucógeno a partir de glucosa"
+          }
+        }
+      ],
+      "feedback": {
+        "glycogen-breakdown": {
+          "en": "Glycogen breakdown mobilizes an existing reserve. After the meal, insulin favors building that reserve.",
+          "es": "La degradación del glucógeno moviliza una reserva existente. Después de comer, la insulina favorece que se acumule esa reserva."
+        },
+        "ketone-production": {
+          "en": "Ketone production increases during prolonged fasting. After eating, insulin promotes storage of absorbed nutrients.",
+          "es": "La producción de cuerpos cetónicos aumenta durante el ayuno prolongado. Después de comer, la insulina favorece el almacenamiento de los nutrientes absorbidos."
+        },
+        "glycogen-synthesis": {
+          "en": "Insulin promotes glycogen synthesis in the liver and skeletal muscle during the absorptive state.",
+          "es": "La insulina favorece la síntesis de glucógeno en el hígado y el músculo esquelético durante el estado de absorción."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-5-metabolic-states-of-the-body",
+      "explanation": {
+        "en": "Insulin promotes glycogen synthesis in the liver and skeletal muscle during the absorptive state.",
+        "es": "La insulina favorece la síntesis de glucógeno en el hígado y el músculo esquelético durante el estado de absorción."
+      },
+      "next": "fasting-hepatic-glycogen"
+    },
+    {
+      "id": "fasting-hepatic-glycogen",
+      "kind": "choice",
+      "prompt": {
+        "en": "In early fasting, which response to glucagon helps the liver maintain blood glucose using its glycogen stores?",
+        "es": "Al inicio del ayuno, ¿qué respuesta al glucagón ayuda al hígado a mantener la glucemia usando sus reservas de glucógeno?"
+      },
+      "correct": "hepatic-glycogenolysis",
+      "choices": [
+        {
+          "id": "hepatic-glycogenolysis",
+          "label": {
+            "en": "Break down glycogen and release glucose into blood.",
+            "es": "Degradar glucógeno y liberar glucosa a la sangre."
+          }
+        },
+        {
+          "id": "hepatic-glycogen-storage",
+          "label": {
+            "en": "Store additional glucose as glycogen.",
+            "es": "Almacenar más glucosa como glucógeno."
+          }
+        },
+        {
+          "id": "muscle-export",
+          "label": {
+            "en": "Direct skeletal muscle to export free glucose.",
+            "es": "Inducir al músculo esquelético a exportar glucosa libre."
+          }
+        }
+      ],
+      "feedback": {
+        "hepatic-glycogenolysis": {
+          "en": "Glucagon stimulates hepatic glycogen breakdown, making glucose available for release into blood.",
+          "es": "El glucagón estimula la degradación del glucógeno hepático y permite liberar glucosa a la sangre."
+        },
+        "hepatic-glycogen-storage": {
+          "en": "Storing more glycogen uses glucose. During fasting, glucagon favors drawing on the stored reserve.",
+          "es": "Almacenar más glucógeno consume glucosa. Durante el ayuno, el glucagón favorece el uso de esa reserva."
+        },
+        "muscle-export": {
+          "en": "The liver is the target in this response. It mobilizes its own glycogen to supply glucose to other tissues.",
+          "es": "En esta respuesta, el órgano diana es el hígado. Este moviliza su propio glucógeno para aportar glucosa a otros tejidos."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-5-metabolic-states-of-the-body",
+      "explanation": {
+        "en": "Glucagon stimulates hepatic glycogen breakdown, making glucose available for release into blood.",
+        "es": "El glucagón estimula la degradación del glucógeno hepático y permite liberar glucosa a la sangre."
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { heartLesson } from '@/content/lessons';
 import { useStudy } from '@/core/study-store';
 import { HeartViewer } from '@/features/study/heart/heart-viewer';
-import { Card, Row, Type } from '@/shared/ui';
+import { Card, Type } from '@/shared/ui';
 
 const atria = [
   { id: 'left-atrium', name: { es: 'Aurícula izquierda', en: 'Left atrium' },
@@ -29,9 +29,10 @@ export function ClinicalAtria() {
     <Type variant="small" tone="muted">{es
       ? 'El modelo muestra la anatomía de referencia. El defecto se describe en el informe Doppler.'
       : 'The model shows reference anatomy. The defect is described in the Doppler report.'}</Type>
-    {atria.map(chamber => <Row key={chamber.id} title={chamber.name[locale]} selected={chamber.id === selected.id}
-      onPress={() => setSelected(chamber)} testID={`clinical-atrium-${chamber.id}`} />)}
-    <AtrialHeartReference target={selected.id} />
+    <HeartViewer initiallyIsolated target={selected.id}
+      structures={atria.map(item => ({ id: item.id, ...item.name, description: item.detail }))}
+      onSelect={id => { const item = atria.find(value => value.id === id); if (item) setSelected(item); }} />
+    <Type variant="small" tone="muted">{heartLesson.attribution}</Type>
     <Type testID="clinical-atrium-description">{selected.detail[locale]}</Type>
   </Card>;
 }

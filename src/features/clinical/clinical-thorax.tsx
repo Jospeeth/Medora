@@ -50,9 +50,9 @@ export function ClinicalRetrosternalHeart() {
     <Type variant="small" tone="muted">{es
       ? 'Explora la cavidad aislada. Puedes volver al corazón completo para orientarla.'
       : 'Explore the isolated cavity. Switch to the whole heart to orient it.'}</Type>
-    {ventricles.map(chamber => <Row key={chamber.id} title={chamber.name[locale]} selected={chamber.id === selected.id}
-      onPress={() => setSelected(chamber)} testID={`clinical-thorax-${chamber.id}`} />)}
-    <HeartViewer compact initiallyIsolated target={selected.id} />
+    <HeartViewer initiallyIsolated target={selected.id}
+      structures={ventricles.map(item => ({ id: item.id, ...item.name, description: item.position }))}
+      onSelect={id => { const item = ventricles.find(value => value.id === id); if (item) setSelected(item); }} />
     <Type testID="clinical-thorax-heart-description">{selected.position[locale]}</Type>
     <Type variant="small" tone="muted">{heartLesson.attribution}</Type>
   </Card>;

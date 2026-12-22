@@ -1,0 +1,440 @@
+[
+  {
+    "id": "phase-6a-foundations",
+    "version": 1,
+    "title": {
+      "en": "Levels of organization and tissues",
+      "es": "Niveles de organización y tejidos"
+    },
+    "specialty": "anatomy",
+    "simulated": false,
+    "status": "PENDING_MEDICAL_REVIEW",
+    "sourceUrls": [
+      "https://ecampusontario.pressbooks.pub/medicalterminology/chapter/overview-of-human-anatomy-and-physiology/",
+      "https://bio.libretexts.org/Workbench/Human_Physiology:_A_Students_Open_Path_to_Understanding_the_Body/03:_Cells_Tissues_and_the_Architecture_of_Life/3.04:_Tissues_of_the_Body"
+    ],
+    "origin": "Original bilingual practice questions with cited anatomy references.",
+    "attribution": "References: Kimberlee Carter and Marie Rutherford, Building a Medical Terminology Foundation (2020), CC BY 4.0; based on Betts et al. (2013). Tissue reference: Biology LibreTexts, Tissues of the Body, CC BY.",
+    "start": "levels",
+    "activities": [
+      {
+        "id": "levels",
+        "kind": "choice",
+        "prompt": {
+          "en": "At which level do several tissue types form the heart?",
+          "es": "¿En qué nivel se combinan varios tipos de tejido para formar el corazón?"
+        },
+        "context": {
+          "en": "From simplest to most complex: chemical, cellular, tissue, organ, organ system, organism. Molecules are at the chemical level. A cell is the basic living unit.",
+          "es": "De menor a mayor complejidad: nivel químico, celular, tisular, de órgano, de sistema de órganos y de organismo. Las moléculas pertenecen al nivel químico. La célula es la unidad viva básica."
+        },
+        "choices": [
+          {
+            "id": "tissue",
+            "label": {
+              "en": "Tissue",
+              "es": "Tejido"
+            }
+          },
+          {
+            "id": "organ",
+            "label": {
+              "en": "Organ",
+              "es": "Órgano"
+            }
+          },
+          {
+            "id": "organ-system",
+            "label": {
+              "en": "Organ system",
+              "es": "Sistema de órganos"
+            }
+          }
+        ],
+        "correct": "organ",
+        "explanation": {
+          "en": "The heart is an organ formed from several tissue types. It works with blood vessels as part of the cardiovascular system.",
+          "es": "El corazón es un órgano formado por varios tipos de tejido. Junto con los vasos sanguíneos forma parte del sistema cardiovascular."
+        },
+        "next": "tissue-types"
+      },
+      {
+        "id": "tissue-types",
+        "kind": "matching",
+        "prompt": {
+          "en": "Match each tissue type to one of its functions.",
+          "es": "Relaciona cada tipo de tejido con una de sus funciones."
+        },
+        "context": {
+          "en": "An organ can contain several tissue types, each contributing to its function.",
+          "es": "Un órgano puede contener varios tipos de tejido que contribuyen a su función."
+        },
+        "items": [
+          {
+            "id": "epithelial",
+            "label": {
+              "en": "Epithelial",
+              "es": "Epitelial"
+            }
+          },
+          {
+            "id": "connective",
+            "label": {
+              "en": "Connective",
+              "es": "Conectivo"
+            }
+          },
+          {
+            "id": "muscle",
+            "label": {
+              "en": "Muscle",
+              "es": "Muscular"
+            }
+          },
+          {
+            "id": "nervous",
+            "label": {
+              "en": "Nervous",
+              "es": "Nervioso"
+            }
+          }
+        ],
+        "targets": [
+          {
+            "id": "signals",
+            "label": {
+              "en": "Transmits signals",
+              "es": "Transmite señales"
+            }
+          },
+          {
+            "id": "lining",
+            "label": {
+              "en": "Lines surfaces",
+              "es": "Reviste superficies"
+            }
+          },
+          {
+            "id": "force",
+            "label": {
+              "en": "Contracts to produce force",
+              "es": "Se contrae para producir fuerza"
+            }
+          },
+          {
+            "id": "support",
+            "label": {
+              "en": "Supports and connects structures",
+              "es": "Sostiene y une estructuras"
+            }
+          }
+        ],
+        "pairs": {
+          "epithelial": "lining",
+          "connective": "support",
+          "muscle": "force",
+          "nervous": "signals"
+        },
+        "explanation": {
+          "en": "Epithelial tissue lines surfaces, connective tissue supports, muscle tissue contracts, and nervous tissue transmits signals.",
+          "es": "El tejido epitelial reviste superficies, el conectivo aporta sostén, el muscular se contrae y el nervioso transmite señales."
+        },
+        "next": "system-recall"
+      },
+      {
+        "id": "system-recall",
+        "kind": "flashcard",
+        "prompt": {
+          "en": "What makes an organ system?",
+          "es": "¿Qué forma un sistema de órganos?"
+        },
+        "back": {
+          "en": "Organs that work together to perform major body functions, such as the heart and blood vessels in circulation.",
+          "es": "Órganos que cooperan para realizar funciones del cuerpo, como el corazón y los vasos sanguíneos en la circulación."
+        }
+      }
+    ]
+  },
+  {
+    "id": "phase-6a-regions",
+    "version": 1,
+    "title": {
+      "en": "Body regions",
+      "es": "Regiones del cuerpo"
+    },
+    "specialty": "anatomy",
+    "simulated": false,
+    "status": "PENDING_MEDICAL_REVIEW",
+    "sourceUrls": [
+      "https://ecampusontario.pressbooks.pub/medicalterminology/chapter/overview-of-human-anatomy-and-physiology/"
+    ],
+    "origin": "Original bilingual practice questions with cited anatomy references.",
+    "attribution": "References: Kimberlee Carter and Marie Rutherford, Building a Medical Terminology Foundation (2020), CC BY 4.0; based on Betts et al. (2013).",
+    "start": "cervical-region",
+    "activities": [
+      {
+        "id": "cervical-region",
+        "kind": "choice",
+        "prompt": {
+          "en": "Which region connects the head to the trunk?",
+          "es": "¿Qué región conecta la cabeza con el tronco?"
+        },
+        "context": {
+          "en": "The main landmarks are the head, neck, trunk, upper limbs, and lower limbs. The trunk includes the chest, abdomen, and pelvis.",
+          "es": "Los puntos de referencia principales son la cabeza, el cuello, el tronco y las extremidades superiores e inferiores. El tronco comprende tórax, abdomen y pelvis."
+        },
+        "choices": [
+          {
+            "id": "femoral",
+            "label": {
+              "en": "Femoral",
+              "es": "Femoral"
+            }
+          },
+          {
+            "id": "brachial",
+            "label": {
+              "en": "Brachial",
+              "es": "Braquial"
+            }
+          },
+          {
+            "id": "cervical",
+            "label": {
+              "en": "Cervical",
+              "es": "Cervical"
+            }
+          }
+        ],
+        "correct": "cervical",
+        "explanation": {
+          "en": "The cervical region is the neck. The brachial region is the upper arm, and the femoral region is the thigh.",
+          "es": "La región cervical corresponde al cuello. La región braquial corresponde al brazo y la región femoral, al muslo."
+        },
+        "next": "limb-regions"
+      },
+      {
+        "id": "limb-regions",
+        "kind": "matching",
+        "prompt": {
+          "en": "Match each regional term to its location.",
+          "es": "Relaciona cada término regional con su ubicación."
+        },
+        "context": {
+          "en": "Use standard anatomical position as your reference: upright, facing forward, with palms facing forward.",
+          "es": "Usa la posición anatómica de referencia: de pie, con la mirada y las palmas hacia delante."
+        },
+        "items": [
+          {
+            "id": "brachial",
+            "label": {
+              "en": "Brachial",
+              "es": "Braquial"
+            }
+          },
+          {
+            "id": "femoral",
+            "label": {
+              "en": "Femoral",
+              "es": "Femoral"
+            }
+          },
+          {
+            "id": "thoracic",
+            "label": {
+              "en": "Thoracic",
+              "es": "Torácica"
+            }
+          }
+        ],
+        "targets": [
+          {
+            "id": "chest",
+            "label": {
+              "en": "Chest",
+              "es": "Pecho"
+            }
+          },
+          {
+            "id": "thigh",
+            "label": {
+              "en": "Thigh",
+              "es": "Muslo"
+            }
+          },
+          {
+            "id": "upper-arm",
+            "label": {
+              "en": "Upper arm",
+              "es": "Brazo"
+            }
+          }
+        ],
+        "pairs": {
+          "brachial": "upper-arm",
+          "femoral": "thigh",
+          "thoracic": "chest"
+        },
+        "explanation": {
+          "en": "The brachial region is in the upper limb, the femoral region is in the lower limb, and the thoracic region is in the trunk.",
+          "es": "La región braquial está en la extremidad superior, la femoral en la extremidad inferior y la torácica en el tronco."
+        }
+      }
+    ]
+  },
+  {
+    "id": "phase-6a-cavities",
+    "version": 1,
+    "title": {
+      "en": "Dorsal and ventral body cavities",
+      "es": "Cavidades corporales dorsal y ventral"
+    },
+    "specialty": "anatomy",
+    "simulated": false,
+    "status": "PENDING_MEDICAL_REVIEW",
+    "sourceUrls": [
+      "https://ecampusontario.pressbooks.pub/medicalterminology/chapter/overview-of-human-anatomy-and-physiology/"
+    ],
+    "origin": "Original bilingual practice questions with cited anatomy references.",
+    "attribution": "References: Kimberlee Carter and Marie Rutherford, Building a Medical Terminology Foundation (2020), CC BY 4.0; based on Betts et al. (2013).",
+    "start": "diaphragm",
+    "activities": [
+      {
+        "id": "diaphragm",
+        "kind": "choice",
+        "prompt": {
+          "en": "What separates the thoracic and abdominopelvic cavities?",
+          "es": "¿Qué separa las cavidades torácica y abdominopélvica?"
+        },
+        "context": {
+          "en": "The dorsal cavity comprises the cranial and vertebral cavities. The ventral cavity comprises the thoracic and abdominopelvic cavities.",
+          "es": "La cavidad dorsal comprende las cavidades craneal y vertebral. La cavidad ventral comprende las cavidades torácica y abdominopélvica."
+        },
+        "choices": [
+          {
+            "id": "sternum",
+            "label": {
+              "en": "Sternum",
+              "es": "Esternón"
+            }
+          },
+          {
+            "id": "diaphragm",
+            "label": {
+              "en": "Diaphragm",
+              "es": "Diafragma"
+            }
+          },
+          {
+            "id": "spine",
+            "label": {
+              "en": "Vertebral column",
+              "es": "Columna vertebral"
+            }
+          }
+        ],
+        "correct": "diaphragm",
+        "explanation": {
+          "en": "The diaphragm forms the lower boundary of the thoracic cavity. The abdominopelvic cavity lies below it.",
+          "es": "El diafragma forma el límite inferior de la cavidad torácica. La cavidad abdominopélvica se encuentra debajo."
+        },
+        "next": "cavity-contents"
+      },
+      {
+        "id": "cavity-contents",
+        "kind": "matching",
+        "prompt": {
+          "en": "Match each structure with the cavity that contains it.",
+          "es": "Relaciona cada estructura con la cavidad que la contiene."
+        },
+        "context": {
+          "en": "The abdominal and pelvic portions of the abdominopelvic cavity are continuous.",
+          "es": "Las porciones abdominal y pélvica de la cavidad abdominopélvica se continúan entre sí."
+        },
+        "items": [
+          {
+            "id": "brain",
+            "label": {
+              "en": "Brain",
+              "es": "Encéfalo"
+            }
+          },
+          {
+            "id": "cord",
+            "label": {
+              "en": "Spinal cord",
+              "es": "Médula espinal"
+            }
+          },
+          {
+            "id": "lungs",
+            "label": {
+              "en": "Lungs",
+              "es": "Pulmones"
+            }
+          },
+          {
+            "id": "bladder",
+            "label": {
+              "en": "Urinary bladder",
+              "es": "Vejiga urinaria"
+            }
+          }
+        ],
+        "targets": [
+          {
+            "id": "thoracic",
+            "label": {
+              "en": "Thoracic",
+              "es": "Torácica"
+            }
+          },
+          {
+            "id": "pelvic",
+            "label": {
+              "en": "Pelvic",
+              "es": "Pélvica"
+            }
+          },
+          {
+            "id": "cranial",
+            "label": {
+              "en": "Cranial",
+              "es": "Craneal"
+            }
+          },
+          {
+            "id": "vertebral",
+            "label": {
+              "en": "Vertebral",
+              "es": "Vertebral"
+            }
+          }
+        ],
+        "pairs": {
+          "brain": "cranial",
+          "cord": "vertebral",
+          "lungs": "thoracic",
+          "bladder": "pelvic"
+        },
+        "explanation": {
+          "en": "The brain and spinal cord occupy the cranial and vertebral cavities. The lungs are in the thorax and the bladder is in the pelvis.",
+          "es": "El encéfalo y la médula espinal ocupan las cavidades craneal y vertebral. Los pulmones están en el tórax y la vejiga en la pelvis."
+        },
+        "next": "cavities-recall"
+      },
+      {
+        "id": "cavities-recall",
+        "kind": "flashcard",
+        "prompt": {
+          "en": "Which two cavities make up the dorsal cavity?",
+          "es": "¿Qué dos cavidades forman la cavidad dorsal?"
+        },
+        "back": {
+          "en": "The cranial cavity houses the brain. The vertebral cavity houses the spinal cord.",
+          "es": "La cavidad craneal aloja el encéfalo. La cavidad vertebral aloja la médula espinal."
+        }
+      }
+    ]
+  }
+]

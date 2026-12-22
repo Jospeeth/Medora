@@ -1,0 +1,14 @@
+[
+  {"id":"left-hemisphere","en":"Left cerebral hemisphere","es":"Hemisferio cerebral izquierdo","parts":["FJ1732","FJ1739","FJ1744","FJ1746","FJ1748","FJ1750","FJ1758","FJ1759","FJ1783","FJ1785","FJ1787","FJ1789","FJ1791","FJ1797","FJ1800","FJ1833","FJ1835","FJ1841"]},
+  {"id":"right-hemisphere","en":"Right cerebral hemisphere","es":"Hemisferio cerebral derecho","parts":["FJ1733","FJ1740","FJ1745","FJ1747","FJ1749","FJ1751","FJ1784","FJ1786","FJ1788","FJ1790","FJ1792","FJ1798","FJ1801","FJ1806","FJ1807","FJ1834","FJ1836","FJ1842"]},
+  {"id":"diencephalon","en":"Diencephalic structures","es":"Estructuras del diencéfalo","parts":["FJ1743","FJ1760","FJ1780","FJ1795","FJ1808","FJ1828"]},
+  {"id":"cerebellum","en":"Cerebellum","es":"Cerebelo","parts":["FJ1781","FJ1830"]},
+  {"id":"midbrain","en":"Midbrain","es":"Mesencéfalo","parts":["FJ1762","FJ1770","FJ1779","FJ1810","FJ1817","FJ1826"]},
+  {"id":"pons","en":"Pons","es":"Puente","parts":["FJ1775","FJ1822"]},
+  {"id":"medulla","en":"Medulla oblongata","es":"Bulbo raquídeo","parts":["FJ1769","FJ1831"]},
+  {"id":"ventricles","en":"Brain ventricles and aqueduct","es":"Ventrículos encefálicos y acueducto","parts":["FJ1730","FJ1731","FJ1738","FJ1767","FJ1814"]},
+  {"id":"cord-cervical","en":"Cervical spinal cord","es":"Médula cervical","segments":8},
+  {"id":"cord-thoracic","en":"Thoracic spinal cord","es":"Médula torácica","segments":12},
+  {"id":"cord-lumbar","en":"Lumbar spinal cord","es":"Médula lumbar","segments":5},
+  {"id":"cord-sacral","en":"Sacral spinal cord and conus","es":"Médula sacra y cono medular","segments":5}
+]

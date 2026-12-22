@@ -1,0 +1,518 @@
+[
+  {
+    "id": "pilot-anatomy",
+    "version": 1,
+    "title": {
+      "en": "Anatomy identification pilot",
+      "es": "Piloto de identificación anatómica"
+    },
+    "status": "PENDING_MEDICAL_REVIEW",
+    "specialty": "anatomy",
+    "simulated": false,
+    "origin": "skeletal-orientation@1; heart-orientation@1",
+    "sourceUrls": [
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system",
+      "https://commons.wikimedia.org/wiki/File:Human_skeleton_front_-_no_labels.svg",
+      "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+      "https://github.com/organui/heart-3d#model-credits-and-review-status"
+    ],
+    "start": "plate",
+    "activities": [
+      {
+        "id": "plate",
+        "kind": "hotspot",
+        "prompt": {
+          "en": "Select the skull.",
+          "es": "Selecciona el cráneo."
+        },
+        "image": "skeleton",
+        "markers": [
+          {
+            "id": "skull",
+            "label": {
+              "en": "Skull",
+              "es": "Cráneo"
+            }
+          },
+          {
+            "id": "femur",
+            "label": {
+              "en": "Femur",
+              "es": "Fémur"
+            }
+          }
+        ],
+        "correct": "skull",
+        "explanation": {
+          "en": "The skull encloses the brain and gives the face its bony shape.",
+          "es": "El cráneo protege el encéfalo y da forma ósea a la cara."
+        },
+        "next": "match"
+      },
+      {
+        "id": "match",
+        "kind": "matching",
+        "prompt": {
+          "en": "Match each bone to its division.",
+          "es": "Relaciona cada hueso con su división."
+        },
+        "items": [
+          {
+            "id": "skull",
+            "label": {
+              "en": "Skull",
+              "es": "Cráneo"
+            }
+          },
+          {
+            "id": "femur",
+            "label": {
+              "en": "Femur",
+              "es": "Fémur"
+            }
+          }
+        ],
+        "targets": [
+          {
+            "id": "axial",
+            "label": {
+              "en": "Axial skeleton",
+              "es": "Esqueleto axial"
+            }
+          },
+          {
+            "id": "appendicular",
+            "label": {
+              "en": "Appendicular skeleton",
+              "es": "Esqueleto apendicular"
+            }
+          }
+        ],
+        "pairs": {
+          "skull": "axial",
+          "femur": "appendicular"
+        },
+        "explanation": {
+          "en": "The axial skeleton forms the body’s central framework. The appendicular skeleton includes the limbs and the girdles that connect them to that framework.",
+          "es": "El esqueleto axial forma el eje central del cuerpo. El esqueleto apendicular incluye las extremidades y las cinturas que las unen a ese eje."
+        },
+        "next": "place"
+      },
+      {
+        "id": "place",
+        "kind": "drag",
+        "prompt": {
+          "en": "Place each bone in its division.",
+          "es": "Coloca cada hueso en su división."
+        },
+        "items": [
+          {
+            "id": "skull",
+            "label": {
+              "en": "Skull",
+              "es": "Cráneo"
+            }
+          },
+          {
+            "id": "femur",
+            "label": {
+              "en": "Femur",
+              "es": "Fémur"
+            }
+          }
+        ],
+        "targets": [
+          {
+            "id": "axial",
+            "label": {
+              "en": "Axial skeleton",
+              "es": "Esqueleto axial"
+            }
+          },
+          {
+            "id": "appendicular",
+            "label": {
+              "en": "Appendicular skeleton",
+              "es": "Esqueleto apendicular"
+            }
+          }
+        ],
+        "pairs": {
+          "skull": "axial",
+          "femur": "appendicular"
+        },
+        "explanation": {
+          "en": "The axial skeleton forms the body’s central framework. The appendicular skeleton includes the limbs and the girdles that connect them to that framework.",
+          "es": "El esqueleto axial forma el eje central del cuerpo. El esqueleto apendicular incluye las extremidades y las cinturas que las unen a ese eje."
+        },
+        "next": "model"
+      },
+      {
+        "id": "model",
+        "kind": "anatomy",
+        "prompt": {
+          "en": "Identify the highlighted vessel.",
+          "es": "Identifica el vaso resaltado."
+        },
+        "model": "heart",
+        "target": "aorta",
+        "choices": [
+          {
+            "id": "aorta",
+            "label": {
+              "en": "Aorta",
+              "es": "Aorta"
+            }
+          },
+          {
+            "id": "pulmonary-trunk",
+            "label": {
+              "en": "Pulmonary trunk",
+              "es": "Tronco pulmonar"
+            }
+          }
+        ],
+        "correct": "aorta",
+        "explanation": {
+          "en": "The aorta carries blood from the left ventricle to the body.",
+          "es": "La aorta lleva sangre del ventrículo izquierdo al cuerpo."
+        },
+        "next": "choice",
+        "clue": {
+          "en": "This vessel receives blood from the left ventricle and supplies the systemic circulation.",
+          "es": "Este vaso recibe sangre del ventrículo izquierdo y la lleva a la circulación sistémica."
+        }
+      },
+      {
+        "id": "choice",
+        "kind": "choice",
+        "prompt": {
+          "en": "Which vessel carries blood from the left ventricle to the body?",
+          "es": "¿Qué vaso lleva sangre del ventrículo izquierdo al cuerpo?"
+        },
+        "choices": [
+          {
+            "id": "pulmonary-trunk",
+            "label": {
+              "en": "Pulmonary trunk",
+              "es": "Tronco pulmonar"
+            }
+          },
+          {
+            "id": "aorta",
+            "label": {
+              "en": "Aorta",
+              "es": "Aorta"
+            }
+          }
+        ],
+        "correct": "aorta",
+        "explanation": {
+          "en": "The aorta carries blood from the left ventricle to the body.",
+          "es": "La aorta lleva sangre del ventrículo izquierdo al cuerpo."
+        },
+        "next": "recall"
+      },
+      {
+        "id": "recall",
+        "kind": "flashcard",
+        "prompt": {
+          "en": "Where does the aorta carry blood?",
+          "es": "¿Adónde lleva sangre la aorta?"
+        },
+        "back": {
+          "en": "The aorta carries blood from the left ventricle to the body.",
+          "es": "La aorta lleva sangre del ventrículo izquierdo al cuerpo."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pilot-clinical",
+    "version": 1,
+    "title": {
+      "en": "Laboratory reasoning pilot",
+      "es": "Piloto de razonamiento con análisis"
+    },
+    "status": "PENDING_MEDICAL_REVIEW",
+    "specialty": "hematology",
+    "simulated": true,
+    "origin": "clinical-fatigue-iron@1",
+    "sourceUrls": [
+      "https://www.merckmanuals.com/professional/hematology/anemias-caused-by-deficient-erythropoiesis/iron-deficiency-anemia",
+      "https://www.hematology.org/resources/patients/anemia/iron-deficiency"
+    ],
+    "start": "presentation",
+    "activities": [
+      {
+        "id": "presentation",
+        "kind": "decision",
+        "prompt": {
+          "es": "¿Qué estudio inicial permite saber si tiene anemia?",
+          "en": "Which initial test can establish whether she has anemia?"
+        },
+        "choices": [
+          {
+            "id": "cbc",
+            "label": {
+              "es": "Hemograma completo",
+              "en": "Complete blood count"
+            }
+          },
+          {
+            "id": "ecg-first",
+            "label": {
+              "es": "Electrocardiograma",
+              "en": "Electrocardiogram"
+            }
+          },
+          {
+            "id": "chest-xray",
+            "label": {
+              "es": "Radiografía de tórax",
+              "en": "Chest radiograph"
+            }
+          }
+        ],
+        "correct": "cbc",
+        "explanation": {
+          "es": "La hemoglobina permite identificar anemia y los índices eritrocitarios ayudan a caracterizarla.",
+          "en": "Hemoglobin can establish anemia and red cell indices help characterize it."
+        },
+        "feedback": {
+          "cbc": {
+            "es": "La hemoglobina permite identificar anemia y los índices eritrocitarios ayudan a caracterizarla.",
+            "en": "Hemoglobin can establish anemia and red cell indices help characterize it."
+          },
+          "ecg-first": {
+            "es": "Registra actividad eléctrica cardíaca. Para responder si hay anemia se necesita medir la hemoglobina.",
+            "en": "It records cardiac electrical activity. Establishing anemia requires measuring hemoglobin."
+          },
+          "chest-xray": {
+            "es": "Puede orientar otras causas de disnea, pero no mide hemoglobina ni clasifica los eritrocitos.",
+            "en": "It can help evaluate other causes of breathlessness, but cannot measure hemoglobin or classify red cells."
+          }
+        },
+        "finding": {
+          "es": "Una mujer ficticia de 29 años consulta por dos meses de fatiga y falta de aire al subir escaleras. Refiere menstruaciones más abundantes de lo habitual durante seis meses. En el examen presenta palidez conjuntival y se encuentra estable.",
+          "en": "A fictional 29-year-old woman reports two months of fatigue and breathlessness when climbing stairs. Her periods have been heavier than usual for six months. Examination shows conjunctival pallor and she is stable."
+        },
+        "branches": {
+          "cbc": "blood-count",
+          "ecg-first": "review",
+          "chest-xray": "review"
+        }
+      },
+      {
+        "id": "review",
+        "kind": "choice",
+        "prompt": {
+          "es": "¿Qué estudio inicial permite saber si tiene anemia?",
+          "en": "Which initial test can establish whether she has anemia?"
+        },
+        "choices": [
+          {
+            "id": "cbc",
+            "label": {
+              "es": "Hemograma completo",
+              "en": "Complete blood count"
+            }
+          },
+          {
+            "id": "ecg-first",
+            "label": {
+              "es": "Electrocardiograma",
+              "en": "Electrocardiogram"
+            }
+          },
+          {
+            "id": "chest-xray",
+            "label": {
+              "es": "Radiografía de tórax",
+              "en": "Chest radiograph"
+            }
+          }
+        ],
+        "correct": "cbc",
+        "explanation": {
+          "es": "La hemoglobina permite identificar anemia y los índices eritrocitarios ayudan a caracterizarla.",
+          "en": "Hemoglobin can establish anemia and red cell indices help characterize it."
+        },
+        "feedback": {
+          "cbc": {
+            "es": "La hemoglobina permite identificar anemia y los índices eritrocitarios ayudan a caracterizarla.",
+            "en": "Hemoglobin can establish anemia and red cell indices help characterize it."
+          },
+          "ecg-first": {
+            "es": "Registra actividad eléctrica cardíaca. Para responder si hay anemia se necesita medir la hemoglobina.",
+            "en": "It records cardiac electrical activity. Establishing anemia requires measuring hemoglobin."
+          },
+          "chest-xray": {
+            "es": "Puede orientar otras causas de disnea, pero no mide hemoglobina ni clasifica los eritrocitos.",
+            "en": "It can help evaluate other causes of breathlessness, but cannot measure hemoglobin or classify red cells."
+          }
+        },
+        "next": "blood-count",
+        "context": {
+          "es": "Una mujer ficticia de 29 años consulta por dos meses de fatiga y falta de aire al subir escaleras. Refiere menstruaciones más abundantes de lo habitual durante seis meses. En el examen presenta palidez conjuntival y se encuentra estable.",
+          "en": "A fictional 29-year-old woman reports two months of fatigue and breathlessness when climbing stairs. Her periods have been heavier than usual for six months. Examination shows conjunctival pallor and she is stable."
+        }
+      },
+      {
+        "id": "blood-count",
+        "kind": "laboratory",
+        "prompt": {
+          "es": "¿Qué prueba ayuda a saber si esta anemia microcítica se debe a reservas bajas de hierro?",
+          "en": "Which test helps determine whether this microcytic anemia is due to low iron stores?"
+        },
+        "choices": [
+          {
+            "id": "b12",
+            "label": {
+              "es": "Vitamina B12 sérica",
+              "en": "Serum vitamin B12"
+            }
+          },
+          {
+            "id": "ferritin",
+            "label": {
+              "es": "Ferritina sérica",
+              "en": "Serum ferritin"
+            }
+          },
+          {
+            "id": "tsh",
+            "label": {
+              "es": "Hormona estimulante de la tiroides (TSH)",
+              "en": "Thyroid-stimulating hormone (TSH)"
+            }
+          }
+        ],
+        "correct": "ferritin",
+        "explanation": {
+          "es": "Una ferritina baja apoya la disminución de las reservas de hierro.",
+          "en": "Low ferritin supports depleted iron stores."
+        },
+        "feedback": {
+          "b12": {
+            "es": "La B12 evalúa una causa típicamente macrocítica y no informa sobre las reservas de hierro.",
+            "en": "B12 evaluates a typically macrocytic cause and does not describe iron stores."
+          },
+          "ferritin": {
+            "es": "Una ferritina baja apoya la disminución de las reservas de hierro.",
+            "en": "Low ferritin supports depleted iron stores."
+          },
+          "tsh": {
+            "es": "La TSH evalúa la función tiroidea. No mide las reservas de hierro.",
+            "en": "TSH assesses thyroid function. It does not measure iron stores."
+          }
+        },
+        "next": "iron-stores",
+        "findings": [
+          {
+            "label": {
+              "en": "Hemoglobin",
+              "es": "Hemoglobina"
+            },
+            "value": {
+              "en": "9.8 g/dL",
+              "es": "9,8 g/dL"
+            }
+          },
+          {
+            "label": {
+              "en": "Mean corpuscular volume",
+              "es": "Volumen corpuscular medio"
+            },
+            "value": {
+              "en": "71 fL",
+              "es": "71 fL"
+            }
+          }
+        ]
+      },
+      {
+        "id": "iron-stores",
+        "kind": "laboratory",
+        "prompt": {
+          "es": "¿Qué diagnóstico explica mejor los hallazgos?",
+          "en": "Which diagnosis best explains the findings?"
+        },
+        "choices": [
+          {
+            "id": "thalassemia",
+            "label": {
+              "es": "Rasgo talasémico como única explicación",
+              "en": "Thalassemia trait as the sole explanation"
+            }
+          },
+          {
+            "id": "inflammation",
+            "label": {
+              "es": "Anemia inflamatoria aislada",
+              "en": "Isolated anemia of inflammation"
+            }
+          },
+          {
+            "id": "iron-deficiency",
+            "label": {
+              "es": "Anemia por deficiencia de hierro",
+              "en": "Iron deficiency anemia"
+            }
+          }
+        ],
+        "correct": "iron-deficiency",
+        "explanation": {
+          "es": "La microcitosis y la ferritina baja apoyan anemia ferropénica. El sangrado menstrual es una pista sobre la causa, que aún debe evaluarse.",
+          "en": "Microcytosis and low ferritin support iron deficiency anemia. Menstrual bleeding is a clue to the cause, which still needs evaluation."
+        },
+        "feedback": {
+          "thalassemia": {
+            "es": "El rasgo talasémico puede producir microcitosis. La ferritina baja aporta evidencia de deficiencia de hierro que ese rasgo por sí solo no explica.",
+            "en": "Thalassemia trait can cause microcytosis. Low ferritin adds evidence of iron deficiency that the trait alone does not explain."
+          },
+          "inflammation": {
+            "es": "La inflamación suele acompañarse de ferritina normal o elevada. En este caso, la ferritina baja y la historia de sangrado apoyan deficiencia de hierro.",
+            "en": "Inflammation usually accompanies normal or raised ferritin. Here, low ferritin and the bleeding history support iron deficiency."
+          },
+          "iron-deficiency": {
+            "es": "La microcitosis y la ferritina baja apoyan anemia ferropénica. El sangrado menstrual es una pista sobre la causa, que aún debe evaluarse.",
+            "en": "Microcytosis and low ferritin support iron deficiency anemia. Menstrual bleeding is a clue to the cause, which still needs evaluation."
+          }
+        },
+        "findings": [
+          {
+            "label": {
+              "en": "Hemoglobin",
+              "es": "Hemoglobina"
+            },
+            "value": {
+              "en": "9.8 g/dL",
+              "es": "9,8 g/dL"
+            }
+          },
+          {
+            "label": {
+              "en": "Mean corpuscular volume",
+              "es": "Volumen corpuscular medio"
+            },
+            "value": {
+              "en": "71 fL",
+              "es": "71 fL"
+            }
+          },
+          {
+            "label": {
+              "en": "Serum ferritin",
+              "es": "Ferritina sérica"
+            },
+            "value": {
+              "en": "7 ng/mL",
+              "es": "7 ng/mL"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,332 @@
+{
+  "id": "lymphatic-immune-exam",
+  "version": 1,
+  "title": {
+    "en": "Lymphatic and immune systems mock exam",
+    "es": "Simulacro del sistema linfático e inmunitario"
+  },
+  "specialty": "lymphatic-and-immune-systems",
+  "simulated": false,
+  "status": "PENDING_MEDICAL_REVIEW",
+  "sourceUrls": [
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-2-barrier-defenses-and-the-innate-immune-response",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies"
+  ],
+  "origin": "Original bilingual questions based on cited OpenStax sections.",
+  "start": "lower-limb-lymph-return",
+  "activities": [
+    {
+      "id": "lower-limb-lymph-return",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which duct returns lymph from the right leg to the venous circulation?",
+        "es": "¿Qué conducto devuelve la linfa de la pierna derecha a la circulación venosa?"
+      },
+      "correct": "thoracic-duct",
+      "choices": [
+        {
+          "id": "right-lymphatic-duct",
+          "label": {
+            "en": "Right lymphatic duct",
+            "es": "Conducto linfático derecho"
+          }
+        },
+        {
+          "id": "thoracic-duct",
+          "label": {
+            "en": "Thoracic duct",
+            "es": "Conducto torácico"
+          }
+        },
+        {
+          "id": "common-bile-duct",
+          "label": {
+            "en": "Common bile duct",
+            "es": "Conducto colédoco"
+          }
+        }
+      ],
+      "feedback": {
+        "right-lymphatic-duct": {
+          "en": "The right lymphatic duct serves the right upper limb and the right side of the head, neck, and chest. Both legs drain through the thoracic duct.",
+          "es": "El conducto linfático derecho drena el miembro superior derecho y el lado derecho de la cabeza, el cuello y el tórax. Ambas piernas drenan por el conducto torácico."
+        },
+        "thoracic-duct": {
+          "en": "Lymph from both legs travels through lumbar trunks and returns to the venous circulation via the thoracic duct.",
+          "es": "La linfa de ambas piernas pasa por los troncos lumbares y vuelve a la circulación venosa por el conducto torácico."
+        },
+        "common-bile-duct": {
+          "en": "The common bile duct carries bile toward the duodenum. Lymph from the legs drains into the thoracic duct.",
+          "es": "El colédoco lleva bilis hacia el duodeno. La linfa de las piernas drena hacia el conducto torácico."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems",
+      "explanation": {
+        "en": "Lymph from both legs travels through lumbar trunks and returns to the venous circulation via the thoracic duct.",
+        "es": "La linfa de ambas piernas pasa por los troncos lumbares y vuelve a la circulación venosa por el conducto torácico."
+      },
+      "next": "spleen-blood-filtration"
+    },
+    {
+      "id": "spleen-blood-filtration",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which lymphoid organ filters circulating blood and helps mount an immune response to antigens carried in it?",
+        "es": "¿Qué órgano linfoide filtra la sangre circulante y contribuye a la respuesta inmunitaria frente a los antígenos que esta transporta?"
+      },
+      "correct": "spleen",
+      "choices": [
+        {
+          "id": "spleen",
+          "label": {
+            "en": "Spleen",
+            "es": "Bazo"
+          }
+        },
+        {
+          "id": "lymph-node",
+          "label": {
+            "en": "Lymph node",
+            "es": "Ganglio linfático"
+          }
+        },
+        {
+          "id": "thymus",
+          "label": {
+            "en": "Thymus",
+            "es": "Timo"
+          }
+        }
+      ],
+      "feedback": {
+        "spleen": {
+          "en": "The spleen filters blood and its lymphoid tissue can respond to antigens arriving in the bloodstream.",
+          "es": "El bazo filtra la sangre y su tejido linfoide puede responder a los antígenos que llegan por vía sanguínea."
+        },
+        "lymph-node": {
+          "en": "Lymph nodes sample material carried in lymph. The spleen samples and filters circulating blood.",
+          "es": "Los ganglios linfáticos examinan el material que llega por la linfa. El bazo examina y filtra la sangre circulante."
+        },
+        "thymus": {
+          "en": "The thymus supports T cell maturation. The spleen is the organ that filters blood and responds to blood-borne antigens.",
+          "es": "El timo participa en la maduración de los linfocitos T. El bazo filtra la sangre y responde a los antígenos que esta transporta."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems",
+      "explanation": {
+        "en": "The spleen filters blood and its lymphoid tissue can respond to antigens arriving in the bloodstream.",
+        "es": "El bazo filtra la sangre y su tejido linfoide puede responder a los antígenos que llegan por vía sanguínea."
+      },
+      "next": "neutrophil-chemotaxis"
+    },
+    {
+      "id": "neutrophil-chemotaxis",
+      "kind": "choice",
+      "prompt": {
+        "en": "A neutrophil moves toward a higher concentration of chemical signals released in inflamed tissue. What is this directed movement called?",
+        "es": "Un neutrófilo se desplaza hacia una mayor concentración de señales químicas liberadas en un tejido inflamado. ¿Cómo se llama este movimiento dirigido?"
+      },
+      "correct": "chemotaxis",
+      "choices": [
+        {
+          "id": "phagocytosis",
+          "label": {
+            "en": "Phagocytosis",
+            "es": "Fagocitosis"
+          }
+        },
+        {
+          "id": "vasodilation",
+          "label": {
+            "en": "Vasodilation",
+            "es": "Vasodilatación"
+          }
+        },
+        {
+          "id": "chemotaxis",
+          "label": {
+            "en": "Chemotaxis",
+            "es": "Quimiotaxis"
+          }
+        }
+      ],
+      "feedback": {
+        "phagocytosis": {
+          "en": "Phagocytosis is the engulfment of particles. The movement of the cell toward a chemical signal is chemotaxis.",
+          "es": "La fagocitosis consiste en englobar partículas. El desplazamiento de la célula hacia una señal química es quimiotaxis."
+        },
+        "vasodilation": {
+          "en": "Vasodilation increases vessel diameter. Chemotaxis describes the neutrophil moving along a chemical gradient.",
+          "es": "La vasodilatación aumenta el diámetro de los vasos. La quimiotaxis describe el desplazamiento del neutrófilo siguiendo un gradiente químico."
+        },
+        "chemotaxis": {
+          "en": "A gradient of chemical signals guides the neutrophil toward the inflamed tissue.",
+          "es": "Un gradiente de señales químicas guía al neutrófilo hacia el tejido inflamado."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-2-barrier-defenses-and-the-innate-immune-response",
+      "explanation": {
+        "en": "A gradient of chemical signals guides the neutrophil toward the inflamed tissue.",
+        "es": "Un gradiente de señales químicas guía al neutrófilo hacia el tejido inflamado."
+      },
+      "next": "cd8-mhc-class-one"
+    },
+    {
+      "id": "cd8-mhc-class-one",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which lymphocyte typically recognizes a specific peptide presented by MHC class I and kills the infected cell?",
+        "es": "¿Qué linfocito suele reconocer un péptido específico presentado por el MHC de clase I y eliminar la célula infectada?"
+      },
+      "correct": "cd8-t-cell",
+      "choices": [
+        {
+          "id": "cd4-helper",
+          "label": {
+            "en": "CD4 helper T cell",
+            "es": "Linfocito T cooperador CD4"
+          }
+        },
+        {
+          "id": "cd8-t-cell",
+          "label": {
+            "en": "CD8 cytotoxic T cell",
+            "es": "Linfocito T citotóxico CD8"
+          }
+        },
+        {
+          "id": "b-lymphocyte",
+          "label": {
+            "en": "B lymphocyte",
+            "es": "Linfocito B"
+          }
+        }
+      ],
+      "feedback": {
+        "cd4-helper": {
+          "en": "Helper CD4 T cells typically recognize peptides presented by MHC class II and coordinate other immune cells.",
+          "es": "Los linfocitos T cooperadores CD4 suelen reconocer péptidos presentados por el MHC de clase II y coordinan otras células inmunitarias."
+        },
+        "cd8-t-cell": {
+          "en": "A cytotoxic CD8 T cell recognizes the peptide–MHC class I complex and can induce apoptosis in its target.",
+          "es": "Un linfocito T citotóxico CD8 reconoce el complejo péptido–MHC de clase I y puede inducir la apoptosis de su célula diana."
+        },
+        "b-lymphocyte": {
+          "en": "B cells can bind intact antigens. The combination of MHC class I recognition and killing the target points to a cytotoxic CD8 T cell.",
+          "es": "Los linfocitos B pueden unirse a antígenos intactos. La combinación de reconocimiento del MHC de clase I y eliminación de la célula diana corresponde a un linfocito T citotóxico CD8."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types",
+      "explanation": {
+        "en": "A cytotoxic CD8 T cell recognizes the peptide–MHC class I complex and can induce apoptosis in its target.",
+        "es": "Un linfocito T citotóxico CD8 reconoce el complejo péptido–MHC de clase I y puede inducir la apoptosis de su célula diana."
+      },
+      "next": "antibody-secreting-plasma-cell"
+    },
+    {
+      "id": "antibody-secreting-plasma-cell",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which type of cell derived from an activated B lymphocyte is specialized in secreting antibodies?",
+        "es": "¿Qué tipo de célula derivada de un linfocito B activado está especializada en secretar anticuerpos?"
+      },
+      "correct": "plasma-cell",
+      "choices": [
+        {
+          "id": "memory-b-cell",
+          "label": {
+            "en": "Memory B cell",
+            "es": "Linfocito B de memoria"
+          }
+        },
+        {
+          "id": "naive-b-cell",
+          "label": {
+            "en": "Naïve B cell",
+            "es": "Linfocito B virgen"
+          }
+        },
+        {
+          "id": "plasma-cell",
+          "label": {
+            "en": "Plasma cell",
+            "es": "Célula plasmática"
+          }
+        }
+      ],
+      "feedback": {
+        "memory-b-cell": {
+          "en": "Memory B cells help accelerate the response on re-exposure. Plasma cells specialize in secreting antibodies.",
+          "es": "Los linfocitos B de memoria ayudan a acelerar la respuesta ante una nueva exposición. Las células plasmáticas se especializan en secretar anticuerpos."
+        },
+        "naive-b-cell": {
+          "en": "A naïve B cell has antigen receptors on its surface and has yet to be activated. Activated B cells can differentiate into plasma cells.",
+          "es": "Un linfocito B virgen tiene receptores de antígeno en su superficie y aún no se ha activado. Los linfocitos B activados pueden diferenciarse en células plasmáticas."
+        },
+        "plasma-cell": {
+          "en": "Plasma cells are differentiated B cells that secrete antibodies.",
+          "es": "Las células plasmáticas son linfocitos B diferenciados que secretan anticuerpos."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies",
+      "explanation": {
+        "en": "Plasma cells are differentiated B cells that secrete antibodies.",
+        "es": "Las células plasmáticas son linfocitos B diferenciados que secretan anticuerpos."
+      },
+      "next": "secondary-b-cell-response"
+    },
+    {
+      "id": "secondary-b-cell-response",
+      "kind": "choice",
+      "prompt": {
+        "en": "On re-exposure to the same antigen, which cells can rapidly give rise to new antibody-secreting cells?",
+        "es": "Ante una nueva exposición al mismo antígeno, ¿qué células pueden dar lugar rápidamente a nuevas células secretoras de anticuerpos?"
+      },
+      "correct": "antigen-specific-memory-b",
+      "choices": [
+        {
+          "id": "antigen-specific-memory-b",
+          "label": {
+            "en": "Memory B cells specific for that antigen",
+            "es": "Linfocitos B de memoria específicos de ese antígeno"
+          }
+        },
+        {
+          "id": "neutrophils",
+          "label": {
+            "en": "Neutrophils recruited from blood",
+            "es": "Neutrófilos reclutados de la sangre"
+          }
+        },
+        {
+          "id": "preexisting-plasma-cells",
+          "label": {
+            "en": "Pre-existing plasma cells",
+            "es": "Células plasmáticas preexistentes"
+          }
+        }
+      ],
+      "feedback": {
+        "antigen-specific-memory-b": {
+          "en": "Memory B cells generated during the first response can expand and differentiate into antibody-secreting cells on re-exposure.",
+          "es": "Los linfocitos B de memoria generados durante la primera respuesta pueden expandirse y diferenciarse en células secretoras de anticuerpos ante una nueva exposición."
+        },
+        "neutrophils": {
+          "en": "Neutrophils can engulf microbes. New plasma cells in this secondary response arise from antigen-specific memory B cells.",
+          "es": "Los neutrófilos pueden englobar microbios. En esta respuesta secundaria, los nuevos plasmocitos derivan de linfocitos B de memoria específicos."
+        },
+        "preexisting-plasma-cells": {
+          "en": "Existing plasma cells can continue secreting antibodies. Memory B cells can expand and give rise to new plasma cells.",
+          "es": "Las células plasmáticas existentes pueden seguir secretando anticuerpos. Los linfocitos B de memoria pueden expandirse y dar lugar a nuevas células plasmáticas."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies",
+      "explanation": {
+        "en": "Memory B cells generated during the first response can expand and differentiate into antibody-secreting cells on re-exposure.",
+        "es": "Los linfocitos B de memoria generados durante la primera respuesta pueden expandirse y diferenciarse en células secretoras de anticuerpos ante una nueva exposición."
+      }
+    }
+  ]
+}

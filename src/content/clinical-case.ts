@@ -1635,13 +1635,93 @@ export const inferiorInfarctionCase = {
   ]
 } as const satisfies ClinicalCase;
 
+export const tensionPneumothoraxCase = {
+  id: 'clinical-tension-pneumothorax', version: 1, minutes: 6,
+  title: text('Disnea súbita tras un golpe lateral', 'Sudden breathlessness after a lateral impact'),
+  objective: text('Relaciona la caja torácica, la respuesta sinusal y el llenado ventricular con el mecanismo del choque.',
+    'Connect the rib cage, sinus response and ventricular filling with the mechanism of shock.'),
+  summary: text('La lesión costal orienta al lado afectado. El ECG muestra taquicardia sinusal y el simulador ilustra cómo puede caer el volumen sistólico al reducirse el llenado. La pérdida unilateral de ruidos respiratorios, la hiperresonancia y la hipotensión progresiva sustentan neumotórax a tensión en el caso.',
+    'The rib injury identifies the affected side. The ECG shows sinus tachycardia, and the simulator illustrates how reduced filling can lower stroke volume. Unilateral loss of breath sounds, hyperresonance and progressive hypotension support tension pneumothorax in this case.'),
+  sources: [
+    { title: 'Merck Manual · Tension Pneumothorax', url: 'https://www.merckmanuals.com/professional/injuries-poisoning/thoracic-trauma/tension-pneumothorax' },
+    { title: 'SAEM · Chest Trauma', url: 'https://www.saem.org/about-saem/academies-interest-groups-affiliates2/cdem/for-students/online-education/m4-curriculum/group-m4-trauma/chest-trama' },
+    { title: 'OpenStax · Cardiac Physiology', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology' }
+  ],
+  reviewCards: [
+    { id: 'lateral-rib-plate', boneTarget: 'thorax-rib',
+      prompt: text('¿Qué hueso señala el marcador lateral de la caja torácica?', 'Which bone does the lateral rib cage marker indicate?'),
+      answer: text('Costilla.', 'Rib.'),
+      explanation: text('Las costillas forman arcos laterales. El marcador permite orientarse en la lámina anatómica de referencia.', 'Ribs form lateral arches. The marker provides orientation on the reference anatomy plate.') },
+    { id: 'sinus-tachycardia-strip', ecgId: 'fast-sinus',
+      prompt: text('¿Qué ritmo muestra el trazado regular de 120 latidos/min con una onda P sinusal antes de cada QRS?', 'What rhythm does this regular 120 beats/min strip show, with a sinus P wave before each QRS?'),
+      answer: text('Taquicardia sinusal.', 'Sinus tachycardia.'),
+      explanation: text('El intervalo R–R de 500 ms corresponde a 120 latidos/min. La onda P sinusal precede cada QRS.', 'An R–R interval of 500 ms corresponds to 120 beats/min. A sinus P wave precedes each QRS.') },
+    { id: 'obstructed-filling-curve', cycleId: 'restricted-filling',
+      prompt: text('Si el volumen al final de la sístole sigue en 50 mL y el llenado desciende a 95 mL, ¿cuánto se expulsa por latido?', 'If end-systolic volume stays at 50 mL and filling falls to 95 mL, how much is ejected per beat?'),
+      answer: text('45 mL por latido.', '45 mL per beat.'),
+      explanation: text('El volumen sistólico es la diferencia entre los volúmenes telediastólico y telesistólico. La curva aísla ese efecto.', 'Stroke volume is the difference between end-diastolic and end-systolic volumes. The curve isolates that effect.') },
+    { id: 'pleural-obstructive-shock',
+      prompt: text('¿Qué mecanismo reduce el gasto en un neumotórax a tensión?', 'What mechanism lowers output in tension pneumothorax?'),
+      answer: text('La presión intratorácica elevada dificulta el retorno venoso.', 'Elevated intrathoracic pressure impairs venous return.'),
+      explanation: text('Al retornar menos sangre al corazón, disminuye el llenado y puede caer el volumen sistólico. Es un mecanismo de choque obstructivo.', 'With less blood returning to the heart, filling and stroke volume can fall. This is a mechanism of obstructive shock.') }
+  ],
+  stages: [
+    {
+      title: text('Orienta la lesión en la caja torácica', 'Locate the chest wall injury'), interactive: 'thorax-osteology',
+      finding: text('Una ciclista ficticia de 32 años cae y se golpea el lado izquierdo del tórax. Una imagen obtenida cuando estaba estable describe una fractura de un arco óseo lateral. Usa la lámina como referencia anatómica.',
+        'A fictional 32-year-old cyclist falls and strikes the left side of her chest. An image taken while she was stable describes a fracture of a lateral bony arch. Use the plate as an anatomical reference.'),
+      question: text('¿Qué hueso forma el arco lateral descrito?', 'Which bone forms the lateral arch described?'),
+      correct: 'tension-rib',
+      options: [
+        { id: 'tension-sternum', label: text('Esternón', 'Sternum'), feedback: text('El esternón ocupa la línea media anterior. Los arcos de la pared lateral son costillas.', 'The sternum lies in the anterior midline. The arcs along the lateral chest wall are ribs.') },
+        { id: 'tension-rib', label: text('Costilla', 'Rib'), feedback: text('Las costillas rodean el tórax lateralmente. El informe identifica una lesión costal del lado izquierdo.', 'The ribs wrap around the sides of the chest. The report identifies a left-sided rib injury.') }
+      ]
+    },
+    {
+      title: text('Identifica la respuesta del ritmo', 'Identify the rhythm response'), interactive: 'fast-sinus-ecg',
+      finding: text('La disnea aumenta durante la observación. El trazado sintético de la derivación II muestra ondas P sinusales antes de cada QRS. Compara los intervalos R–R.',
+        'Breathlessness worsens during observation. The synthetic lead II strip shows sinus P waves before each QRS. Compare the R–R intervals.'),
+      question: text('¿Qué ritmo explica la frecuencia elevada del trazado?', 'Which rhythm explains the fast rate on the strip?'),
+      correct: 'tension-sinus',
+      options: [
+        { id: 'tension-af', label: text('Fibrilación auricular', 'Atrial fibrillation'), feedback: text('En este trazado los intervalos R–R son regulares y hay ondas P identificables antes de cada QRS.', 'In this strip, the R–R intervals are regular and identifiable P waves precede each QRS.') },
+        { id: 'tension-sinus', label: text('Taquicardia sinusal', 'Sinus tachycardia'), feedback: text('Hay una onda P sinusal por cada QRS y los R–R de 500 ms corresponden a 120 latidos/min. El ritmo por sí solo no identifica la causa del deterioro.', 'A sinus P wave precedes each QRS, and 500 ms R–R intervals correspond to 120 beats/min. The rhythm alone does not identify the cause of deterioration.') }
+      ]
+    },
+    {
+      title: text('Compara el efecto de un menor retorno', 'Compare the effect of reduced venous return'), interactive: 'tamponade-filling',
+      finding: text('Un aumento de presión intratorácica puede dificultar el retorno venoso. Compara dos curvas esquemáticas para aislar el efecto de un menor llenado. La frecuencia del simulador se mantiene fija.',
+        'A rise in intrathoracic pressure can impede venous return. Compare two schematic curves to isolate the effect of reduced filling. The simulator holds heart rate constant.'),
+      question: text('¿Qué explica la reducción del volumen sistólico en la segunda curva?', 'What explains the lower stroke volume in the second curve?'),
+      correct: 'tension-edv',
+      options: [
+        { id: 'tension-edv', label: text('Disminuye el volumen antes de la eyección', 'Volume before ejection decreases'), feedback: text('El volumen telediastólico baja de 120 a 95 mL. Si quedan 50 mL al final de la sístole, el volumen expulsado baja de 70 a 45 mL.', 'End-diastolic volume falls from 120 to 95 mL. With 50 mL left after systole, ejected volume falls from 70 to 45 mL.') },
+        { id: 'tension-esv', label: text('Aumenta el volumen residual', 'Residual volume increases'), feedback: text('En estas curvas quedan 50 mL al final de la sístole en ambos escenarios. La diferencia está en cuánto se llenó el ventrículo.', 'Both curves leave 50 mL at end-systole. The difference is how much the ventricle filled.') },
+        { id: 'tension-rate', label: text('Se enlentece la frecuencia del modelo', 'Modeled heart rate slows'), feedback: text('La frecuencia se mantiene fija en el simulador. La comparación cambia el volumen inicial de cada latido.', 'The simulator holds heart rate fixed. The comparison changes the starting volume of each beat.') }
+      ]
+    },
+    {
+      title: text('Explica el deterioro respiratorio y circulatorio', 'Explain respiratory and circulatory deterioration'),
+      finding: text('La paciente ficticia desarrolla hipotensión de 78/52 mmHg y distensión yugular. El lado izquierdo presenta ausencia de ruidos respiratorios e hiperresonancia. Los hallazgos se obtienen al reevaluarla clínicamente.',
+        'The fictional patient develops hypotension of 78/52 mmHg and jugular venous distension. The left side has absent breath sounds and hyperresonance. The findings come from clinical reassessment.'),
+      question: text('¿Qué diagnóstico integra mejor los hallazgos?', 'Which diagnosis best explains the findings?'),
+      correct: 'tension-diagnosis',
+      options: [
+        { id: 'tension-hematothorax', label: text('Hemotórax masivo', 'Massive hemothorax'), feedback: text('El hemotórax puede causar hipotensión y disminuir los ruidos respiratorios. La hiperresonancia favorece aire pleural en este caso.', 'Hemothorax can cause hypotension and reduced breath sounds. Hyperresonance favors pleural air in this case.') },
+        { id: 'tension-tamponade', label: text('Taponamiento cardíaco', 'Cardiac tamponade'), feedback: text('También puede causar hipotensión y distensión yugular. La ausencia unilateral de ruidos con hiperresonancia apoya un problema pleural.', 'It can also cause hypotension and jugular venous distension. Unilateral absence of breath sounds with hyperresonance supports a pleural problem.') },
+        { id: 'tension-diagnosis', label: text('Neumotórax a tensión', 'Tension pneumothorax'), feedback: text('La acumulación de aire a presión compromete la ventilación y dificulta el retorno venoso. El deterioro respiratorio unilateral con hipotensión apoya este diagnóstico clínico.', 'Air under pressure impairs ventilation and obstructs venous return. Unilateral respiratory deterioration with hypotension supports this clinical diagnosis.') }
+      ]
+    }
+  ]
+} as const satisfies ClinicalCase;
+
 export type ClinicalCase = {
   id: string; version: number; minutes: number; title: Localized; objective: Localized;
   summary: Localized; sources: readonly { title: string; url: string }[];
   stages: readonly Stage[];
-  reviewCards?: readonly { id: string; prompt: Localized; answer: Localized; explanation: Localized; moleculeId?: `amino-${string}`; ecgId?: 'long-pr' | 'av-ratio' | 'peaked-t' | 'bundle-v1' | 'calcium-qt' | 'inferior-st'; cycleId?: 'reduced-ejection' | 'av-output' | 'thyroid-output' | 'restricted-filling' | 'pelvic-output'; heartTarget?: 'right-atrium' | 'aorta' | 'pulmonary-trunk' | 'right-ventricle' | 'right-coronary'; boneTarget?: 'proximal-humerus' | 'thorax-rib' | 'femur' | 'hip-bone' | 'pubic-symphysis' }[];
+  reviewCards?: readonly { id: string; prompt: Localized; answer: Localized; explanation: Localized; moleculeId?: `amino-${string}`; ecgId?: 'long-pr' | 'av-ratio' | 'peaked-t' | 'bundle-v1' | 'calcium-qt' | 'inferior-st' | 'fast-sinus'; cycleId?: 'reduced-ejection' | 'av-output' | 'thyroid-output' | 'restricted-filling' | 'pelvic-output'; heartTarget?: 'right-atrium' | 'aorta' | 'pulmonary-trunk' | 'right-ventricle' | 'right-coronary'; boneTarget?: 'proximal-humerus' | 'thorax-rib' | 'femur' | 'hip-bone' | 'pubic-symphysis' }[];
 };
-export const clinicalCases: readonly ClinicalCase[] = [clinicalCase, palpitationsCase, exertionalDyspneaCase, newbornScreeningCase, continuousMurmurCase, hipFallCase, macrocytosisCase, fastPulseCase, chestImpactCase, branchedChainCase, delayedConductionCase, ventricularEjectionCase, atrialShuntCase, shoulderFallCase, atrialVentricularRateCase, armLegPressureCase, renalPotassiumCase, thyroidOutputCase, homocystinuriaCase, boneFragilityCase, rightBundleCase, osteomalaciaCase, pericardialTamponadeCase, pelvicHemorrhageCase, inferiorInfarctionCase];
+export const clinicalCases: readonly ClinicalCase[] = [clinicalCase, palpitationsCase, exertionalDyspneaCase, newbornScreeningCase, continuousMurmurCase, hipFallCase, macrocytosisCase, fastPulseCase, chestImpactCase, branchedChainCase, delayedConductionCase, ventricularEjectionCase, atrialShuntCase, shoulderFallCase, atrialVentricularRateCase, armLegPressureCase, renalPotassiumCase, thyroidOutputCase, homocystinuriaCase, boneFragilityCase, rightBundleCase, osteomalaciaCase, pericardialTamponadeCase, pelvicHemorrhageCase, inferiorInfarctionCase, tensionPneumothoraxCase];
 export const findClinicalCase = (id?: string) => clinicalCases.find(item => item.id === id);
 
 export function clinicalScore(answers: readonly string[], item: ClinicalCase = clinicalCase) {

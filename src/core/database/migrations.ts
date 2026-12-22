@@ -53,7 +53,8 @@ const migrations = [
       repaired_at INTEGER NOT NULL,
       PRIMARY KEY (lesson_id, content_version, question_id)
     );
-  `
+  `,
+  `CREATE TABLE learn_search_history (key TEXT PRIMARY KEY NOT NULL, query TEXT NOT NULL, used_at INTEGER NOT NULL);`
 ];
 
 type MigrationDb = Pick<SQLiteDatabase, 'execAsync' | 'withExclusiveTransactionAsync'>;

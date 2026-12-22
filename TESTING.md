@@ -5,6 +5,13 @@
 - Para Molecular Lab, comparar los recuentos de sesiones y repasos antes y después de actualizar. Abrir láminas 2D, rotar L-alanina en 3D y contestar una pregunta. Cerrar el proceso y reanudar la respuesta guardada. Completar y comprobar resultado y cola de errores.
 - La variante de QA verifica el error de desconexión `-1009` en cada arranque. El modo avión del sistema queda pendiente en un iPhone físico.
 
+## Fases 1–3
+
+- **Fase 1.** Compilación Release verificada en iPhone 18 Pro simulado con iOS 27.2 y Metro apagado. La lección completa se recorrió en inglés y español, con apariencia clara y oscura. En cada combinación se verificaron la confirmación de respuestas, la explicación, el resultado y el retorno al panel. Se comprobó la reanudación de una sesión y la conservación del progreso tras cerrar la app. La validación en un iPhone físico queda pendiente.
+- **Fase 2.** En iPhone 18 Pro simulado, la actualización conservó las preferencias, las diez sesiones existentes y la respuesta guardada en Fase 1. El resultado final se guardó una sola vez. Una variante temporal de QA confirmó el error de desconexión de iOS (`-1009`) antes y después de cerrar el proceso, y completó el recorrido con la ilustración empaquetada y el progreso local. La compilación de entrega se generó sin esa instrumentación. El modo avión del sistema queda pendiente en un iPhone físico.
+- **Fase 3A.** La actualización se verificó sobre una base con doce sesiones y una lección de osteología en curso. En iPhone 18 Pro simulado, ambas lecciones se reanudaron tras cerrar el proceso y terminaron con 3/3. La variante temporal de QA confirmó el error de desconexión de iOS (`-1009`) antes y después de los reinicios. El modo avión del sistema en un iPhone físico queda pendiente.
+- **Fase 3B.** La prueba en iPhone 18 Pro simulado confirmó la conservación de las quince sesiones previas, las calificaciones de tarjetas de texto e imagen, el regreso de una tarjeta vencida con prioridad sobre tarjetas nuevas y la corrección de un error de Fase 3A después de reiniciar. La variante de QA devolvió el error de desconexión de iOS (`-1009`) en cada arranque.
+
 ## Fase 4
 
 - Pasaron el tipado, las 16 pruebas automatizadas y la compilación Release de iOS.
@@ -195,3 +202,309 @@
 - En el simulador con solicitudes de red bloqueadas se localizó la sínfisis púbica y se comparó el gasto de 3,38 y 4,5 L/min con un volumen sistólico fijo de 45 mL. Al cerrar y reabrir la app se recuperaron la decisión sobre la compensación y su explicación. El caso terminó con 2/3 y dejó un error pendiente.
 - Se calificaron las dos tarjetas visuales. Tras otro reinicio se recuperaron el próximo repaso y la tarjeta de texto nueva. SQLite conservó la huella del historial anterior e informó integridad correcta con 42 sesiones, 30 revisiones FSRS y una reparación. Pendiente de prueba en modo avión en un iPhone físico.
 - En la compilación Release limpia, la primera decisión abrió en inglés y tema oscuro. Al restaurar español y tema claro se conservaron la fecha del próximo repaso y la tarjeta nueva.
+
+## Fase 5 · Caso de infarto inferior con ECG, ciclo cardíaco, anatomía 3D y Memory Lab
+
+- Pasaron el tipado, 60 pruebas automatizadas y la compilación Release para iOS.
+- Con la red bloqueada en el simulador se alternaron III y aVL, se seleccionó y giró la coronaria derecha en el visor y se compararon volúmenes residuales de 50 y 90 mL. Al cerrar y reabrir la app se recuperaron la decisión sobre la eyección y su explicación. El caso terminó con 3/4 y dejó un error pendiente.
+- Se calificaron las tres tarjetas visuales. Tras otro reinicio se recuperaron el próximo repaso y la tarjeta de texto nueva. SQLite conservó la huella del historial anterior e informó integridad correcta con 43 sesiones, 33 revisiones FSRS y una reparación. Pendiente de prueba en modo avión en un iPhone físico.
+- La compilación Release limpia abrió la primera decisión en inglés y tema oscuro. Al restaurar español y tema claro se conservaron la fecha del próximo repaso y la tarjeta nueva.
+
+## Fase 5 · Caso de neumotórax a tensión con ECG, ciclo cardíaco, osteología y Memory Lab
+
+- Pasaron el tipado, 61 pruebas automatizadas y la compilación Release para iOS.
+- Con las solicitudes de red bloqueadas en el simulador se seleccionó la costilla, se verificó el R–R de 500 ms a 120 latidos/min y se comparó el llenado hasta comprobar un volumen sistólico de 45 mL. Al cerrar y reabrir la app se recuperaron la decisión sobre el llenado y su explicación. El caso terminó con 3/4 y dejó un error pendiente.
+- Se calificaron las tres tarjetas visuales. Tras otro reinicio se recuperaron el próximo repaso y la tarjeta de texto nueva. SQLite conservó la huella del historial anterior e informó integridad correcta con 44 sesiones, 36 revisiones FSRS y una reparación. Pendiente de prueba en modo avión en un iPhone físico.
+- La compilación Release limpia abrió la primera decisión en inglés con tema oscuro. Al restaurar español y tema claro se conservaron la fecha del próximo repaso y la tarjeta de texto nueva.
+
+## Fase 6A · Atlas esquelético 3D y simulación de rodilla
+
+- Pasaron el tipado, 63 pruebas automatizadas y la compilación Release para iOS. Las pruebas comparan catálogo y GLB, verifican un nodo por hueso y comprueban que fémur, tibia, peroné y rótula reciben la transformación prevista.
+- En el simulador se cargó el atlas con solicitudes de red bloqueadas, se giró el modelo, se acercó, se abrió la región craneal y se seleccionó y aisló el esternón. Se verificaron las posiciones de 0° y 90° y los controles de animación y pausa.
+- Tras cerrar y reabrir la app sin red, se volvió a cargar el modelo. SQLite conservó la huella de sesiones, revisiones y checkpoints e informó integridad correcta con 44 sesiones y 36 revisiones FSRS.
+- En la compilación Release limpia se verificó el atlas y la flexión a 90° en inglés y tema oscuro. Pendientes la revisión anatómica profesional y el modo avión en un iPhone físico.
+
+## Fase 6B · Corazón 3D y ciclo sincronizado
+
+- Pasaron el tipado, 66 pruebas automatizadas y la compilación Release de iOS. Las pruebas cubren las cuatro válvulas en las cinco fases, el avance del flujo y la correspondencia de las piezas con el GLB local.
+- En el simulador con las solicitudes de red bloqueadas se giró el modelo, se abrió la vista anatómica y se alternaron eyección, relajación y llenado. Durante la eyección se comprobaron las válvulas aórtica y pulmonar abiertas. En el llenado se comprobaron la mitral y la tricúspide abiertas. Los puntos de flujo desaparecieron en la relajación isovolumétrica.
+- Tras cerrar y volver a abrir, el modelo volvió a cargar sin red. SQLite conservó la huella del historial y confirmó integridad con 44 sesiones y 36 revisiones FSRS. Pendiente de prueba en modo avión en un iPhone físico.
+- En la compilación Release limpia se comprobó la eyección en inglés con tema claro y se accionaron los controles de reproducción y pausa. La prueba sin red se realizó en español con tema oscuro.
+
+## Fase 6B · Pulmones 3D y ventilación
+
+- Pasaron el tipado, 68 pruebas automatizadas y la compilación Release de iOS. Las pruebas comprobaron las nueve piezas del modelo local y la sincronía de la expansión con el desplazamiento diafragmático.
+- Con la red bloqueada en el simulador se giró el modelo y se compararon ambas posturas extremas. La inspiración mostró descenso de la cúpula y un volumen relativo de 122 % frente a 100 % al final de la espiración. Se comprobaron frecuencia, reproducción, pausa, selección y aislamiento del lóbulo medio derecho.
+- Tras reiniciar sin red, los pulmones volvieron a cargar. SQLite conservó la huella del historial y confirmó integridad con 44 sesiones y 36 revisiones FSRS. Se verificó español con tema oscuro e inglés con tema claro en la Release limpia. Pendiente de modo avión en un iPhone físico.
+
+## Fase 6C · Sistema digestivo 3D y peristalsis
+
+- Pasaron el tipado, 70 pruebas y las compilaciones Release para el simulador iOS. Las pruebas nuevas cubren los límites de la trayectoria, el orden de los segmentos, el avance de la onda detrás del marcador y la cobertura del GLB local.
+- En español y tema oscuro se verificaron la rotación, el avance automático del esófago al estómago, la pausa, los saltos al intestino delgado, colon y recto, y la selección y el aislamiento del estómago. La compilación instrumentada devolvió `-1009` en la sonda de red. Después de relanzar la aplicación con la red bloqueada, se abrió y amplió el modelo desde Explorar.
+- Las huellas de sesiones, tarjetas, revisiones, reparaciones y checkpoints coincidieron antes y después. SQLite indicó integridad correcta con 44 sesiones y 36 revisiones FSRS. Queda pendiente el modo avión en un iPhone físico.
+- En la Release limpia se verificaron la rotación, la reproducción y la pausa en la fase gástrica, en inglés y tema claro. Se restauraron las preferencias iniciales y se volvió a comprobar la huella del historial.
+
+## Fase 6C · Sistema urinario 3D y filtración
+
+- Pasaron el tipado y 72 pruebas. Las pruebas nuevas comprueban las seis mallas locales, el avance por ambos uréteres, la continuidad de los marcadores entre etapas y la salida por la uretra tras la fase de almacenamiento.
+- La compilación instrumentada para el simulador iOS devolvió `-1009` en la sonda de red. En español y tema oscuro se comprobó el avance automático hasta el procesamiento tubular, la pausa, los pasos sucesivos hasta la micción, la rotación y el aislamiento del riñón derecho. Al cerrar y relanzar con la red bloqueada se volvió a cargar y ampliar el modelo.
+- SQLite devolvió integridad correcta con 44 sesiones y 36 revisiones FSRS. Coincidieron las huellas de sesiones, tarjetas, revisiones, reparaciones y checkpoints antes y después. Queda pendiente probar el modo avión en un iPhone físico.
+- En la Release final de iOS se abrió el modelo, se giró y se comprobó el esquema de procesamiento tubular en inglés y tema claro. Se restauraron las preferencias iniciales y volvió a coincidir la huella del historial.
+
+## Fase 6C · Sistema nervioso central 3D e impulso
+
+- Pasaron TypeScript, 75 pruebas y las compilaciones Release para el simulador iOS. Las nuevas pruebas cubren la secuencia de voltajes, la diferencia de conducción con y sin mielina, la activación de nodos, las estructuras del GLB y la continuidad macroscópica en el empalme craneomedular.
+- En español y tema oscuro se verificaron la rotación, la selección y el aislamiento del hemisferio izquierdo y de la región sacra con el cono. Se recorrieron las fases iniciales con lectura de −70 mV, −55 mV y 34 mV, se cambió al axón sin mielina y se reprodujo la transición a la sinapsis química.
+- Con la sonda de red devolviendo `-1009`, se cerró y relanzó la app y se volvió a cargar y ampliar el atlas. SQLite devolvió integridad correcta con 44 sesiones y 36 revisiones FSRS, sin cambios en la huella de sesiones, tarjetas, revisiones, reparaciones y checkpoints. Queda pendiente el modo avión en un iPhone físico.
+- En la Release limpia en inglés con tema claro se verificaron la rotación del atlas, el esquema y el avance a depolarización. Se restauraron las preferencias y volvió a coincidir la huella del historial.
+
+## Piloto del motor de aprendizaje
+
+Ejecutar `node --test tests/learning-engine.test.mts`, `npm run check` y `npm test`. Las pruebas del contrato cubren los tipos de actividad, evaluación de parejas, destinos de decisiones, rechazo de registros inválidos y estabilidad de los IDs de repaso.
+
+Compilación iOS Debug para simulador completada. En iPhone 18 Pro Max con iOS 27.2, español y apariencia oscura, se completaron ambos pilotos. Se comprobó selección en la lámina, evaluación correcta e incorrecta, emparejamiento por toque y arrastre, rotación del corazón 3D, rama clínica de refuerzo, datos de laboratorio y entrega de la tarjeta calificada a la cola de Memory Lab. Las pruebas unitarias comprueban también la rama clínica directa. La exportación iOS incluye los pilotos en desarrollo y los excluye en producción.
+
+En el simulador dedicado iPhone 18 Pro con iOS 27.2, el piloto clínico reabrió el hemograma guardado tras reiniciar iOS y volver a entrar desde Learn. Se reprodujo recorte de texto al cambiar el tamaño en una actividad abierta. Tras corregir la medición de los textos nativos y usar un encabezado compacto, se comprobó la ida y vuelta entre tamaño normal y ampliado en la actividad guardada. Se activó VoiceOver, pero la automatización quedó en el tutorial del sistema y no verificó la lectura y activación de respuestas. Queda el recorrido completo con VoiceOver.
+
+En la comprobación de idioma y apariencia, los dos pilotos de desarrollo se abrieron en las cuatro combinaciones de inglés/español y claro/oscuro. También se comprobó que la entrada a Fundamentos se mostraba en el idioma seleccionado. Un aviso de Debug cubrió Atrás en español oscuro. Se completó esa combinación relanzando la app para entrar al segundo piloto. En el nuevo intento de VoiceOver, el simulador abrió el panel nativo, pero el interruptor siguió desactivado tras los intentos de activación. El recorrido con lector de pantalla sigue pendiente.
+
+## Fase 6A · Fundamentos, regiones y cavidades
+
+Pasaron TypeScript, 81 pruebas, `git diff --check` y la compilación iOS Debug sin firma. La prueba de catálogo recorre las tres lecciones 6A, verifica las transiciones y evalúa las respuestas de opción múltiple y emparejamiento. En **Learn** se observaron los tres títulos en inglés con apariencia clara, en el simulador dedicado iPhone 18 Pro con iOS 27.2. Se abrió la lección de fundamentos y se comprobó la evaluación correcta de su primera pregunta.
+
+## Fase 6C · Eje tiroideo 3D
+
+- El tipado y 83 pruebas pasaron. Las pruebas del eje verifican la respuesta de TRH y TSH a perturbaciones opuestas, la recuperación hacia el basal y las tres estructuras con licencia en el GLB.
+- Expo exportó iOS con `EXPO_OFFLINE=1`. La exportación de desarrollo contiene el GLB local y la de producción lo excluye mientras el contenido está pendiente de revisión.
+- En el simulador iOS, una compilación Debug con el paquete local arrancó sin Metro. La sonda HTTP devolvió `-1009` en cada arranque. Se giró el atlas, se aisló la tiroides y se avanzó después de seleccionar un nivel inicial bajo. Los indicadores pasaron de 100% a 127% de TRH y 131% de TSH. Tras cerrar la app, el atlas volvió a abrir con el bloqueo activo.
+- SQLite devolvió `ok`. Coincidió la huella de sesiones, tarjetas, revisiones, reparaciones y checkpoints, incluidos los cuatro checkpoints existentes en este simulador. Falta la prueba en modo avión en un iPhone físico.
+- Se comprobó la apertura y la rotación también en español con tema oscuro. Se restauraron las preferencias iniciales del simulador.
+
+## Fase 6D · Sistema linfático 3D
+
+- Pasaron TypeScript, 85 pruebas y la compilación iOS Debug. Las pruebas cubren las seis etapas, la trayectoria del marcador y la cobertura y atribución del GLB local.
+- El simulador abrió el atlas sin Metro y con la sonda HTTP bloqueada (`-1009`). Se verificaron la rotación, la selección y el aislamiento, y el avance manual hasta el conducto torácico. Tras cerrar la app, el atlas cargó de nuevo con el bloqueo activo.
+- SQLite devolvió `ok` y coincidió la huella de sesiones, tarjetas, revisiones, reparaciones y checkpoints. Pendiente modo avión en iPhone físico.
+- En español con tema oscuro se comprobó la reproducción desde el conducto torácico hasta el ángulo venoso izquierdo. La prueba sin red se realizó en inglés.
+
+## Fase 6D · Piel 3D y termorregulación
+
+- Pasaron TypeScript y 87 pruebas. El contrato comprueba las siete piezas seleccionables y que la humedad reduzca el enfriamiento evaporativo para la misma sudoración.
+- Se incorporaron el paquete JavaScript y el GLB al contenedor nativo de QA. En el simulador, la sonda HTTP devolvió `-1009`. Se verificaron rotación, aislamiento, cambio a calor y humedad alta, con enfriamiento evaporativo de 30/100. Al cerrar y reabrir con el bloqueo activo, volvió a cargar el corte.
+- La comparación de SQLite conservó la huella de sesiones, tarjetas, revisiones, reparaciones y puntos de reanudación. `PRAGMA integrity_check` devolvió `ok`. Pendiente modo avión en iPhone físico.
+- Se verificaron la apertura y la rotación en español con tema oscuro y se restauraron las preferencias del simulador.
+
+## Fase 6D · Sistema reproductor 3D y ciclo menstrual
+
+- Pasaron TypeScript y 89 pruebas. Se comprobó el catálogo de ambos GLB con sus atribuciones, la lateralidad femenina y la secuencia de fases y picos hormonales del ejemplo.
+- En el simulador con un paquete local sin Metro, la sonda HTTP devolvió `-1009`. Se rotaron ambos atlas, se aisló la próstata y se observó el paso a ovulación y a la fase uterina secretora. El atlas femenino volvió a cargar después de cerrar la app con el bloqueo HTTP activo.
+- SQLite devolvió `ok`. La huella de sesiones, tarjetas, revisiones, reparaciones y puntos de reanudación coincidió antes y después. Pendiente modo avión en iPhone físico.
+- En español con tema oscuro se comprobó la rotación del atlas femenino y el avance del ciclo hasta la fase proliferativa. Se restauraron las preferencias del simulador.
+
+## Fase 6B · Sistema muscular 3D y codo
+
+- Pasaron TypeScript y 91 pruebas. Se comprobó la cobertura de los GLB, la atribución, la rotación del radio y cúbito, el húmero fijo y el cambio de grupo activo entre flexión y extensión.
+- El simulador abrió el atlas con JavaScript y modelos embebidos. La sonda HTTP devolvió `-1009`. Se aisló el trapecio y se reprodujo la flexión hasta 105° y la extensión a 0°. Tras cerrar y reabrir con el bloqueo activo, el atlas volvió a cargar.
+- SQLite devolvió `ok`. Coincidió la huella de sesiones, tarjetas, revisiones, reparaciones y checkpoints. Pendiente modo avión en iPhone físico.
+- En español con tema oscuro se verificó la flexión a 105° y se inspeccionó la vista 3D del músculo activo. Se restauraron las preferencias del simulador.
+
+## Fase 6E · Simulacro de anatomía y fisiología
+
+- Pasaron TypeScript y 93 pruebas. El simulacro reutiliza el evaluador y los checkpoints versionados de SQLite.
+- Con el paquete local iOS y la sonda HTTP devolviendo `-1009`, se retomó el intento en la pregunta 2 tras relanzar, se rotó el corazón 3D y se entregó el intento con 5/6. Se repitió el error hasta acertar. Tras otro relanzamiento se recuperaron el 5/6 original y los cero errores pendientes.
+- SQLite devolvió `ok`. Coincidió la huella de sesiones, tarjetas, revisiones, reparaciones y checkpoints previos, excluyendo solo el nuevo registro del simulacro. Pendiente modo avión en un iPhone físico.
+- Se comprobó el resultado guardado en español con tema oscuro y se restauraron las preferencias del simulador.
+
+## Fase 6E · Tutor local del simulacro
+
+- Pasaron TypeScript y 94 pruebas. Se cubrieron todas las opciones incorrectas, la fuente asociada a cada pregunta y la respuesta controlada para opciones o referencias desconocidas.
+- En iOS con el paquete local y la sonda HTTP devolviendo `-1009`, se abrió el tutor desde el resultado anterior de 5/6 con cero errores por repasar. Se comprobó la explicación y la sección 1.6 de OpenStax. El tutor volvió a abrir tras relanzar la app con la red bloqueada.
+- Coincidió la huella completa de sesiones, tarjetas, revisiones, reparaciones y checkpoints, incluyendo el intento del simulacro. SQLite devolvió `ok`.
+- Se comprobó la explicación en español con tema oscuro y se restauraron las preferencias del simulador.
+
+## Fase 6E · Simulacro de fisiología cardiovascular y respiratoria
+
+- Pasaron TypeScript y 95 pruebas. Se verificaron la independencia de ambos intentos y la retroalimentación bilingüe del tutor para todas las opciones incorrectas.
+- En iOS con el paquete local y HTTP bloqueado en la app (`-1009`), se guardó una respuesta, se relanzó y se retomó en la pregunta 2. Se entregó con 5/6 y se abrió el tutor con la sección 19.3 de OpenStax. Al corregir el error y relanzar se recuperaron 5/6 y cero pendientes. Los enlaces externos requieren conexión.
+- El primer simulacro conservó 5/6 y cero pendientes. Coincidió la huella de sesiones, tarjetas, revisiones, reparaciones y checkpoints previos durante la comprobación final. SQLite devolvió `ok`.
+- Se abrió el resultado y el tutor en español con tema oscuro y se restauraron las preferencias. Queda pendiente el modo avión en un iPhone físico.
+
+## Fase 6E · Simulacro de fisiología renal y endocrina
+
+- Pasaron TypeScript y 95 pruebas. Se verificaron la independencia de los tres intentos, la unicidad de las preguntas del tutor y la retroalimentación bilingüe de todas las opciones incorrectas.
+- Con el paquete iOS local y HTTP bloqueado para la app (`-1009`), se retomó la pregunta 2 tras relanzar. El resultado fue 5/6. Se abrió el tutor del error con la referencia de OpenStax 25.5 y se corrigió la respuesta. Otro relanzamiento recuperó 5/6 y cero pendientes.
+- Coincidió la huella SQLite de sesiones, tarjetas, revisiones, reparaciones y checkpoints existentes antes y después del recorrido, excluyendo únicamente el nuevo intento. SQLite devolvió `ok`.
+- Se comprobó el resultado y el tutor en español con tema oscuro y se restauraron las preferencias. Queda pendiente la prueba en modo avión en un iPhone físico.
+
+## Fase 6E · Simulacro de fisiología nerviosa y muscular
+
+- Pasaron TypeScript y 95 pruebas. Se verificaron la independencia de los cuatro intentos y las explicaciones bilingües del tutor para cada distractor.
+- Con el paquete local iOS y HTTP bloqueado para la app (`-1009`), se retomó la pregunta 2 después de relanzar. Se entregó con 5/6 y se consultó la explicación de conducción saltatoria con su referencia de OpenStax 12.4. Tras corregir el error y relanzar, se recuperaron 5/6 y cero pendientes.
+- Coincidió la huella de las sesiones, tarjetas, revisiones, reparaciones y checkpoints previos antes y después del recorrido. SQLite devolvió `ok`.
+- Se comprobó el resultado y el tutor en español con tema oscuro y se restauraron las preferencias. Queda pendiente el modo avión en un iPhone físico.
+
+## Fase 6E · Simulacro de fisiología digestiva y metabolismo
+
+- Pasaron TypeScript, las 95 pruebas y la compilación de Xcode para el simulador iOS. Se comprobaron la independencia de los cinco intentos y la retroalimentación bilingüe de cada distractor con su referencia.
+- En el simulador iOS, con el paquete JS local y HTTP bloqueado para la app (`-1009`), el intento retomó la pregunta 2 tras relanzar. Se entregó con 5/6, se consultó en el tutor la explicación del error sobre secretina y se completó el repaso. Tras otro relanzamiento se recuperaron 5/6 y cero errores pendientes.
+- Coincidió la huella de las sesiones, tarjetas, revisiones, reparaciones y checkpoints previos antes y después del recorrido, excluyendo el quinto intento. SQLite devolvió `ok`.
+- Se comprobaron el resultado y el tutor en las cuatro combinaciones de inglés, español, tema claro y tema oscuro. Se restauraron las preferencias. Queda pendiente la prueba en modo avión en un iPhone físico.
+
+## Fase 6E · Simulacro del sistema linfático e inmunitario
+
+- Pasaron TypeScript, las 95 pruebas y la compilación de Xcode para el simulador iOS. Las pruebas comprobaron la reanudación independiente de los seis intentos y la retroalimentación bilingüe del tutor para cada distractor.
+- En el simulador iOS, con el paquete JS local y HTTP bloqueado para la app (`-1009`), se reanudó la pregunta 2 tras relanzar. Se entregó con 5/6 y se consultó en el tutor la explicación del drenaje linfático de la pierna con su referencia de OpenStax 21.1. Una respuesta incorrecta durante el repaso mostró la retroalimentación y permitió reintentar. Tras corregirla y relanzar, se recuperaron 5/6 y cero errores pendientes.
+- Coincidió la huella de las sesiones, tarjetas, revisiones, reparaciones y checkpoints previos, incluido el quinto simulacro. SQLite devolvió `ok`.
+- Se comprobaron el resultado y el tutor en las cuatro combinaciones de español, inglés, tema claro y tema oscuro. Se restauraron las preferencias. Queda pendiente la prueba en modo avión en un iPhone físico.
+
+## Fase 6E · Simulacro de piel y termorregulación
+
+- Pasaron TypeScript, las 95 pruebas y la compilación de Xcode para el simulador iOS. Se verificaron la reanudación independiente de los siete intentos y las explicaciones bilingües del tutor para cada distractor.
+- En el simulador iOS, con el paquete JS local y HTTP bloqueado para la app (`-1009`), se retomó la pregunta 2 tras relanzar. Se entregó con 5/6 y se consultó en el tutor la explicación sobre la epidermis y la referencia de OpenStax 5.1. El repaso mostró retroalimentación ante otra respuesta incorrecta y permitió reintentar. Tras corregir y relanzar, se recuperaron 5/6 y cero errores pendientes.
+- Coincidió la huella de sesiones, tarjetas, revisiones, reparaciones y checkpoints previos, incluido el sexto simulacro. SQLite devolvió `ok`.
+- Se comprobaron el resultado y el tutor en las cuatro combinaciones de español, inglés, tema claro y tema oscuro. Se restauraron las preferencias. Queda pendiente la prueba en modo avión en un iPhone físico.
+
+## Fase 6E · Simulacro del sistema reproductor y el ciclo menstrual
+
+- Pasaron TypeScript, las 95 pruebas y la compilación de Xcode para el simulador iOS. Se verificaron la reanudación independiente de los ocho intentos y las explicaciones bilingües para cada distractor.
+- En el simulador iOS, con el paquete JS local y HTTP bloqueado para la app (`-1009`), se retomó la pregunta 2 tras relanzar. Se entregó con 5/6 y se consultó en el tutor la explicación sobre maduración en el epidídimo y su referencia de OpenStax 27.1. Otra respuesta incorrecta durante el repaso mostró retroalimentación y permitió reintentar. Tras corregirla y relanzar, se recuperaron 5/6 y cero errores pendientes.
+- Coincidió la huella de sesiones, tarjetas, revisiones, reparaciones y checkpoints previos, incluido el séptimo simulacro. SQLite devolvió `ok`.
+- Se comprobaron el resultado y el tutor en las cuatro combinaciones de español, inglés, tema claro y tema oscuro. Se restauraron las preferencias. Queda pendiente la prueba en modo avión en un iPhone físico.
+
+## Fase 6E · Simulacro integrador con casos clínicos ficticios
+
+- Pasaron TypeScript, las 95 pruebas y la compilación de Xcode para el simulador iOS. Las pruebas comprobaron la reanudación independiente de los nueve intentos y la retroalimentación bilingüe del tutor para cada distractor.
+- En el simulador iOS, con el paquete JS local y HTTP bloqueado para la app (`-1009`), se retomó la pregunta 2 tras relanzar. Se entregó con 5/6 y se consultó en el tutor la explicación sobre humedad y evaporación y su referencia de OpenStax 24.6. Se verificó que una respuesta incorrecta en el repaso muestra retroalimentación y permite reintentar. Tras corregirla y relanzar, se recuperaron 5/6 y cero errores pendientes.
+- Coincidió la huella de sesiones, tarjetas, revisiones, reparaciones y checkpoints previos, incluido el octavo simulacro. SQLite devolvió `ok`.
+- Se comprobaron el resultado y el tutor en las cuatro combinaciones de español, inglés, tema claro y tema oscuro. Se restauraron las preferencias. Queda pendiente la prueba en modo avión en un iPhone físico.
+
+## Fase 6E · Examen final acumulativo
+
+- Pasaron TypeScript y 96 pruebas. Se verificaron la cobertura de los nueve simulacros previos, la independencia de los diez intentos y las referencias y explicaciones del tutor para cada distractor.
+- Con el paquete local iOS y HTTP bloqueado para la app (`-1009`), el examen se reanudó en la pregunta 2 tras relanzar. Se entregó con 14/15, se consultó la explicación del error sobre la articulación tibiofemoral y se repitió la pregunta. Tras otro relanzamiento se recuperaron la nota inicial de 14/15 y cero errores pendientes.
+- Coincidió la huella de sesiones, tarjetas, revisiones, reparaciones y checkpoints anteriores, excluyendo únicamente el nuevo intento. SQLite devolvió `ok`. Se comprobó el resultado y el tutor en español con tema oscuro y se restauraron las preferencias. Queda pendiente probar el modo avión en un iPhone físico.
+
+## Fase 6E · Informe por sistema y plan de repaso
+
+- Pasaron TypeScript y 97 pruebas. Se comprobó que los 11 resultados suman la nota original, que el plan prioriza los errores pendientes y que una corrección modifica el plan y conserva los aciertos originales.
+- En un simulador iOS separado, se abrió una copia del intento acumulativo con un error pendiente y HTTP bloqueado para la app (`-1009`). El plan abrió el tutor de la pregunta, mostró la referencia y permitió reintentar. Tras corregir y relanzar, se recuperaron 14/15, cero pendientes y 0/1 original en Esquelético y articular.
+- La huella de los registros previos coincidió antes y después del flujo en la copia, excluido el intento acumulativo. SQLite devolvió `ok`. El simulador de origen se usó para lectura.
+- Se comprobó el informe en español con tema oscuro. El iPhone físico emparejado carece de una instalación de Medora y el entorno no tiene una identidad de firma válida para instalarla. Quedan pendientes VoiceOver y modo avión en dispositivo físico.
+
+### Preparación de la prueba en iPhone físico
+
+Xcode generó un perfil para `app.medora.prototype` y compiló Medora para iPhone. Se firmó e instaló el paquete de desarrollo con JavaScript local en el iPhone 15 Plus emparejado. CoreDevice rechazó el lanzamiento porque el teléfono estaba bloqueado. La conexión detectada era por red local. La ejecución con VoiceOver y modo avión queda pendiente hasta conectar el teléfono por USB y desbloquearlo. Se conservó el progreso del simulador y se instaló sin desinstalar ninguna app.
+
+## Visor anatómico 3D · Cámara y selección
+
+- TypeScript y 99 pruebas pasaron. Se comprobó el encuadre adaptado al tamaño de la estructura, la interpolación que conserva la orientación y los límites del zoom.
+- En el simulador iOS se ejecutaron gestos reales de pinza en el corazón (100% a 175%) y el atlas esquelético (100% a 165%). Se anticipó la captura del segundo contacto y el visor reporta el zoom por accesibilidad al terminar el gesto.
+- El toque sobre el cráneo seleccionó el parietal izquierdo y lo enfocó. El doble toque sobre el hueso resaltado recuperó el zoom de enfoque (82% a 100%). El control de aislamiento quedó junto al modelo. Al regresar a la vista anterior se recuperó la región y el zoom del 82%. También se comprobó en el corazón el toque sobre la aorta, el aislamiento y la salida del aislamiento.
+- La huella de la base SQLite antes y después fue idéntica y `PRAGMA integrity_check` devolvió `ok`.
+
+### Actualización de la compilación del iPhone físico
+
+Se instaló y abrió en el iPhone 15 Plus la compilación firmada con el visor aprobado y el paquete JavaScript local. Se comparó una copia de SQLite antes y después de la actualización en el mismo contenedor. La huella de progreso coincidió y ambas comprobaciones de integridad devolvieron `ok`. El teléfono estaba desbloqueado y emparejado por Wi-Fi. El controlador XCTest se detuvo porque el Mac tiene deshabilitado DevToolsSecurity. Quedan pendientes la activación y la lectura de VoiceOver en iOS y el recorrido con modo avión y Wi-Fi apagado.
+
+## Visor anatómico 3D · Pantalla completa y exploración
+
+- TypeScript y 101 pruebas pasaron. Las pruebas de cámara cubren el zoom anclado al punto del gesto, el desplazamiento con dos contactos, la proyección en distintos tamaños y la posición de etiquetas en los bordes.
+- En el simulador iOS, el panel de pulmones agrupó y filtró estructuras, seleccionó el lóbulo superior izquierdo y mantuvo la selección sincronizada. Se abrió la ficha desde la etiqueta y se comprobó su referencia. Las capturas antes y después del desplazamiento muestran la línea y la etiqueta siguiendo el lóbulo. Pantalla completa conservó la selección y el zoom del 122% al entrar y salir.
+- En el atlas se probó la pinza al 130%, la búsqueda y el enfoque del parietal izquierdo, la ficha contextual y el aislamiento. La etiqueta siguió disponible al entrar en pantalla completa.
+- La huella de SQLite coincidió y la comprobación de integridad devolvió `ok`. La compilación se instaló únicamente en el simulador.
+
+## Visor 3D · Selector integrado y espacio de exploración
+
+- Pasaron TypeScript, 101 pruebas y el empaquetado local de iOS.
+- En el simulador, el selector de pulmones y músculos permaneció cerrado al entrar. La búsqueda y la selección cerraron el panel y abrieron la ficha contextual. En pulmones también se comprobó que la etiqueta seguía disponible en pantalla completa. En el atlas se encontró y enfocó el parietal izquierdo desde el panel.
+- Los modos de anatomía de los exploradores aprovechan el espacio disponible sin un listado inferior. Las pantallas de simulación conservan sus controles didácticos.
+- La huella SQLite coincidió antes y después del recorrido de pulmones, músculos y huesos. SQLite devolvió `ok`. La compilación se instaló únicamente en el simulador.
+
+## Visor 3D · Auditoría de los once sistemas
+
+- En el simulador se comprobaron corazón, pulmones, digestivo, urinario, nervioso, endocrino, linfático, piel, reproductor femenino y masculino, muscular y esqueleto. Cada explorador mostró un único botón Estructuras con el panel cerrado. Al elegir una estructura, el panel se cerró y apareció la ficha contextual.
+- Se validaron 321 entradas del visor, incluidas 206 del atlas óseo, con descripción EN/ES y referencia HTTPS. Los huesos homólogos y las familias óseas comparten notas funcionales cuando corresponde. Pasaron TypeScript y 101 pruebas.
+- SQLite devolvió `ok` y la huella de progreso coincidió antes y después. Solo se instaló en el simulador.
+
+## Visor 3D · VoiceOver con HTTP bloqueado
+
+- En el simulador iOS se verificó que el interruptor nativo de VoiceOver estaba activo. Se observó el contorno de foco y se usaron toques para enfocar y dobles toques para activar Anatomía, Estructuras, el lóbulo superior izquierdo, Más información y los controles de pantalla completa.
+- Se excluyeron los controles del modelo del árbol accesible mientras el panel está abierto, se añadió el gesto de escape accesible y el botón de etiqueta comunica si su ficha está expandida. La salida de pantalla completa se movió arriba porque el aviso de depuración tapaba la posición anterior. Se verificó la salida en la segunda pasada.
+- La sonda del paquete de prueba devolvió `-1009` tras relanzar. El modelo, la ficha y los datos de la referencia se mostraron desde el paquete local. Se comprobó la activación y el foco de VoiceOver, sin una auditoría del orden completo de lectura ni del audio.
+- TypeScript y 101 pruebas pasaron. Coincidió la huella de SQLite y la integridad devolvió `ok`. Se instaló únicamente en el simulador.
+
+## Rediseño iOS · Auditoría y validación
+
+| Superficie auditada | Decisión de diseño |
+|---|---|
+| Hoy, Aprender, Explorar, Practicar y Perfil | Una acción destacada en Hoy. Filas con separador fino para los catálogos. Simulacros, atlas 2D, laboratorios y ajustes por demanda. |
+| Bienvenida, preferencias y fichas de estructura y fuentes | Jerarquías de texto escalables, selección con marca y uso de las hojas nativas existentes. |
+| Sesiones, Memory Lab, Molecular Lab, ECG, ciclo cardíaco, casos y exámenes | La vista compartida reduce bordes. Casos prioriza la decisión actual y el examen permite desplegar las respuestas del intento. |
+| Sistemas anatómicos y simulaciones | Un visor compartido con etiquetas, fichas y selector. El modo reducido conserva acceso a Estructuras y pantalla completa. Las simulaciones conservan sus controles de aprendizaje. |
+| Arranque y navegación | Se mantienen las cinco pestañas nativas, el estado de carga y los límites de área segura. |
+
+Los componentes comunes usan los tokens de tema existentes, con tipografía del sistema y un área táctil base de 44 puntos. Se conservan las hojas contextuales del visor porque su integración mantiene la selección y la cámara durante los cambios de superficie. La sensibilidad de giro depende del tamaño del visor y de la ampliación. El feedback háptico acompaña el cambio de estructura.
+
+- TypeScript, 101 pruebas y paquete iOS local correctos.
+- Se recorrieron las cinco pestañas en inglés, se expandió el catálogo de simulacros y se comprobó la transición a español en apariencia oscura. En pulmones se verificaron el modo reducido, el selector en pantalla completa y la persistencia de la etiqueta al volver.
+- SQLite devolvió `ok` y la huella de la base coincidió después de restaurar el idioma. Instalación limitada al simulador.
+- Los once sistemas expusieron Estructuras y Ocultar controles, incluidas las vistas reproductoras femenina y masculina. En el atlas, la pinza llegó al 165 % en pantalla completa y mantuvo ese valor al salir. También se probó la búsqueda del parietal izquierdo, el aislamiento y el regreso a la vista anterior. La comprobación final de la base volvió a devolver `ok` con la misma huella.
+
+## Visor 3D · Dynamic Type, VoiceOver y cadencia de renderizado
+
+- Con el tamaño de accesibilidad máximo del simulador, se abrió Anatomía desde la vista desplazable de pulmones, se entró en pantalla completa, se buscó el lóbulo superior izquierdo y se leyó su ficha desplazable. «Enfocar estructura» devolvió al visor inmersivo. El selector y la ficha se presentan dentro de la misma superficie inmersiva para conservar la cámara y evitar el cierre de la pantalla completa al cambiar de panel.
+- Se activó VoiceOver en Ajustes del simulador. El selector excluyó el visor del árbol accesible y el foco volvió a la etiqueta del lóbulo al seleccionar. Se comprobó por el contorno de foco de VoiceOver. El recorrido abrió la etiqueta y la ficha, cerró el panel y salió de pantalla completa conservando la selección. El foco del panel se implementa con la API de accesibilidad de React Native. [AccessibilityInfo](https://reactnative.dev/docs/accessibilityinfo)
+- El instrumento Animation Hitches no admite el simulador. Se midieron los intervalos entre entregas de cuadros a Expo GL con una sonda temporal en una copia local del paquete iOS. Esta medida representa cadencia de envío, no presentación de GPU. Se excluyeron las pausas entre gestos.
+- Atlas de cuerpo completo, tres giros en pantalla completa de 2,10 s cada uno. Resultados de 58,1, 50,5 y 59,5 FPS. El percentil 95 del intervalo entre cuadros fue 16,9, 33,4 y 16,9 ms, respectivamente.
+- Simulación pulmonar, 60,0 FPS durante 18,25 s tras sustituir el temporizador por `requestAnimationFrame`. La medición inicial había dado 20,0 FPS. En la nueva medición el percentil 95 del intervalo entre cuadros fue 17,4 ms.
+- TypeScript y 101 pruebas pasaron. SQLite devolvió `ok` con la misma huella de progreso. La compilación y la sonda se instalaron exclusivamente en el simulador y se restauró el paquete sin instrumentación.
+
+## Atlas óseo · Rendimiento de rotación
+
+- El atlas agrupa las piezas estáticas en una orden de dibujo por cuadro y usa una segunda orden si hay un hueso resaltado. Reutiliza los rangos individuales para el toque y la articulación de la rodilla. Conserva las mallas originales.
+- Esqueleto completo en pantalla completa, simulador iOS 27.2. Tres rotaciones de 2,10 s dieron 60,0 FPS cada una, frente a 58,1, 50,5 y 59,5 FPS de la medición anterior. El percentil 95 del intervalo entre cuadros fue 16,9, 16,8 y 16,8 ms. La sonda temporal contó cuadros enviados a Expo GL y excluyó las pausas entre gestos.
+- Se comprobó el modelo completo, la pinza al 165 %, la selección de un hueso por toque, el aislamiento, el retorno a la vista anterior y la flexión de rodilla a 90°. Pasaron TypeScript y 101 pruebas. SQLite devolvió `ok` y su huella coincidió antes y después. Solo se instaló en el simulador.
+- En tres rotaciones largas (4,88–4,90 s), la medición simultánea obtuvo 58,4, 58,4 y 56,9 FPS. Hubo una entrega a Expo GL por cada evento de movimiento recibido en esas tres pasadas. En una pasada larga anterior sin contabilizar eventos, el mínimo fue 55,1 FPS.
+
+## Renderizador 3D compartido · Búferes de geometría
+
+- Se agruparon los atributos de posición y normales y los índices de cada modelo en dos búferes compartidos. Cada pieza mantiene su rango de índices para conservar color, profundidad, selección y deformaciones de simulación. Las partículas conservan su búfer separado.
+- Pasaron TypeScript y 102 pruebas, incluida una prueba que mezcla índices de entrada de 16 y 32 bits y comprueba los desplazamientos por encima de 65 535 vértices.
+- En el simulador se probó la apertura del selector y la ficha contextual en los once sistemas, con ambas vistas del reproductor. SQLite devolvió `ok` y la huella de progreso coincidió antes y después.
+- Se comprobó reproducción y pausa del ciclo cardíaco, respiración, tránsito digestivo y filtración renal. La sonda en el paquete local registró 20,0, 59,7, 20,2 y 20,1 FPS enviados a Expo GL, respectivamente. Corazón, digestivo y urinario mantienen sus temporizadores de reproducción existentes. Se restauró el paquete sin instrumentación en el simulador.
+
+## Simulaciones 3D · Cadencia de reproducción
+
+- Corazón, digestivo y urinario usan `requestAnimationFrame` con tiempo transcurrido por cuadro. Se conservaron las duraciones didácticas y el comportamiento de ciclo continuo del corazón y fin de recorrido de digestivo y urinario.
+- La sonda temporal midió los intervalos entre entregas a Expo GL en iOS Simulator 27.2. Los FPS corresponden al envío de cuadros. La presentación de GPU queda fuera de la medición.
+
+| Simulación | FPS anteriores | FPS medidos | Ventana | P95 entre cuadros |
+|---|---:|---:|---:|---:|
+| Corazón | 20,0 | 60,0 | 8,42 s | 18,7 ms |
+| Digestivo | 20,2 | 60,0 | 9,99 s | 19,1 ms |
+| Urinario | 20,1 | 59,6 | 9,94 s | 20,5 ms |
+
+- Se comprobó reproducción y pausa de las tres simulaciones en inglés y en español con tema oscuro. Tras restaurar las preferencias, la huella del volcado completo de SQLite coincidió con la inicial y `PRAGMA integrity_check` devolvió `ok`. Pasaron TypeScript, las 102 pruebas y la compilación Release para iOS Simulator. Se instaló y abrió la Release final sin la sonda. La huella de SQLite volvió a coincidir con la inicial.
+
+### iPhone 15 Plus · Release firmada
+
+- En iOS 27.2.1 se abrió cada simulación por enlace directo. Una sonda temporal inició y pausó la reproducción en la Release firmada y registró una ventana de unos 10 segundos tras el primer segundo de animación. Se midieron entregas de cuadros a Expo GL. La presentación de GPU queda fuera de esta medición.
+
+| Simulación | FPS medidos | Ventana | P95 entre cuadros |
+|---|---:|---:|---:|
+| Corazón | 60,1 | 9,97 s | 17,8 ms |
+| Digestivo | 60,1 | 9,99 s | 17,8 ms |
+| Urinario | 60,1 | 9,97 s | 18,2 ms |
+
+- Se instaló y abrió la Release final sin la sonda. La huella del volcado completo de SQLite coincidió con la copia previa a la instalación y ambas copias devolvieron `ok` en `PRAGMA integrity_check`.
+- VoiceOver y modo avión con Wi-Fi apagado siguen pendientes. El iPhone estaba conectado por red local y DevToolsSecurity estaba deshabilitado en el Mac, lo que impide usar el controlador XCTest.
+
+## Atlas óseo · Altura del selector de regiones
+
+- En Release para iOS Simulator se comprobó que la fila conserva botones compactos de 44 puntos en español con tema claro y crece con el texto en inglés con la categoría máxima de accesibilidad y tema oscuro. Se seleccionó Columna y se desplazó la fila horizontalmente hasta Manos. El visor ocupa la altura restante en el diseño fijo.
+- Pasaron TypeScript, las 102 pruebas y las compilaciones Release para simulador y dispositivo. Se instaló la Release en el iPhone 15 Plus y se abrió el atlas. La huella de SQLite coincidió tras la instalación y la comprobación de integridad devolvió `ok`.
+
+## Aprender y Explorar · Búsqueda y destinos 3D
+
+- Pasaron TypeScript, 103 pruebas y Xcode Release para el simulador. En la Release se buscó `sternm` en Aprender y se abrió el esternón directamente en el atlas 3D.
+- Tras reiniciar se comprobó el historial reciente. Explorar mostró el catálogo 3D sin accesos al esqueleto 2D ni al grupo de laboratorios. SQLite migró a la versión 5, devolvió `ok` y el volcado de los datos preexistentes conservó su huella al excluir la tabla nueva de historial.

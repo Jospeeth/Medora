@@ -1,0 +1,330 @@
+{
+  "id": "reproductive-menstrual-cycle-exam",
+  "version": 1,
+  "title": {
+    "en": "Reproductive system and menstrual cycle mock exam",
+    "es": "Simulacro del sistema reproductor y el ciclo menstrual"
+  },
+  "specialty": "reproductive-system-and-menstrual-cycle",
+  "simulated": false,
+  "status": "PENDING_MEDICAL_REVIEW",
+  "sourceUrls": [
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+  ],
+  "origin": "Original bilingual questions based on cited OpenStax sections.",
+  "start": "epididymal-sperm-maturation",
+  "activities": [
+    {
+      "id": "epididymal-sperm-maturation",
+      "kind": "choice",
+      "prompt": {
+        "en": "After leaving the testis, where do sperm mature and acquire the capacity for progressive motility?",
+        "es": "Después de salir del testículo, ¿dónde maduran los espermatozoides y adquieren la capacidad de desplazarse de forma progresiva?"
+      },
+      "correct": "epididymis",
+      "choices": [
+        {
+          "id": "seminiferous-tubules",
+          "label": {
+            "en": "Seminiferous tubules",
+            "es": "Túbulos seminíferos"
+          }
+        },
+        {
+          "id": "epididymis",
+          "label": {
+            "en": "Epididymis",
+            "es": "Epidídimo"
+          }
+        },
+        {
+          "id": "vas-deferens",
+          "label": {
+            "en": "Ductus deferens",
+            "es": "Conducto deferente"
+          }
+        }
+      ],
+      "feedback": {
+        "seminiferous-tubules": {
+          "en": "Spermatogenesis takes place in the seminiferous tubules inside the testis. Sperm acquire the capacity for progressive motility as they pass through the epididymis.",
+          "es": "La espermatogénesis tiene lugar en los túbulos seminíferos dentro del testículo. Los espermatozoides adquieren la capacidad de desplazarse de forma progresiva a su paso por el epidídimo."
+        },
+        "epididymis": {
+          "en": "As sperm pass through the epididymis, they mature and acquire the capacity for progressive motility.",
+          "es": "A su paso por el epidídimo, los espermatozoides maduran y adquieren la capacidad de desplazarse de forma progresiva."
+        },
+        "vas-deferens": {
+          "en": "During ejaculation, the ductus deferens carries sperm onward from the epididymis, where they have already undergone maturation.",
+          "es": "Durante la eyaculación, el conducto deferente transporta los espermatozoides desde el epidídimo, donde ya han madurado."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+      "explanation": {
+        "en": "As sperm pass through the epididymis, they mature and acquire the capacity for progressive motility.",
+        "es": "A su paso por el epidídimo, los espermatozoides maduran y adquieren la capacidad de desplazarse de forma progresiva."
+      },
+      "next": "lh-testicular-leydig"
+    },
+    {
+      "id": "lh-testicular-leydig",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which testicular cells respond directly to luteinizing hormone (LH) by increasing testosterone production?",
+        "es": "¿Qué células del testículo responden directamente a la hormona luteinizante (LH) aumentando la producción de testosterona?"
+      },
+      "correct": "leydig-cells",
+      "choices": [
+        {
+          "id": "leydig-cells",
+          "label": {
+            "en": "Leydig cells",
+            "es": "Células de Leydig"
+          }
+        },
+        {
+          "id": "sertoli-cells",
+          "label": {
+            "en": "Sertoli cells",
+            "es": "Células de Sertoli"
+          }
+        },
+        {
+          "id": "spermatogonia",
+          "label": {
+            "en": "Spermatogonia",
+            "es": "Espermatogonias"
+          }
+        }
+      ],
+      "feedback": {
+        "leydig-cells": {
+          "en": "LH stimulates Leydig cells in the tissue between the seminiferous tubules to produce testosterone.",
+          "es": "La LH estimula la producción de testosterona en las células de Leydig, situadas entre los túbulos seminíferos."
+        },
+        "sertoli-cells": {
+          "en": "Sertoli cells respond to FSH and support developing germ cells. LH stimulates testosterone production in Leydig cells.",
+          "es": "Las células de Sertoli responden a la FSH y proporcionan soporte a las células germinales en desarrollo. La LH estimula la producción de testosterona en las células de Leydig."
+        },
+        "spermatogonia": {
+          "en": "Spermatogonia give rise to sperm cells. The direct testicular target of LH for testosterone production is the Leydig cell.",
+          "es": "Las espermatogonias dan origen a los espermatozoides. La diana directa de la LH para producir testosterona en el testículo es la célula de Leydig."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system",
+      "explanation": {
+        "en": "LH stimulates Leydig cells in the tissue between the seminiferous tubules to produce testosterone.",
+        "es": "La LH estimula la producción de testosterona en las células de Leydig, situadas entre los túbulos seminíferos."
+      },
+      "next": "uterine-tube-oocyte-transport"
+    },
+    {
+      "id": "uterine-tube-oocyte-transport",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which mechanism helps move the ovulated oocyte through the uterine tube toward the uterus?",
+        "es": "¿Qué mecanismo ayuda a desplazar el ovocito ovulado por la trompa uterina hacia el útero?"
+      },
+      "correct": "tubal-cilia-muscle",
+      "choices": [
+        {
+          "id": "oocyte-flagellum",
+          "label": {
+            "en": "Movement of the oocyte’s own flagellum",
+            "es": "Movimiento del flagelo del propio ovocito"
+          }
+        },
+        {
+          "id": "cervical-mucus",
+          "label": {
+            "en": "Secretion of mucus from the cervix",
+            "es": "Secreción de moco por el cuello uterino"
+          }
+        },
+        {
+          "id": "tubal-cilia-muscle",
+          "label": {
+            "en": "Ciliary beating and smooth muscle contractions in the tube",
+            "es": "Batido ciliar y contracciones del músculo liso de la trompa"
+          }
+        }
+      ],
+      "feedback": {
+        "oocyte-flagellum": {
+          "en": "Sperm cells have a flagellum. The oocyte is moved by the cilia and smooth muscle of the uterine tube.",
+          "es": "Los espermatozoides tienen flagelo. El ovocito se desplaza por acción de los cilios y el músculo liso de la trompa uterina."
+        },
+        "cervical-mucus": {
+          "en": "Cervical mucus can influence sperm passage through the cervix. Movement of the oocyte within the tube relies on the tube’s cilia and smooth muscle.",
+          "es": "El moco cervical puede influir en el paso de los espermatozoides por el cuello uterino. El desplazamiento del ovocito dentro de la trompa depende de sus cilios y su músculo liso."
+        },
+        "tubal-cilia-muscle": {
+          "en": "Cilia move fluid toward the uterus and smooth muscle contractions help move the oocyte along the tube.",
+          "es": "Los cilios desplazan el líquido hacia el útero y las contracciones del músculo liso ayudan a mover el ovocito por la trompa."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system",
+      "explanation": {
+        "en": "Cilia move fluid toward the uterus and smooth muscle contractions help move the oocyte along the tube.",
+        "es": "Los cilios desplazan el líquido hacia el útero y las contracciones del músculo liso ayudan a mover el ovocito por la trompa."
+      },
+      "next": "preovulatory-lh-surge"
+    },
+    {
+      "id": "preovulatory-lh-surge",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which brief rise in a pituitary hormone triggers ovulation of the dominant follicle?",
+        "es": "¿Qué aumento breve de una hormona hipofisaria desencadena la ovulación del folículo dominante?"
+      },
+      "correct": "lh-surge",
+      "choices": [
+        {
+          "id": "fsh-rise",
+          "label": {
+            "en": "Rise in follicle-stimulating hormone (FSH)",
+            "es": "Aumento de la hormona foliculoestimulante (FSH)"
+          }
+        },
+        {
+          "id": "lh-surge",
+          "label": {
+            "en": "Surge in luteinizing hormone (LH)",
+            "es": "Pico de hormona luteinizante (LH)"
+          }
+        },
+        {
+          "id": "prolactin-rise",
+          "label": {
+            "en": "Rise in prolactin",
+            "es": "Aumento de prolactina"
+          }
+        }
+      ],
+      "feedback": {
+        "fsh-rise": {
+          "en": "FSH supports follicle development and can also rise near ovulation. The LH surge is the signal that triggers ovulation.",
+          "es": "La FSH favorece el desarrollo folicular y también puede aumentar cerca de la ovulación. El pico de LH es la señal que desencadena la ovulación."
+        },
+        "lh-surge": {
+          "en": "The LH surge triggers changes in the dominant follicle that lead to the release of the oocyte.",
+          "es": "El pico de LH desencadena cambios en el folículo dominante que conducen a la liberación del ovocito."
+        },
+        "prolactin-rise": {
+          "en": "Prolactin helps regulate milk production. The pituitary signal that triggers ovulation is the LH surge.",
+          "es": "La prolactina ayuda a regular la producción de leche. La señal hipofisaria que desencadena la ovulación es el pico de LH."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system",
+      "explanation": {
+        "en": "The LH surge triggers changes in the dominant follicle that lead to the release of the oocyte.",
+        "es": "El pico de LH desencadena cambios en el folículo dominante que conducen a la liberación del ovocito."
+      },
+      "next": "luteal-secretory-endometrium"
+    },
+    {
+      "id": "luteal-secretory-endometrium",
+      "kind": "choice",
+      "prompt": {
+        "en": "After ovulation, which hormone from the corpus luteum promotes the secretory phase of the endometrium?",
+        "es": "Después de la ovulación, ¿qué hormona del cuerpo lúteo favorece la fase secretora del endometrio?"
+      },
+      "correct": "luteal-progesterone",
+      "choices": [
+        {
+          "id": "luteal-estradiol",
+          "label": {
+            "en": "Estradiol",
+            "es": "Estradiol"
+          }
+        },
+        {
+          "id": "luteal-fsh",
+          "label": {
+            "en": "Follicle-stimulating hormone (FSH)",
+            "es": "Hormona foliculoestimulante (FSH)"
+          }
+        },
+        {
+          "id": "luteal-progesterone",
+          "label": {
+            "en": "Progesterone",
+            "es": "Progesterona"
+          }
+        }
+      ],
+      "feedback": {
+        "luteal-estradiol": {
+          "en": "Estradiol helps rebuild the endometrium in the proliferative phase. Progesterone drives its secretory transformation after ovulation.",
+          "es": "El estradiol ayuda a reconstruir el endometrio durante la fase proliferativa. La progesterona impulsa su transformación secretora después de la ovulación."
+        },
+        "luteal-fsh": {
+          "en": "FSH comes from the anterior pituitary and acts on ovarian follicles. The corpus luteum produces progesterone, which acts on the endometrium.",
+          "es": "La FSH procede de la adenohipófisis y actúa sobre los folículos ováricos. El cuerpo lúteo produce progesterona, que actúa sobre el endometrio."
+        },
+        "luteal-progesterone": {
+          "en": "Progesterone from the corpus luteum promotes endometrial gland secretion after ovulation.",
+          "es": "La progesterona del cuerpo lúteo favorece la secreción de las glándulas endometriales después de la ovulación."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system",
+      "explanation": {
+        "en": "Progesterone from the corpus luteum promotes endometrial gland secretion after ovulation.",
+        "es": "La progesterona del cuerpo lúteo favorece la secreción de las glándulas endometriales después de la ovulación."
+      },
+      "next": "luteal-withdrawal-menses"
+    },
+    {
+      "id": "luteal-withdrawal-menses",
+      "kind": "choice",
+      "prompt": {
+        "en": "In an ovulatory cycle without pregnancy, which change helps trigger shedding of the functional layer of the endometrium?",
+        "es": "En un ciclo ovulatorio sin embarazo, ¿qué cambio contribuye a desencadenar el desprendimiento de la capa funcional del endometrio?"
+      },
+      "correct": "progesterone-withdrawal",
+      "choices": [
+        {
+          "id": "progesterone-withdrawal",
+          "label": {
+            "en": "Progesterone falls as the corpus luteum regresses.",
+            "es": "La progesterona disminuye al involucionar el cuerpo lúteo."
+          }
+        },
+        {
+          "id": "progesterone-rise",
+          "label": {
+            "en": "Progesterone rises as the corpus luteum forms.",
+            "es": "La progesterona aumenta al formarse el cuerpo lúteo."
+          }
+        },
+        {
+          "id": "follicular-estradiol",
+          "label": {
+            "en": "Estradiol rises as new follicles grow.",
+            "es": "El estradiol aumenta al crecer los nuevos folículos."
+          }
+        }
+      ],
+      "feedback": {
+        "progesterone-withdrawal": {
+          "en": "Regression of the corpus luteum lowers progesterone and estradiol. Loss of progesterone support helps trigger menstrual shedding.",
+          "es": "La involución del cuerpo lúteo reduce la progesterona y el estradiol. La retirada del estímulo de la progesterona contribuye al desprendimiento menstrual."
+        },
+        "progesterone-rise": {
+          "en": "Rising progesterone supports the secretory endometrium after ovulation. Its later fall contributes to menstrual shedding.",
+          "es": "El aumento de progesterona sostiene el endometrio secretor tras la ovulación. Su descenso posterior contribuye al desprendimiento menstrual."
+        },
+        "follicular-estradiol": {
+          "en": "Rising follicular estradiol promotes endometrial regrowth. Shedding follows the fall in ovarian hormones at the end of the preceding luteal phase.",
+          "es": "El aumento del estradiol folicular favorece la regeneración endometrial. El desprendimiento sigue al descenso de las hormonas ováricas al final de la fase lútea anterior."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system",
+      "explanation": {
+        "en": "Regression of the corpus luteum lowers progesterone and estradiol. Loss of progesterone support helps trigger menstrual shedding.",
+        "es": "La involución del cuerpo lúteo reduce la progesterona y el estradiol. La retirada del estímulo de la progesterona contribuye al desprendimiento menstrual."
+      }
+    }
+  ]
+}

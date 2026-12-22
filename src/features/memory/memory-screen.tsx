@@ -1,3 +1,4 @@
+import { FastSinusTrace } from '@/features/clinical/clinical-rate';
 import { InferiorStTrace } from '@/features/clinical/clinical-inferior-st';
 import { PelvicOutputCurve } from '@/features/clinical/clinical-pelvic-output';
 import { RestrictedFillingCurve } from '@/features/clinical/clinical-tamponade-filling';
@@ -192,6 +193,7 @@ export function MemoryScreen() {
       {cardMolecule ? <MoleculePlate molecule={cardMolecule} quiz />
         : card.ecgId === 'long-pr' ? <EcgTrace points={longPrPoints} mark={longPrWindows[0]} />
         : card.ecgId === 'av-ratio' ? <AvRatioTrace />
+        : card.ecgId === 'fast-sinus' ? <FastSinusTrace />
         : card.ecgId === 'inferior-st' ? <InferiorStTrace />
         : card.ecgId === 'calcium-qt' ? <CalciumQtTrace />
         : card.ecgId === 'bundle-v1' ? <BundleBranchTrace />

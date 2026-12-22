@@ -6,6 +6,8 @@ import { strings } from './localization/strings';
 import { palettes } from '@/shared/theme';
 
 import { migrate } from './database/migrations';
+import { practiceExams } from '@/content/exam-catalog';
+import { learningPilots } from '@/content/learning-catalog';
 import { lessons, validateLessons, type Lesson } from '@/content/lessons';
 
 type StudyContext = {
@@ -17,7 +19,7 @@ type StudyContext = {
   savePreferences: (value: Preferences) => Promise<void>;
   checkpoints: Partial<Record<string, Checkpoint>>;
   sessions: readonly Session[];
-  saveCheckpoint: (lesson: Lesson, value: Checkpoint) => Promise<void>;
+  saveCheckpoint: (lesson: Pick<Lesson, 'id' | 'version'>, value: Checkpoint) => Promise<void>;
   complete: (lesson: Lesson, id: string, kind: Session['kind'], score: number, answers: readonly string[]) => Promise<void>;
   stats: ReturnType<typeof summarize>;
   dark: boolean;
@@ -26,6 +28,10 @@ type StudyContext = {
 };
 
 const estimatedMinutes = Object.fromEntries(lessons.map(lesson => [lesson.id, lesson.minutes]));
+
+const checkpointVersions = new Map(
+  [...lessons, ...learningPilots, ...practiceExams.map(({ exam }) => exam)].map(lesson => [lesson.id, lesson.version])
+);
 
 const Context = createContext<StudyContext | null>(null);
 
@@ -54,7 +60,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
         if (!active) return;
         setSaved(settings ? JSON.parse(settings.value) as Preferences : null);
         setCheckpoints(Object.fromEntries(savedCheckpoints
-          .filter(row => lessons.some(lesson => lesson.id === row.lesson_id && lesson.version === row.content_version))
+          .filter(row => checkpointVersions.get(row.lesson_id) === row.content_version)
           .map(row => [row.lesson_id, JSON.parse(row.value) as Checkpoint])));
         setSessions(history);
         setReady(true);
@@ -78,7 +84,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     setSaved(value);
   }
 
-  async function saveCheckpoint(lesson: Lesson, value: Checkpoint) {
+  async function saveCheckpoint(lesson: Pick<Lesson, 'id' | 'version'>, value: Checkpoint) {
     await db.runAsync(
       'INSERT OR REPLACE INTO checkpoint (lesson_id, content_version, value) VALUES (?, ?, ?)',
       lesson.id, lesson.version, JSON.stringify(value)

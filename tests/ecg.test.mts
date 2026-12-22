@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calciumBeatMs, calciumQtPoints, calciumQtWindows, bundleBranchPoints, bundleQrs, bundleTerminal, peakedTPoints, peakedTWindow, beatMs, avAtrialRate, avVentricularRate, avRatioPoints, avStripMs, longPrPoints, longPrWindows, fastSinusPoints, fastSinusRate, fastSinusRR, fastSinusRPeaks, fastSinusStripMs, ecgMarks, ecgOptionIds, ecgPoints, stripMs, voltageAt } from '../src/content/ecg.ts';
+import { inferiorStPoints, inferiorStWindow, calciumBeatMs, calciumQtPoints, calciumQtWindows, bundleBranchPoints, bundleQrs, bundleTerminal, peakedTPoints, peakedTWindow, beatMs, avAtrialRate, avVentricularRate, avRatioPoints, avStripMs, longPrPoints, longPrWindows, fastSinusPoints, fastSinusRate, fastSinusRR, fastSinusRPeaks, fastSinusStripMs, ecgMarks, ecgOptionIds, ecgPoints, stripMs, voltageAt } from '../src/content/ecg.ts';
 
 test('the two-beat ECG repeats at 75 bpm without resetting the timeline', () => {
   assert.equal(60000 / beatMs, 75);
@@ -88,5 +88,19 @@ test('the calcium comparison holds rate and QRS constant while extending ST by 1
   for (const points of Object.values(calciumQtPoints)) {
     assert.ok(points.every(([time], i) => i === 0 || time > points[i - 1][0]));
     assert.equal(points.at(-1)?.[0], calciumBeatMs);
+  }
+});
+
+test('the inferior ECG leads share timing and show reciprocal ST shifts against baseline', () => {
+  const { III, aVL } = inferiorStPoints;
+  assert.deepEqual(III.map(([time]) => time), aVL.map(([time]) => time));
+  assert.equal(III.at(-1)?.[0], beatMs);
+  for (const points of Object.values(inferiorStPoints)) {
+    assert.ok(points.every(([time], i) => i === 0 || time > points[i - 1][0]));
+    assert.equal(Math.abs(voltageAt(40, points)), 0);
+  }
+  for (const time of [inferiorStWindow.start, inferiorStWindow.end]) {
+    assert.ok(voltageAt(time, III) > 0);
+    assert.ok(voltageAt(time, aVL) < 0);
   }
 });

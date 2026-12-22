@@ -1,0 +1,333 @@
+{
+  "id": "renal-endocrine-physiology-exam",
+  "version": 1,
+  "title": {
+    "en": "Renal and endocrine physiology mock exam",
+    "es": "Simulacro de fisiología renal y endocrina"
+  },
+  "specialty": "renal-endocrine-physiology",
+  "simulated": false,
+  "status": "PENDING_MEDICAL_REVIEW",
+  "sourceUrls": [
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-8-endocrine-regulation-of-kidney-function",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-4-the-thyroid-gland",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas"
+  ],
+  "origin": "Original bilingual questions based on cited OpenStax sections.",
+  "start": "filtration-pressure",
+  "activities": [
+    {
+      "id": "filtration-pressure",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which pressure favors filtration into Bowman’s space?",
+        "es": "¿Qué presión favorece la filtración hacia el espacio de Bowman?"
+      },
+      "correct": "capillary",
+      "choices": [
+        {
+          "id": "capsular",
+          "label": {
+            "en": "Hydrostatic pressure in Bowman’s space",
+            "es": "Presión hidrostática del espacio de Bowman"
+          }
+        },
+        {
+          "id": "capillary",
+          "label": {
+            "en": "Glomerular capillary hydrostatic pressure",
+            "es": "Presión hidrostática capilar glomerular"
+          }
+        },
+        {
+          "id": "oncotic",
+          "label": {
+            "en": "Plasma oncotic pressure",
+            "es": "Presión oncótica plasmática"
+          }
+        }
+      ],
+      "feedback": {
+        "capsular": {
+          "en": "Fluid already in the capsule pushes back against filtration.",
+          "es": "El líquido que ya está en la cápsula ejerce presión en contra de la filtración."
+        },
+        "capillary": {
+          "en": "Pressure inside the glomerular capillaries drives fluid across the filtration barrier.",
+          "es": "La presión dentro de los capilares glomerulares impulsa el líquido a través de la barrera de filtración."
+        },
+        "oncotic": {
+          "en": "Plasma proteins favor water retention in the capillary and oppose filtration.",
+          "es": "Las proteínas plasmáticas favorecen la retención de agua en el capilar y se oponen a la filtración."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation",
+      "explanation": {
+        "en": "Pressure inside the glomerular capillaries drives fluid across the filtration barrier.",
+        "es": "La presión dentro de los capilares glomerulares impulsa el líquido a través de la barrera de filtración."
+      },
+      "next": "henle-water"
+    },
+    {
+      "id": "henle-water",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which limb of the loop of Henle allows water to leave by osmosis?",
+        "es": "¿Qué rama del asa de Henle permite la salida de agua por ósmosis?"
+      },
+      "correct": "descending",
+      "choices": [
+        {
+          "id": "thick-ascending",
+          "label": {
+            "en": "Thick ascending limb",
+            "es": "Rama ascendente gruesa"
+          }
+        },
+        {
+          "id": "descending",
+          "label": {
+            "en": "Thin descending limb",
+            "es": "Rama descendente delgada"
+          }
+        },
+        {
+          "id": "thin-ascending",
+          "label": {
+            "en": "Thin ascending limb",
+            "es": "Rama ascendente delgada"
+          }
+        }
+      ],
+      "feedback": {
+        "thick-ascending": {
+          "en": "This segment reabsorbs salts and has very low water permeability.",
+          "es": "Este segmento reabsorbe sales y tiene una permeabilidad al agua muy baja."
+        },
+        "descending": {
+          "en": "Water can leave the descending limb toward the more concentrated medullary interstitium.",
+          "es": "El agua puede salir de la rama descendente hacia el intersticio medular más concentrado."
+        },
+        "thin-ascending": {
+          "en": "The thin ascending segment allows salt movement but is largely impermeable to water.",
+          "es": "El segmento ascendente delgado permite el movimiento de sales y es prácticamente impermeable al agua."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption",
+      "explanation": {
+        "en": "Water can leave the descending limb toward the more concentrated medullary interstitium.",
+        "es": "El agua puede salir de la rama descendente hacia el intersticio medular más concentrado."
+      },
+      "next": "vasopressin-water"
+    },
+    {
+      "id": "vasopressin-water",
+      "kind": "choice",
+      "prompt": {
+        "en": "How does vasopressin (ADH) increase water reabsorption in collecting ducts?",
+        "es": "¿Cómo aumenta la vasopresina (ADH) la reabsorción de agua en los conductos colectores?"
+      },
+      "correct": "channels",
+      "choices": [
+        {
+          "id": "pump",
+          "label": {
+            "en": "It actively pumps water out of the lumen",
+            "es": "Bombea agua activamente fuera de la luz"
+          }
+        },
+        {
+          "id": "channels",
+          "label": {
+            "en": "It adds water channels to the luminal membrane",
+            "es": "Incorpora canales de agua a la membrana luminal"
+          }
+        },
+        {
+          "id": "remove",
+          "label": {
+            "en": "It removes water channels from the luminal membrane",
+            "es": "Retira canales de agua de la membrana luminal"
+          }
+        }
+      ],
+      "feedback": {
+        "pump": {
+          "en": "Water moves by osmosis through channels in the membrane.",
+          "es": "El agua se mueve por ósmosis a través de canales de la membrana."
+        },
+        "channels": {
+          "en": "Vasopressin increases luminal aquaporins in principal cells, making the duct more water-permeable.",
+          "es": "La vasopresina aumenta las acuaporinas de la membrana luminal de las células principales y facilita el paso del agua."
+        },
+        "remove": {
+          "en": "Removing aquaporins would reduce water permeability and limit reabsorption.",
+          "es": "Retirar acuaporinas reduciría la permeabilidad al agua y limitaría su reabsorción."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-8-endocrine-regulation-of-kidney-function",
+      "explanation": {
+        "en": "Vasopressin increases luminal aquaporins in principal cells, making the duct more water-permeable.",
+        "es": "La vasopresina aumenta las acuaporinas de la membrana luminal de las células principales y facilita el paso del agua."
+      },
+      "next": "thyroid-feedback"
+    },
+    {
+      "id": "thyroid-feedback",
+      "kind": "choice",
+      "prompt": {
+        "en": "With intact thyroid feedback, how does pituitary TSH respond when circulating thyroid hormone rises?",
+        "es": "Con la retroalimentación tiroidea intacta, ¿cómo responde la TSH hipofisaria cuando aumentan las hormonas tiroideas circulantes?"
+      },
+      "correct": "falls",
+      "choices": [
+        {
+          "id": "rises",
+          "label": {
+            "en": "It rises",
+            "es": "Aumenta"
+          }
+        },
+        {
+          "id": "falls",
+          "label": {
+            "en": "It falls",
+            "es": "Disminuye"
+          }
+        },
+        {
+          "id": "same",
+          "label": {
+            "en": "It stays constant",
+            "es": "Se mantiene constante"
+          }
+        }
+      ],
+      "feedback": {
+        "rises": {
+          "en": "Rising TSH would stimulate the thyroid further. Negative feedback reduces that stimulus.",
+          "es": "Una TSH más alta estimularía aún más la tiroides. La retroalimentación negativa reduce ese estímulo."
+        },
+        "falls": {
+          "en": "Higher thyroid hormone levels suppress TSH release through negative feedback.",
+          "es": "El aumento de hormonas tiroideas reduce la liberación de TSH por retroalimentación negativa."
+        },
+        "same": {
+          "en": "TSH responds to thyroid hormones when the feedback loop is intact.",
+          "es": "La TSH responde a las hormonas tiroideas cuando el circuito de retroalimentación está intacto."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-4-the-thyroid-gland",
+      "explanation": {
+        "en": "Higher thyroid hormone levels suppress TSH release through negative feedback.",
+        "es": "El aumento de hormonas tiroideas reduce la liberación de TSH por retroalimentación negativa."
+      },
+      "next": "pancreatic-insulin"
+    },
+    {
+      "id": "pancreatic-insulin",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which pancreatic islet cells release insulin as blood glucose rises?",
+        "es": "¿Qué células de los islotes pancreáticos liberan insulina cuando aumenta la glucemia?"
+      },
+      "correct": "beta",
+      "choices": [
+        {
+          "id": "alpha",
+          "label": {
+            "en": "Alpha cells",
+            "es": "Células alfa"
+          }
+        },
+        {
+          "id": "beta",
+          "label": {
+            "en": "Beta cells",
+            "es": "Células beta"
+          }
+        },
+        {
+          "id": "delta",
+          "label": {
+            "en": "Delta cells",
+            "es": "Células delta"
+          }
+        }
+      ],
+      "feedback": {
+        "alpha": {
+          "en": "Alpha cells release glucagon, which helps raise blood glucose.",
+          "es": "Las células alfa liberan glucagón, que ayuda a elevar la glucemia."
+        },
+        "beta": {
+          "en": "Beta cells secrete insulin, which helps lower blood glucose after a meal.",
+          "es": "Las células beta secretan insulina, que ayuda a reducir la glucemia después de comer."
+        },
+        "delta": {
+          "en": "Delta cells secrete somatostatin, which can inhibit insulin and glucagon release.",
+          "es": "Las células delta secretan somatostatina, que puede inhibir la liberación de insulina y glucagón."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas",
+      "explanation": {
+        "en": "Beta cells secrete insulin, which helps lower blood glucose after a meal.",
+        "es": "Las células beta secretan insulina, que ayuda a reducir la glucemia después de comer."
+      },
+      "next": "aldosterone-ions"
+    },
+    {
+      "id": "aldosterone-ions",
+      "kind": "choice",
+      "prompt": {
+        "en": "What effect does aldosterone have on sodium and potassium handling in the distal nephron?",
+        "es": "¿Cómo afecta la aldosterona al manejo de sodio y potasio en la nefrona distal?"
+      },
+      "correct": "sodium-in",
+      "choices": [
+        {
+          "id": "sodium-out",
+          "label": {
+            "en": "Increases sodium loss and potassium retention",
+            "es": "Aumenta la pérdida de sodio y la retención de potasio"
+          }
+        },
+        {
+          "id": "sodium-in",
+          "label": {
+            "en": "Increases sodium reabsorption and potassium secretion",
+            "es": "Aumenta la reabsorción de sodio y la secreción de potasio"
+          }
+        },
+        {
+          "id": "both-in",
+          "label": {
+            "en": "Increases reabsorption of both ions",
+            "es": "Aumenta la reabsorción de ambos iones"
+          }
+        }
+      ],
+      "feedback": {
+        "sodium-out": {
+          "en": "The direction is reversed for both ions. Aldosterone favors sodium retention and potassium excretion.",
+          "es": "El sentido está invertido para ambos iones. La aldosterona favorece la retención de sodio y la excreción de potasio."
+        },
+        "sodium-in": {
+          "en": "More sodium returns from the tubular fluid and more potassium is secreted into it.",
+          "es": "Se recupera más sodio del líquido tubular y se secreta más potasio hacia él."
+        },
+        "both-in": {
+          "en": "Sodium reabsorption increases, while aldosterone promotes potassium secretion into the tubule.",
+          "es": "Aumenta la reabsorción de sodio, mientras que la aldosterona favorece la secreción de potasio hacia el túbulo."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-8-endocrine-regulation-of-kidney-function",
+      "explanation": {
+        "en": "More sodium returns from the tubular fluid and more potassium is secreted into it.",
+        "es": "Se recupera más sodio del líquido tubular y se secreta más potasio hacia él."
+      }
+    }
+  ]
+}

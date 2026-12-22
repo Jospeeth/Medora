@@ -6,7 +6,7 @@ export const memoryDecks = [
   { lesson: heartLesson, kind: 'text' }
 ] as const;
 
-export type MemoryCard = { id: string; kind: 'text' | 'image'; moleculeId?: string; ecgId?: 'long-pr' | 'av-ratio' | 'peaked-t' | 'bundle-v1' | 'calcium-qt' | 'inferior-st'; cycleId?: 'reduced-ejection' | 'av-output' | 'thyroid-output' | 'restricted-filling' | 'pelvic-output'; heartTarget?: 'right-atrium' | 'aorta' | 'pulmonary-trunk' | 'right-ventricle' | 'right-coronary'; boneTarget?: 'proximal-humerus' | 'thorax-rib' | 'femur' | 'hip-bone' | 'pubic-symphysis'; lesson: Lesson; structure: Structure };
+export type MemoryCard = { id: string; kind: 'text' | 'image'; moleculeId?: string; ecgId?: 'long-pr' | 'av-ratio' | 'peaked-t' | 'bundle-v1' | 'calcium-qt' | 'inferior-st' | 'fast-sinus'; cycleId?: 'reduced-ejection' | 'av-output' | 'thyroid-output' | 'restricted-filling' | 'pelvic-output'; heartTarget?: 'right-atrium' | 'aorta' | 'pulmonary-trunk' | 'right-ventricle' | 'right-coronary'; boneTarget?: 'proximal-humerus' | 'thorax-rib' | 'femur' | 'hip-bone' | 'pubic-symphysis'; lesson: Lesson; structure: Structure };
 
 export const memoryCards: readonly MemoryCard[] = memoryDecks.flatMap(({ lesson, kind }) => lesson.questions.map(structure => ({
   id: `${lesson.id}/${lesson.version}/${kind}/${structure.id}`,

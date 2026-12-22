@@ -1,0 +1,340 @@
+{
+  "id": "anatomy-physiology-exam",
+  "version": 1,
+  "title": {
+    "en": "Anatomy and physiology mock exam",
+    "es": "Simulacro de anatomía y fisiología"
+  },
+  "specialty": "anatomy-physiology",
+  "simulated": false,
+  "status": "PENDING_MEDICAL_REVIEW",
+  "sourceUrls": [
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-2-digestive-system-processes-and-regulation"
+  ],
+  "origin": "Original bilingual questions based on cited anatomy and physiology references.",
+  "start": "cavity",
+  "activities": [
+    {
+      "id": "cavity",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which structure separates the thoracic and abdominopelvic cavities?",
+        "es": "¿Qué estructura separa las cavidades torácica y abdominopélvica?"
+      },
+      "correct": "diaphragm",
+      "choices": [
+        {
+          "id": "sternum",
+          "label": {
+            "en": "Sternum",
+            "es": "Esternón"
+          }
+        },
+        {
+          "id": "diaphragm",
+          "label": {
+            "en": "Diaphragm",
+            "es": "Diafragma"
+          }
+        },
+        {
+          "id": "pelvis",
+          "label": {
+            "en": "Bony pelvis",
+            "es": "Pelvis ósea"
+          }
+        }
+      ],
+      "feedback": {
+        "sternum": {
+          "en": "The sternum forms part of the anterior thoracic wall.",
+          "es": "El esternón forma parte de la pared anterior del tórax."
+        },
+        "diaphragm": {
+          "en": "The diaphragm forms the floor of the thoracic cavity and separates it from the cavity below.",
+          "es": "El diafragma forma el suelo de la cavidad torácica y la separa de la cavidad inferior."
+        },
+        "pelvis": {
+          "en": "The bony pelvis lies at the lower end of the trunk.",
+          "es": "La pelvis ósea se encuentra en el extremo inferior del tronco."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology",
+      "explanation": {
+        "en": "The diaphragm forms the floor of the thoracic cavity and separates it from the cavity below.",
+        "es": "El diafragma forma el suelo de la cavidad torácica y la separa de la cavidad inferior."
+      },
+      "next": "chamber"
+    },
+    {
+      "id": "chamber",
+      "kind": "anatomy",
+      "prompt": {
+        "en": "Which chamber is highlighted?",
+        "es": "¿Qué cavidad cardíaca está destacada?"
+      },
+      "correct": "right-atrium",
+      "choices": [
+        {
+          "id": "left-atrium",
+          "label": {
+            "en": "Left atrium",
+            "es": "Aurícula izquierda"
+          }
+        },
+        {
+          "id": "right-ventricle",
+          "label": {
+            "en": "Right ventricle",
+            "es": "Ventrículo derecho"
+          }
+        },
+        {
+          "id": "right-atrium",
+          "label": {
+            "en": "Right atrium",
+            "es": "Aurícula derecha"
+          }
+        }
+      ],
+      "feedback": {
+        "left-atrium": {
+          "en": "The left atrium receives blood from the pulmonary veins. The venae cavae empty into the right atrium.",
+          "es": "La aurícula izquierda recibe sangre de las venas pulmonares. Las venas cavas desembocan en la aurícula derecha."
+        },
+        "right-ventricle": {
+          "en": "The right ventricle receives blood across the tricuspid valve. The highlighted chamber comes before that valve.",
+          "es": "El ventrículo derecho recibe sangre a través de la tricúspide. La cavidad destacada está antes de esa válvula."
+        },
+        "right-atrium": {
+          "en": "The right atrium receives systemic venous return through the venae cavae.",
+          "es": "La aurícula derecha recibe el retorno venoso sistémico a través de las venas cavas."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+      "model": "heart",
+      "target": "right-atrium",
+      "clue": {
+        "en": "The highlighted chamber receives blood directly from the venae cavae.",
+        "es": "La cavidad destacada recibe sangre directamente de las venas cavas."
+      },
+      "explanation": {
+        "en": "The right atrium receives systemic venous return through the venae cavae.",
+        "es": "La aurícula derecha recibe el retorno venoso sistémico a través de las venas cavas."
+      },
+      "next": "inspiration"
+    },
+    {
+      "id": "inspiration",
+      "kind": "choice",
+      "prompt": {
+        "en": "What happens when the diaphragm contracts during quiet inspiration?",
+        "es": "¿Qué ocurre al contraerse el diafragma durante la inspiración tranquila?"
+      },
+      "correct": "volume-rises",
+      "choices": [
+        {
+          "id": "volume-rises",
+          "label": {
+            "en": "Thoracic volume increases",
+            "es": "Aumenta el volumen torácico"
+          }
+        },
+        {
+          "id": "volume-falls",
+          "label": {
+            "en": "Thoracic volume decreases",
+            "es": "Disminuye el volumen torácico"
+          }
+        },
+        {
+          "id": "diaphragm-rises",
+          "label": {
+            "en": "The diaphragm rises",
+            "es": "Asciende el diafragma"
+          }
+        }
+      ],
+      "feedback": {
+        "volume-rises": {
+          "en": "The diaphragm descends and thoracic volume increases, favoring air entry.",
+          "es": "El diafragma desciende y aumenta el volumen torácico, lo que favorece la entrada de aire."
+        },
+        "volume-falls": {
+          "en": "Thoracic volume falls during expiration. During inspiration, diaphragmatic contraction expands the thorax.",
+          "es": "El volumen torácico disminuye en la espiración. Durante la inspiración, la contracción diafragmática expande el tórax."
+        },
+        "diaphragm-rises": {
+          "en": "The diaphragm rises as it relaxes during quiet expiration.",
+          "es": "El diafragma asciende al relajarse durante la espiración tranquila."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+      "explanation": {
+        "en": "The diaphragm descends and thoracic volume increases, favoring air entry.",
+        "es": "El diafragma desciende y aumenta el volumen torácico, lo que favorece la entrada de aire."
+      },
+      "next": "elbow"
+    },
+    {
+      "id": "elbow",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which muscle contributes to extending the elbow?",
+        "es": "¿Qué músculo contribuye a extender el codo?"
+      },
+      "correct": "triceps",
+      "choices": [
+        {
+          "id": "biceps",
+          "label": {
+            "en": "Biceps brachii",
+            "es": "Bíceps braquial"
+          }
+        },
+        {
+          "id": "triceps",
+          "label": {
+            "en": "Triceps brachii",
+            "es": "Tríceps braquial"
+          }
+        },
+        {
+          "id": "brachialis",
+          "label": {
+            "en": "Brachialis",
+            "es": "Braquial"
+          }
+        }
+      ],
+      "feedback": {
+        "biceps": {
+          "en": "The biceps brachii contributes to elbow flexion.",
+          "es": "El bíceps braquial contribuye a la flexión del codo."
+        },
+        "triceps": {
+          "en": "The triceps brachii extends the forearm at the elbow.",
+          "es": "El tríceps braquial extiende el antebrazo en el codo."
+        },
+        "brachialis": {
+          "en": "The brachialis acts as an elbow flexor.",
+          "es": "El braquial actúa como flexor del codo."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "explanation": {
+        "en": "The triceps brachii extends the forearm at the elbow.",
+        "es": "El tríceps braquial extiende el antebrazo en el codo."
+      },
+      "next": "neuron"
+    },
+    {
+      "id": "neuron",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which ion enters through voltage-gated channels during rapid neuronal depolarization?",
+        "es": "¿Qué ion entra por canales dependientes del voltaje durante la despolarización neuronal rápida?"
+      },
+      "correct": "sodium",
+      "choices": [
+        {
+          "id": "potassium",
+          "label": {
+            "en": "Potassium",
+            "es": "Potasio"
+          }
+        },
+        {
+          "id": "chloride",
+          "label": {
+            "en": "Chloride",
+            "es": "Cloruro"
+          }
+        },
+        {
+          "id": "sodium",
+          "label": {
+            "en": "Sodium",
+            "es": "Sodio"
+          }
+        }
+      ],
+      "feedback": {
+        "potassium": {
+          "en": "Potassium efflux contributes to repolarization. Sodium entry drives rapid depolarization in this example.",
+          "es": "La salida de potasio contribuye a la repolarización. En este ejemplo, la entrada de sodio impulsa la despolarización rápida."
+        },
+        "chloride": {
+          "en": "The rising phase in this example depends on opening voltage-gated sodium channels.",
+          "es": "La fase ascendente en este ejemplo depende de la apertura de canales de sodio dependientes del voltaje."
+        },
+        "sodium": {
+          "en": "Sodium entry drives the membrane potential toward more positive values.",
+          "es": "La entrada de sodio lleva el potencial de membrana hacia valores más positivos."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential",
+      "explanation": {
+        "en": "Sodium entry drives the membrane potential toward more positive values.",
+        "es": "La entrada de sodio lleva el potencial de membrana hacia valores más positivos."
+      },
+      "next": "peristalsis"
+    },
+    {
+      "id": "peristalsis",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which process propels a bolus through the esophagus?",
+        "es": "¿Qué proceso impulsa el bolo a través del esófago?"
+      },
+      "correct": "peristalsis",
+      "choices": [
+        {
+          "id": "absorption",
+          "label": {
+            "en": "Absorption",
+            "es": "Absorción"
+          }
+        },
+        {
+          "id": "peristalsis",
+          "label": {
+            "en": "Peristalsis",
+            "es": "Peristalsis"
+          }
+        },
+        {
+          "id": "secretion",
+          "label": {
+            "en": "Secretion",
+            "es": "Secreción"
+          }
+        }
+      ],
+      "feedback": {
+        "absorption": {
+          "en": "Absorption transfers substances across an epithelial barrier. Propulsion along the esophagus uses muscular waves.",
+          "es": "La absorción transfiere sustancias a través del epitelio. La propulsión por el esófago utiliza ondas musculares."
+        },
+        "peristalsis": {
+          "en": "Coordinated waves of contraction and relaxation propel the bolus.",
+          "es": "Ondas coordinadas de contracción y relajación impulsan el bolo."
+        },
+        "secretion": {
+          "en": "Secretion releases substances. Peristaltic waves provide propulsion.",
+          "es": "La secreción libera sustancias. Las ondas peristálticas proporcionan la propulsión."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-2-digestive-system-processes-and-regulation",
+      "explanation": {
+        "en": "Coordinated waves of contraction and relaxation propel the bolus.",
+        "es": "Ondas coordinadas de contracción y relajación impulsan el bolo."
+      }
+    }
+  ]
+}

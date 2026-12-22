@@ -1,0 +1,18 @@
+[
+  {"id":"right-atrium","en":"Right atrium","es":"Aurícula derecha","parts":["FJ2424","FJ2439"]},
+  {"id":"left-atrium","en":"Left atrium","es":"Aurícula izquierda","parts":["FJ2425","FJ2438"]},
+  {"id":"right-ventricle","en":"Right ventricle","es":"Ventrículo derecho","parts":["FJ2419","FJ2423","FJ2430","FJ2437"]},
+  {"id":"left-ventricle","en":"Left ventricle","es":"Ventrículo izquierdo","parts":["FJ2418","FJ2422","FJ2429"]},
+  {"id":"aorta","en":"Aorta","es":"Aorta","parts":["FJ3413","FJ3411"]},
+  {"id":"pulmonary-trunk","en":"Pulmonary trunk and proximal branches","es":"Tronco pulmonar y ramas proximales","parts":["FJ2966","FJ3019","FJ2924"]},
+  {"id":"superior-vena-cava","en":"Superior vena cava","es":"Vena cava superior","parts":["FJ3645"]},
+  {"id":"inferior-vena-cava","en":"Inferior vena cava","es":"Vena cava inferior","parts":["FJ3441"]},
+  {"id":"pulmonary-veins","en":"Four pulmonary veins","es":"Cuatro venas pulmonares","parts":["FJ3040","FJ3020","FJ2925","FJ2944"]},
+  {"id":"right-coronary","en":"Right coronary artery","es":"Arteria coronaria derecha","parts":["FJ2667","FJ2668","FJ2670","FJ2671","FJ2672","FJ2673","FJ2674","FJ2675","FJ2676","FJ2677","FJ2692","FJ2693","FJ2694","FJ2695","FJ2696","FJ2697","FJ2698","FJ2699","FJ2700","FJ2714","FJ2715","FJ2716","FJ2717","FJ2718","FJ2719","FJ2720","FJ2721","FJ2722","FJ2723"]},
+  {"id":"left-coronary","en":"Left coronary artery","es":"Arteria coronaria izquierda","parts":["FJ2631","FJ2632","FJ2633","FJ2634","FJ2635","FJ2636","FJ2637","FJ2638","FJ2639","FJ2640","FJ2641","FJ2642","FJ2643","FJ2644","FJ2645","FJ2646","FJ2647","FJ2648","FJ2649","FJ2650","FJ2651","FJ2652","FJ2653","FJ2654","FJ2737"]},
+  {"id":"coronary-sinus","en":"Coronary sinus","es":"Seno coronario","parts":["FJ2655"]},
+  {"id":"tricuspid-1","parts":["FJ2421"]},{"id":"tricuspid-2","parts":["FJ2433"]},{"id":"tricuspid-3","parts":["FJ2436"]},
+  {"id":"mitral-1","parts":["FJ2420"]},{"id":"mitral-2","parts":["FJ2432"]},
+  {"id":"pulmonary-1","parts":["FJ2417"]},{"id":"pulmonary-2","parts":["FJ2427"]},{"id":"pulmonary-3","parts":["FJ2434"]},
+  {"id":"aortic-1","parts":["FJ2426"]},{"id":"aortic-2","parts":["FJ2431"]},{"id":"aortic-3","parts":["FJ2435"]}
+]

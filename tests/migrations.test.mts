@@ -31,7 +31,7 @@ test('creates the current schema on a fresh database and safely reruns', async (
   const { sqlite, db } = database();
   await migrate(db);
   await migrate(db);
-  assert.equal(sqlite.prepare('PRAGMA user_version').get()?.user_version, 4);
+  assert.equal(sqlite.prepare('PRAGMA user_version').get()?.user_version, 5);
   assert.equal(sqlite.prepare('PRAGMA index_list(sessions)').all().some(index => index.name === 'sessions_by_day'), true);
   sqlite.close();
 });

@@ -1,0 +1,334 @@
+{
+  "id": "integrative-clinical-exam",
+  "version": 1,
+  "title": {
+    "en": "Integrative mock exam · Fictional clinical cases",
+    "es": "Simulacro integrador · Casos clínicos ficticios"
+  },
+  "specialty": "integrative-clinical-physiology",
+  "simulated": true,
+  "status": "PENDING_MEDICAL_REVIEW",
+  "sourceUrls": [
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-6-energy-and-heat-balance",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-8-endocrine-regulation-of-kidney-function",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-5-disorders-of-acid-base-balance",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems"
+  ],
+  "origin": "Original fictional cases and bilingual questions. The cited sections verify the physiology.",
+  "start": "case-humid-heat-loss",
+  "activities": [
+    {
+      "id": "case-humid-heat-loss",
+      "kind": "choice",
+      "prompt": {
+        "en": "Fictional case 1. After a run, a runner continues sweating in hot, humid air. Compared with dry air at the same temperature and air movement, why does the same amount of sweat provide less cooling?",
+        "es": "Caso ficticio 1. Después de correr, una persona sigue sudando en un ambiente caluroso y húmedo. En comparación con aire seco a la misma temperatura y con el mismo movimiento del aire, ¿por qué enfría menos la misma cantidad de sudor?"
+      },
+      "correct": "less-sweat-evaporation",
+      "choices": [
+        {
+          "id": "greater-evaporation",
+          "label": {
+            "en": "More sweat evaporates from the skin.",
+            "es": "Se evapora más sudor de la piel."
+          }
+        },
+        {
+          "id": "less-sweat-evaporation",
+          "label": {
+            "en": "A smaller fraction of the sweat evaporates.",
+            "es": "Se evapora una proporción menor del sudor."
+          }
+        },
+        {
+          "id": "same-evaporative-cooling",
+          "label": {
+            "en": "Equal sweat production means equal evaporative cooling.",
+            "es": "La misma producción de sudor implica el mismo enfriamiento por evaporación."
+          }
+        }
+      ],
+      "feedback": {
+        "greater-evaporation": {
+          "en": "Higher humidity slows evaporation under these conditions, so less heat is removed from the skin.",
+          "es": "En estas condiciones, la humedad elevada ralentiza la evaporación y se extrae menos calor de la piel."
+        },
+        "less-sweat-evaporation": {
+          "en": "The air is already more humid, so sweat evaporates more slowly and removes less heat from the skin.",
+          "es": "El aire ya contiene más vapor de agua, por lo que el sudor se evapora más despacio y extrae menos calor de la piel."
+        },
+        "same-evaporative-cooling": {
+          "en": "Cooling depends on how much sweat changes to vapor. The amount secreted can stay the same while less evaporates.",
+          "es": "El enfriamiento depende de cuánto sudor pasa a vapor. Puede secretarse la misma cantidad aunque se evapore menos."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-6-energy-and-heat-balance",
+      "explanation": {
+        "en": "The air is already more humid, so sweat evaporates more slowly and removes less heat from the skin.",
+        "es": "El aire ya contiene más vapor de agua, por lo que el sudor se evapora más despacio y extrae menos calor de la piel."
+      },
+      "next": "case-sweat-water-conservation"
+    },
+    {
+      "id": "case-sweat-water-conservation",
+      "kind": "choice",
+      "prompt": {
+        "en": "Fictional case 1. The runner loses water through sweating and plasma osmolality rises. Which kidney response to vasopressin (ADH) helps conserve water?",
+        "es": "Caso ficticio 1. La persona pierde agua al sudar y aumenta la osmolalidad plasmática. ¿Qué respuesta renal a la vasopresina (ADH) ayuda a conservar agua?"
+      },
+      "correct": "more-collecting-duct-water",
+      "choices": [
+        {
+          "id": "more-collecting-duct-water",
+          "label": {
+            "en": "The collecting ducts become more permeable to water.",
+            "es": "Los conductos colectores se vuelven más permeables al agua."
+          }
+        },
+        {
+          "id": "less-collecting-duct-water",
+          "label": {
+            "en": "The collecting ducts become less permeable to water.",
+            "es": "Los conductos colectores se vuelven menos permeables al agua."
+          }
+        },
+        {
+          "id": "water-into-duct",
+          "label": {
+            "en": "Water moves from the medullary interstitium into the collecting duct.",
+            "es": "El agua pasa del intersticio medular al conducto colector."
+          }
+        }
+      ],
+      "feedback": {
+        "more-collecting-duct-water": {
+          "en": "Vasopressin adds water channels to the luminal surface of collecting duct cells, increasing water reabsorption.",
+          "es": "La vasopresina aumenta los canales de agua en la superficie luminal de las células de los conductos colectores y favorece la reabsorción de agua."
+        },
+        "less-collecting-duct-water": {
+          "en": "Lower permeability leaves more water in the urine. Vasopressin increases permeability so the kidneys can recover more water.",
+          "es": "Una menor permeabilidad deja más agua en la orina. La vasopresina aumenta la permeabilidad para que el riñón recupere más agua."
+        },
+        "water-into-duct": {
+          "en": "With vasopressin, water moves out of the duct down the osmotic gradient toward the medullary interstitium.",
+          "es": "Con vasopresina, el agua sale del conducto a favor del gradiente osmótico hacia el intersticio medular."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-8-endocrine-regulation-of-kidney-function",
+      "explanation": {
+        "en": "Vasopressin adds water channels to the luminal surface of collecting duct cells, increasing water reabsorption.",
+        "es": "La vasopresina aumenta los canales de agua en la superficie luminal de las células de los conductos colectores y favorece la reabsorción de agua."
+      },
+      "next": "case-altitude-oxygen-sensor"
+    },
+    {
+      "id": "case-altitude-oxygen-sensor",
+      "kind": "choice",
+      "prompt": {
+        "en": "Fictional case 2. Soon after arriving at high altitude, a traveler has a marked fall in arterial oxygen partial pressure. Which sensors detect the fall and drive an increase in ventilation?",
+        "es": "Caso ficticio 2. Poco después de llegar a gran altitud, una persona presenta una caída marcada de la presión parcial arterial de oxígeno. ¿Qué sensores detectan el descenso y estimulan la ventilación?"
+      },
+      "correct": "peripheral-chemoreceptors",
+      "choices": [
+        {
+          "id": "central-chemoreceptors",
+          "label": {
+            "en": "Central chemoreceptors in the brainstem",
+            "es": "Quimiorreceptores centrales del tronco encefálico"
+          }
+        },
+        {
+          "id": "arterial-baroreceptors",
+          "label": {
+            "en": "Arterial baroreceptors",
+            "es": "Barorreceptores arteriales"
+          }
+        },
+        {
+          "id": "peripheral-chemoreceptors",
+          "label": {
+            "en": "Peripheral chemoreceptors in the carotid and aortic bodies",
+            "es": "Quimiorreceptores periféricos de los cuerpos carotídeos y aórticos"
+          }
+        }
+      ],
+      "feedback": {
+        "central-chemoreceptors": {
+          "en": "Central chemoreceptors respond primarily to changes in pH related to CO₂. Peripheral chemoreceptors detect a fall in arterial oxygen partial pressure.",
+          "es": "Los quimiorreceptores centrales responden sobre todo a cambios de pH relacionados con el CO₂. Los periféricos detectan la caída de la presión parcial arterial de oxígeno."
+        },
+        "arterial-baroreceptors": {
+          "en": "Baroreceptors respond to stretch in the arterial wall. Peripheral chemoreceptors detect changes in arterial oxygen.",
+          "es": "Los barorreceptores responden al estiramiento de la pared arterial. Los quimiorreceptores periféricos detectan cambios en el oxígeno arterial."
+        },
+        "peripheral-chemoreceptors": {
+          "en": "Peripheral chemoreceptors detect a large fall in arterial oxygen partial pressure and signal the respiratory centers to increase ventilation.",
+          "es": "Los quimiorreceptores periféricos detectan una caída marcada de la presión parcial arterial de oxígeno y envían señales a los centros respiratorios para aumentar la ventilación."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+      "explanation": {
+        "en": "Peripheral chemoreceptors detect a large fall in arterial oxygen partial pressure and signal the respiratory centers to increase ventilation.",
+        "es": "Los quimiorreceptores periféricos detectan una caída marcada de la presión parcial arterial de oxígeno y envían señales a los centros respiratorios para aumentar la ventilación."
+      },
+      "next": "case-altitude-respiratory-ph"
+    },
+    {
+      "id": "case-altitude-respiratory-ph",
+      "kind": "choice",
+      "prompt": {
+        "en": "Fictional case 2. The traveler hyperventilates, exhaling CO₂ faster than it is produced. Before renal compensation, what changes are expected in arterial CO₂ partial pressure and pH?",
+        "es": "Caso ficticio 2. La persona hiperventila y elimina CO₂ más rápido de lo que lo produce. Antes de la compensación renal, ¿qué cambios se esperan en la presión parcial arterial de CO₂ y el pH?"
+      },
+      "correct": "lower-co2-higher-ph",
+      "choices": [
+        {
+          "id": "higher-co2-lower-ph",
+          "label": {
+            "en": "Higher CO₂ and lower pH",
+            "es": "Mayor CO₂ y menor pH"
+          }
+        },
+        {
+          "id": "lower-co2-higher-ph",
+          "label": {
+            "en": "Lower CO₂ and higher pH",
+            "es": "Menor CO₂ y mayor pH"
+          }
+        },
+        {
+          "id": "lower-co2-lower-ph",
+          "label": {
+            "en": "Lower CO₂ and lower pH",
+            "es": "Menor CO₂ y menor pH"
+          }
+        }
+      ],
+      "feedback": {
+        "higher-co2-lower-ph": {
+          "en": "This pattern would follow CO₂ retention. The traveler is losing CO₂ through ventilation.",
+          "es": "Este patrón correspondería a retención de CO₂. La persona pierde CO₂ por la ventilación."
+        },
+        "lower-co2-higher-ph": {
+          "en": "Exhaling excess CO₂ lowers its arterial partial pressure and raises pH, producing a respiratory alkalosis.",
+          "es": "La eliminación excesiva de CO₂ reduce su presión parcial arterial y eleva el pH, lo que produce una alcalosis respiratoria."
+        },
+        "lower-co2-lower-ph": {
+          "en": "The fall in CO₂ reduces hydrogen ion concentration in this isolated respiratory change, so pH rises.",
+          "es": "En esta alteración respiratoria aislada, la caída de CO₂ reduce la concentración de iones hidrógeno y el pH aumenta."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-5-disorders-of-acid-base-balance",
+      "explanation": {
+        "en": "Exhaling excess CO₂ lowers its arterial partial pressure and raises pH, producing a respiratory alkalosis.",
+        "es": "La eliminación excesiva de CO₂ reduce su presión parcial arterial y eleva el pH, lo que produce una alcalosis respiratoria."
+      },
+      "next": "case-intestinal-lymph-lipids"
+    },
+    {
+      "id": "case-intestinal-lymph-lipids",
+      "kind": "choice",
+      "prompt": {
+        "en": "Fictional case 3. A patient has reduced lymphatic drainage in the intestinal villi. After a meal, which nutrient transport route is directly affected?",
+        "es": "Caso ficticio 3. Una persona presenta drenaje linfático reducido en las vellosidades intestinales. Después de una comida, ¿qué vía de transporte de nutrientes se afecta directamente?"
+      },
+      "correct": "chylomicrons-in-lacteals",
+      "choices": [
+        {
+          "id": "glucose-to-portal-blood",
+          "label": {
+            "en": "Glucose entering portal blood",
+            "es": "Paso de glucosa a la sangre portal"
+          }
+        },
+        {
+          "id": "amino-acids-to-portal-blood",
+          "label": {
+            "en": "Amino acids entering portal blood",
+            "es": "Paso de aminoácidos a la sangre portal"
+          }
+        },
+        {
+          "id": "chylomicrons-in-lacteals",
+          "label": {
+            "en": "Chylomicron transport through lacteals",
+            "es": "Transporte de quilomicrones por los vasos quilíferos"
+          }
+        }
+      ],
+      "feedback": {
+        "glucose-to-portal-blood": {
+          "en": "Glucose reaches the portal circulation through villus blood capillaries. Chylomicrons use the lymphatic route.",
+          "es": "La glucosa llega a la circulación portal por los capilares sanguíneos de las vellosidades. Los quilomicrones usan la vía linfática."
+        },
+        "amino-acids-to-portal-blood": {
+          "en": "Amino acids enter the villus blood capillaries. Impaired lymph flow directly affects transport of chylomicrons through lacteals.",
+          "es": "Los aminoácidos entran en los capilares sanguíneos de las vellosidades. El flujo linfático reducido afecta directamente el transporte de quilomicrones por los vasos quilíferos."
+        },
+        "chylomicrons-in-lacteals": {
+          "en": "Enterocytes package long-chain dietary lipids into chylomicrons, which enter the lymphatic capillaries of the villi.",
+          "es": "Los enterocitos empaquetan lípidos de cadena larga de la dieta en quilomicrones, que entran en los capilares linfáticos de las vellosidades."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look",
+      "explanation": {
+        "en": "Enterocytes package long-chain dietary lipids into chylomicrons, which enter the lymphatic capillaries of the villi.",
+        "es": "Los enterocitos empaquetan lípidos de cadena larga de la dieta en quilomicrones, que entran en los capilares linfáticos de las vellosidades."
+      },
+      "next": "case-peripheral-lymph-edema"
+    },
+    {
+      "id": "case-peripheral-lymph-edema",
+      "kind": "choice",
+      "prompt": {
+        "en": "Fictional case 3. The patient also has leg swelling in a region with confirmed poor lymphatic drainage. Which mechanism explains the swelling directly attributable to that drainage problem?",
+        "es": "Caso ficticio 3. La persona también presenta hinchazón en una región de la pierna con drenaje linfático insuficiente confirmado. ¿Qué mecanismo explica la hinchazón atribuible directamente a ese problema de drenaje?"
+      },
+      "correct": "interstitial-retention",
+      "choices": [
+        {
+          "id": "interstitial-retention",
+          "label": {
+            "en": "Interstitial fluid and proteins are cleared less effectively.",
+            "es": "Se retiran con menor eficacia el líquido y las proteínas del intersticio."
+          }
+        },
+        {
+          "id": "increased-venous-pressure",
+          "label": {
+            "en": "Elevated venous pressure drives more fluid out of blood capillaries.",
+            "es": "El aumento de la presión venosa hace que salga más líquido de los capilares sanguíneos."
+          }
+        },
+        {
+          "id": "low-plasma-albumin",
+          "label": {
+            "en": "Reduced plasma albumin lowers plasma oncotic pressure.",
+            "es": "El descenso de albúmina plasmática reduce la presión oncótica del plasma."
+          }
+        }
+      ],
+      "feedback": {
+        "interstitial-retention": {
+          "en": "Reduced lymph drainage allows protein-rich interstitial fluid to accumulate in the affected tissue.",
+          "es": "El drenaje linfático reducido permite que se acumule líquido intersticial rico en proteínas en el tejido afectado."
+        },
+        "increased-venous-pressure": {
+          "en": "Elevated venous pressure can cause edema by increasing capillary filtration. The documented drainage problem limits removal from the tissue.",
+          "es": "El aumento de presión venosa puede causar edema al aumentar la filtración capilar. El problema de drenaje descrito limita la retirada de líquido del tejido."
+        },
+        "low-plasma-albumin": {
+          "en": "Low plasma albumin is a separate mechanism of edema. Local lymphatic dysfunction impairs clearance of interstitial fluid and proteins.",
+          "es": "La albúmina plasmática baja es otro mecanismo de edema. La disfunción linfática local dificulta la retirada del líquido y las proteínas intersticiales."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems",
+      "explanation": {
+        "en": "Reduced lymph drainage allows protein-rich interstitial fluid to accumulate in the affected tissue.",
+        "es": "El drenaje linfático reducido permite que se acumule líquido intersticial rico en proteínas en el tejido afectado."
+      }
+    }
+  ]
+}

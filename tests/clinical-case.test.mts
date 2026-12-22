@@ -303,3 +303,37 @@ test('the pelvic hemorrhage case uses the symphysis and the output comparison in
   assert.ok(item.stages.every(stage => stage.options.filter(option => option.id === stage.correct).length === 1 &&
     stage.options.every(option => option.feedback.en && option.feedback.es)));
 });
+
+test('the inferior infarction case links all three visual tools to its review deck', () => {
+  const item = findClinicalCase('clinical-inferior-infarction');
+  assert.ok(item?.reviewCards);
+  assert.deepEqual(item.stages.map(stage => stage.interactive), [
+    'inferior-st-ecg', 'inferior-coronaries-3d', 'ventricular-ejection', undefined
+  ]);
+  assert.deepEqual(item.reviewCards.map(card => [card.id, card.ecgId, card.heartTarget, card.cycleId]), [
+    ['inferior-st-strip', 'inferior-st', undefined, undefined],
+    ['right-coronary-model', undefined, 'right-coronary', undefined],
+    ['inferior-ejection-curve', undefined, undefined, 'reduced-ejection'],
+    ['inferior-infarction-diagnosis', undefined, undefined, undefined]
+  ]);
+  assert.equal(clinicalScore(['inferior-reciprocal', 'inferior-rca', 'inferior-less-filling', 'inferior-stemi'], item), 3);
+  assert.ok(item.stages.every(stage => stage.options.filter(option => option.id === stage.correct).length === 1 &&
+    stage.options.every(option => option.feedback.en && option.feedback.es)));
+});
+
+test('the tension pneumothorax case connects three interactive references with separate visual cards', () => {
+  const item = findClinicalCase('clinical-tension-pneumothorax');
+  assert.ok(item?.reviewCards);
+  assert.deepEqual(item.stages.map(stage => stage.interactive), [
+    'thorax-osteology', 'fast-sinus-ecg', 'tamponade-filling', undefined
+  ]);
+  assert.deepEqual(item.reviewCards.map(card => [card.id, card.boneTarget, card.ecgId, card.cycleId]), [
+    ['lateral-rib-plate', 'thorax-rib', undefined, undefined],
+    ['sinus-tachycardia-strip', undefined, 'fast-sinus', undefined],
+    ['obstructed-filling-curve', undefined, undefined, 'restricted-filling'],
+    ['pleural-obstructive-shock', undefined, undefined, undefined]
+  ]);
+  assert.equal(clinicalScore(['tension-rib', 'tension-sinus', 'tension-esv', 'tension-diagnosis'], item), 3);
+  assert.ok(item.stages.every(stage => stage.options.filter(option => option.id === stage.correct).length === 1 &&
+    stage.options.every(option => option.feedback.en && option.feedback.es)));
+});

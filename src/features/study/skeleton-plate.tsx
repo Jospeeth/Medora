@@ -6,10 +6,10 @@ import { Type } from '@/shared/ui';
 
 type Structure = (typeof structures)[number];
 
-export function SkeletonPlate({ onSelect, target, compact = false, region, selected }: {
+export function SkeletonPlate({ onSelect, target, compact = false, region, selected, markerIds, disabled = false }: {
   onSelect?: (structure: Structure) => void; target?: Structure; compact?: boolean;
   region?: { left: number; top: number; width: number; height: number; label: string; markers: readonly Structure[] };
-  selected?: string;
+  selected?: string; markerIds?: readonly string[]; disabled?: boolean;
 }) {
   const { colors, t, preferences } = useStudy();
   const height = region || target ? 170 : compact ? 235 : 372;
@@ -17,7 +17,7 @@ export function SkeletonPlate({ onSelect, target, compact = false, region, selec
   const fullHeight = height * 100 / frame.height;
   const fullWidth = fullHeight * 621 / 1200;
   const width = fullWidth * frame.width / 100;
-  const markers = region?.markers ?? (target ? [target] : structures);
+  const markers = region?.markers ?? (target ? [target] : markerIds ? structures.filter(bone => markerIds.includes(bone.id)) : structures);
   return <View style={[styles.plate, { backgroundColor: colors.plate, borderColor: colors.plateLine }]}>
     <Type variant="eyebrow" tone="muted" style={styles.plateLabel}>{t.front}</Type>
     <View style={{ height, width, overflow: region ? 'hidden' : 'visible' }}>
@@ -33,7 +33,7 @@ export function SkeletonPlate({ onSelect, target, compact = false, region, selec
           borderColor: !selected || selected === structure.id ? colors.onPrimary : colors.primary }]} />;
         if (onSelect) return <Pressable key={structure.id} accessibilityRole="button" testID={`marker-${structure.id}`}
           accessibilityLabel={structure.copy[preferences.locale].name}
-          accessibilityState={selected ? { selected: selected === structure.id } : undefined} onPress={() => onSelect(structure)}
+          disabled={disabled} accessibilityState={{ disabled, selected: selected === structure.id }} onPress={() => onSelect(structure)}
           style={[styles.marker, position]}>{dot}</Pressable>;
         return <View key={structure.id} pointerEvents="none" style={[styles.marker, position]}>{dot}</View>;
       })}

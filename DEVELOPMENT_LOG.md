@@ -30,3 +30,26 @@
 - Fase 5, Clinical Lab. Vigésimo segundo caso ficticio de osteomalacia, con comparación del QT, localización pélvica de pseudofracturas y tres tarjetas FSRS.
 - Fase 5, Clinical Lab. Caso 23 de taponamiento cardíaco con comparación del llenado ventricular, cavidades 3D y tres tarjetas FSRS.
 - Fase 5, Clinical Lab. Caso 24 de trauma pélvico y choque hemorrágico, con identificación de la sínfisis púbica, comparación del gasto cardíaco y tres tarjetas FSRS.
+- Fase 5, Clinical Lab. Caso 25 de infarto inferior con ECG recíproco, anatomía coronaria 3D, comparación de la eyección y cuatro tarjetas FSRS.
+- Fase 5, Clinical Lab. Caso 26 de neumotórax a tensión con osteología costal, ECG de taquicardia sinusal, comparación del llenado ventricular y cuatro tarjetas FSRS.
+- Fase 6A. Atlas de 206 huesos en 3D, selección por toque y lista bilingüe, aislamiento, vistas regionales y simulación didáctica de la rodilla derecha.
+- Fase 6B. Corazón 3D con cuatro cámaras y cuatro válvulas, exploración anatómica y ciclo sincronizado con flujo.
+- Fase 6B. Pulmones 3D con cinco lóbulos seleccionables, vía aérea proximal y diafragma, y simulación interactiva de ventilación tranquila.
+
+- **Fase 6C.** Se añadió el explorador digestivo con mallas de BodyParts3D y un recorrido didáctico con simulación de la contracción detrás del contenido. Se reutilizó el visor nativo y se conservó el esquema de SQLite.
+
+- **Fase 6C.** Se añadió el sistema urinario 3D, el esquema de filtración y la animación del recorrido bilateral de la orina. La integración reutiliza el visor y conserva el esquema y los registros de SQLite.
+
+- **Fase 6C.** Se incorporaron el atlas 3D del sistema nervioso central y la simulación del impulso. El modelo combina mallas de BodyParts3D y del Human Reference Atlas. Se conserva el estado de estudio de SQLite.
+
+- Piloto del motor de aprendizaje. Dos lecciones bilingües validan la carga JSON, las referencias a activos locales, la evaluación, los recorridos ramificados, los checkpoints y el repaso FSRS. La prueba manual de aceptación está en [TESTING.md](TESTING.md).
+
+- **Fase 6E.** Tras la aprobación del cuarto simulacro, se añadió el quinto sobre fisiología digestiva y metabolismo. Las seis preguntas bilingües, la retroalimentación y las explicaciones se incluyen en el paquete local. El examen tiene un checkpoint propio en SQLite. [Pruebas](TESTING.md) · [Revisión de contenido](MEDICAL_CONTENT_VALIDATION.md)
+
+- **Fase 6E.** Tras la aprobación del quinto simulacro, se añadió el sexto sobre el sistema linfático e inmunitario. El paquete local incluye seis preguntas bilingües, retroalimentación por respuesta y explicaciones del tutor. El intento usa un checkpoint propio en SQLite. [Pruebas](TESTING.md) · [Revisión de contenido](MEDICAL_CONTENT_VALIDATION.md)
+
+- **Fase 6E.** Tras la aprobación del sexto simulacro, se añadió el séptimo sobre piel y termorregulación. Sus seis preguntas bilingües, la retroalimentación y las explicaciones del tutor se incluyen en el paquete local. El progreso se guarda en un checkpoint propio de SQLite. [Pruebas](TESTING.md) · [Revisión de contenido](MEDICAL_CONTENT_VALIDATION.md)
+
+- **Fase 6E.** Tras la aprobación del séptimo simulacro, se añadió el octavo sobre el sistema reproductor y el ciclo menstrual. El paquete local incluye seis preguntas bilingües, retroalimentación por respuesta y explicaciones del tutor. El intento usa un checkpoint propio de SQLite. [Pruebas](TESTING.md) · [Revisión de contenido](MEDICAL_CONTENT_VALIDATION.md)
+
+- **Fase 6E.** Tras la aprobación del octavo simulacro, se añadió un simulacro integrador con tres casos ficticios y dos preguntas bilingües por caso. La retroalimentación y las explicaciones del tutor se incluyen en el paquete local. El intento usa un checkpoint propio de SQLite. [Pruebas](TESTING.md) · [Revisión de contenido](MEDICAL_CONTENT_VALIDATION.md)

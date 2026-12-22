@@ -1,0 +1,19 @@
+{
+  "female": [
+    {"id":"uterus","es":"Útero","en":"Uterus","parts":["VH_F_body_of_uterus","VH_F_fundus_of_uterus","VH_F_cornua","VH_F_lower_uterine_segment","VH_F_posterior_wall_of_uterus","VH_F_anterior_wall_of_uterus"]},
+    {"id":"cervix","es":"Cérvix","en":"Cervix","parts":["VH_F_cervix"]},
+    {"id":"vagina","es":"Vagina","en":"Vagina","parts":["VH_F_vagina"]},
+    {"id":"left-ovary","es":"Ovario izquierdo","en":"Left ovary","parts":["VH_F_left_ovary"]},
+    {"id":"right-ovary","es":"Ovario derecho","en":"Right ovary","parts":["VH_F_right_ovary"]},
+    {"id":"left-tube","es":"Trompa uterina izquierda","en":"Left uterine tube","parts":["VH_F_uterine_tube_infundibulum_L","VH_F_fibria_of_uterine_tube_L","VH_F_isthmus_of_fallopian_tube_L","VH_F_ampulla_of_uterine_tube_L"]},
+    {"id":"right-tube","es":"Trompa uterina derecha","en":"Right uterine tube","parts":["VH_F_uterine_tube_infundibulum_R","VH_F_fibria_of_uterine_tube_R","VH_F_isthmus_of_fallopian_tube_R","VH_F_ampulla_of_uterine_tube_R"]}
+  ],
+  "male": [
+    {"id":"testes","es":"Testículos","en":"Testes","parts":["Testis.l","Testis.r"]},
+    {"id":"epididymides","es":"Epidídimos","en":"Epididymides","parts":["Epididymis.l","Epididymis.r"]},
+    {"id":"ducts","es":"Conductos deferentes","en":"Ductus deferentes","parts":["Ductus deferens.l","Ductus deferens.r"]},
+    {"id":"seminal","es":"Vesículas seminales","en":"Seminal vesicles","parts":["Seminal gland.l","Seminal gland.r"]},
+    {"id":"prostate","es":"Próstata","en":"Prostate","parts":["Prostate"]},
+    {"id":"penis","es":"Pene y tejido eréctil","en":"Penis and erectile tissue","parts":["Corpus cavernosum of penis","Corpus spongiosum of penis","Glans penis"]}
+  ]
+}

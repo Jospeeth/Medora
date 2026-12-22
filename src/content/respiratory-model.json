@@ -1,0 +1,11 @@
+[
+  {"id":"right-upper","en":"Right upper lobe","es":"Lóbulo superior derecho","parts":["Superior lobe of right lung"]},
+  {"id":"right-middle","en":"Right middle lobe","es":"Lóbulo medio derecho","parts":["Middle lobe of right lung"]},
+  {"id":"right-lower","en":"Right lower lobe","es":"Lóbulo inferior derecho","parts":["Inferior lobe of right lung"]},
+  {"id":"left-upper","en":"Left upper lobe","es":"Lóbulo superior izquierdo","parts":["Superior lobe of left lung"]},
+  {"id":"left-lower","en":"Left lower lobe","es":"Lóbulo inferior izquierdo","parts":["Inferior lobe of left lung"]},
+  {"id":"trachea","en":"Trachea","es":"Tráquea","parts":["Trachea"]},
+  {"id":"right-bronchus","en":"Right main bronchus","es":"Bronquio principal derecho","parts":["Right main bronchus"]},
+  {"id":"left-bronchus","en":"Left main bronchus","es":"Bronquio principal izquierdo","parts":["Left main bronchus"]},
+  {"id":"diaphragm","en":"Diaphragm","es":"Diafragma","parts":["Diaphragm"]}
+]

@@ -1,0 +1,8 @@
+[
+  {"id":"inguinal","en":"Left inguinal nodes","es":"Ganglios inguinales izquierdos","parts":["Inferior superficial inguinal nodes.l","(Proximal deep inguinal node).l"]},
+  {"id":"iliac","en":"Iliac nodes","es":"Ganglios ilíacos","parts":["Intermediate external iliac nodes.l","Intermediate common iliac nodes"]},
+  {"id":"lumbar","en":"Lumbar nodes","es":"Ganglios lumbares","parts":["Intermediate lumbar nodes"]},
+  {"id":"venous-angle","en":"Left venous angle","es":"Ángulo venoso izquierdo","parts":["Internal jugular vein.l","Left subclavian vein"]},
+  {"id":"thymus","en":"Thymus","es":"Timo","parts":["Left lobe of thymus","Right lobe of thymus"]},
+  {"id":"spleen","en":"Spleen","es":"Bazo","parts":["Spleen"]}
+]

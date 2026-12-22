@@ -1,0 +1,332 @@
+{
+  "id": "cardiorespiratory-physiology-exam",
+  "version": 1,
+  "title": {
+    "en": "Cardiovascular and respiratory physiology mock exam",
+    "es": "Simulacro de fisiología cardiovascular y respiratoria"
+  },
+  "specialty": "cardiorespiratory-physiology",
+  "simulated": false,
+  "status": "PENDING_MEDICAL_REVIEW",
+  "sourceUrls": [
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange"
+  ],
+  "origin": "Original bilingual questions based on cited OpenStax sections.",
+  "start": "isovolumetric",
+  "activities": [
+    {
+      "id": "isovolumetric",
+      "kind": "choice",
+      "prompt": {
+        "en": "What happens to ventricular volume during isovolumetric contraction?",
+        "es": "¿Qué ocurre con el volumen ventricular durante la contracción isovolumétrica?"
+      },
+      "correct": "constant",
+      "choices": [
+        {
+          "id": "increases",
+          "label": {
+            "en": "It increases",
+            "es": "Aumenta"
+          }
+        },
+        {
+          "id": "constant",
+          "label": {
+            "en": "It stays constant",
+            "es": "Permanece constante"
+          }
+        },
+        {
+          "id": "decreases",
+          "label": {
+            "en": "It decreases",
+            "es": "Disminuye"
+          }
+        }
+      ],
+      "feedback": {
+        "increases": {
+          "en": "Volume increases during ventricular filling, while the atrioventricular valves are open.",
+          "es": "El volumen aumenta durante el llenado ventricular, con las válvulas auriculoventriculares abiertas."
+        },
+        "constant": {
+          "en": "Pressure rises while both sets of valves remain closed, so ventricular volume stays constant.",
+          "es": "La presión aumenta con ambos grupos de válvulas cerrados, por lo que el volumen permanece constante."
+        },
+        "decreases": {
+          "en": "Volume decreases during ejection, after the semilunar valves open.",
+          "es": "El volumen disminuye durante la eyección, después de que se abran las válvulas semilunares."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle",
+      "explanation": {
+        "en": "Pressure rises while both sets of valves remain closed, so ventricular volume stays constant.",
+        "es": "La presión aumenta con ambos grupos de válvulas cerrados, por lo que el volumen permanece constante."
+      },
+      "next": "output"
+    },
+    {
+      "id": "output",
+      "kind": "choice",
+      "prompt": {
+        "en": "At 75 beats/min and 80 mL/beat, what is cardiac output?",
+        "es": "Con 75 latidos/min y 80 mL/latido, ¿cuál es el gasto cardíaco?"
+      },
+      "correct": "six",
+      "choices": [
+        {
+          "id": "point-six",
+          "label": {
+            "en": "0.6 L/min",
+            "es": "0,6 L/min"
+          }
+        },
+        {
+          "id": "sixty",
+          "label": {
+            "en": "60 L/min",
+            "es": "60 L/min"
+          }
+        },
+        {
+          "id": "six",
+          "label": {
+            "en": "6 L/min",
+            "es": "6 L/min"
+          }
+        }
+      ],
+      "feedback": {
+        "point-six": {
+          "en": "Multiplication gives 6,000 mL/min. Divide by 1,000 to convert to liters.",
+          "es": "La multiplicación da 6000 mL/min. Divide entre 1000 para convertir a litros."
+        },
+        "sixty": {
+          "en": "Check the conversion: 1 L equals 1,000 mL.",
+          "es": "Comprueba la conversión: 1 L equivale a 1000 mL."
+        },
+        "six": {
+          "en": "Multiply 75 by 80 to get 6,000 mL/min, or 6 L/min.",
+          "es": "Multiplica 75 por 80 para obtener 6000 mL/min, equivalentes a 6 L/min."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+      "explanation": {
+        "en": "Multiply 75 by 80 to get 6,000 mL/min, or 6 L/min.",
+        "es": "Multiplica 75 por 80 para obtener 6000 mL/min, equivalentes a 6 L/min."
+      },
+      "next": "s2"
+    },
+    {
+      "id": "s2",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which event produces the second heart sound (S₂)?",
+        "es": "¿Qué evento produce el segundo ruido cardíaco (S₂)?"
+      },
+      "correct": "semilunar",
+      "choices": [
+        {
+          "id": "semilunar",
+          "label": {
+            "en": "Closure of the aortic and pulmonary valves",
+            "es": "Cierre de las válvulas aórtica y pulmonar"
+          }
+        },
+        {
+          "id": "av",
+          "label": {
+            "en": "Closure of the mitral and tricuspid valves",
+            "es": "Cierre de las válvulas mitral y tricúspide"
+          }
+        },
+        {
+          "id": "av-open",
+          "label": {
+            "en": "Opening of the mitral and tricuspid valves",
+            "es": "Apertura de las válvulas mitral y tricúspide"
+          }
+        }
+      ],
+      "feedback": {
+        "semilunar": {
+          "en": "S₂ is associated with closure of the semilunar valves as ventricular pressure falls.",
+          "es": "S₂ se asocia al cierre de las válvulas semilunares al caer la presión ventricular."
+        },
+        "av": {
+          "en": "Closure of the atrioventricular valves is associated with S₁.",
+          "es": "El cierre de las válvulas auriculoventriculares se asocia a S₁."
+        },
+        "av-open": {
+          "en": "These valves open as ventricular filling begins, after semilunar closure.",
+          "es": "Estas válvulas se abren al comenzar el llenado ventricular, después del cierre de las semilunares."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle",
+      "explanation": {
+        "en": "S₂ is associated with closure of the semilunar valves as ventricular pressure falls.",
+        "es": "S₂ se asocia al cierre de las válvulas semilunares al caer la presión ventricular."
+      },
+      "next": "expiration"
+    },
+    {
+      "id": "expiration",
+      "kind": "choice",
+      "prompt": {
+        "en": "What drives quiet expiration?",
+        "es": "¿Qué impulsa la espiración tranquila?"
+      },
+      "correct": "recoil",
+      "choices": [
+        {
+          "id": "abdominal",
+          "label": {
+            "en": "Active contraction of abdominal muscles",
+            "es": "Contracción activa de los abdominales"
+          }
+        },
+        {
+          "id": "recoil",
+          "label": {
+            "en": "Elastic recoil as inspiratory muscles relax",
+            "es": "Retroceso elástico al relajarse los músculos inspiratorios"
+          }
+        },
+        {
+          "id": "diaphragm",
+          "label": {
+            "en": "Further contraction of the diaphragm",
+            "es": "Contracción adicional del diafragma"
+          }
+        }
+      ],
+      "feedback": {
+        "abdominal": {
+          "en": "Abdominal contraction can assist forced expiration. Quiet expiration relies mainly on elastic recoil.",
+          "es": "La contracción abdominal puede ayudar en la espiración forzada. La espiración tranquila depende principalmente del retroceso elástico."
+        },
+        "recoil": {
+          "en": "Recoil reduces lung volume and raises alveolar pressure above atmospheric pressure.",
+          "es": "El retroceso reduce el volumen pulmonar y eleva la presión alveolar por encima de la atmosférica."
+        },
+        "diaphragm": {
+          "en": "Diaphragmatic contraction increases thoracic volume during inspiration.",
+          "es": "La contracción diafragmática aumenta el volumen torácico durante la inspiración."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+      "explanation": {
+        "en": "Recoil reduces lung volume and raises alveolar pressure above atmospheric pressure.",
+        "es": "El retroceso reduce el volumen pulmonar y eleva la presión alveolar por encima de la atmosférica."
+      },
+      "next": "oxygen"
+    },
+    {
+      "id": "oxygen",
+      "kind": "choice",
+      "prompt": {
+        "en": "Why does oxygen diffuse from alveoli into pulmonary capillary blood?",
+        "es": "¿Por qué difunde el oxígeno desde los alvéolos a la sangre capilar pulmonar?"
+      },
+      "correct": "gradient",
+      "choices": [
+        {
+          "id": "blood-higher",
+          "label": {
+            "en": "Incoming blood has higher oxygen partial pressure",
+            "es": "La sangre entrante tiene mayor presión parcial de oxígeno"
+          }
+        },
+        {
+          "id": "active",
+          "label": {
+            "en": "The respiratory membrane pumps oxygen",
+            "es": "La membrana respiratoria bombea oxígeno"
+          }
+        },
+        {
+          "id": "gradient",
+          "label": {
+            "en": "Alveolar oxygen partial pressure is higher",
+            "es": "La presión parcial alveolar de oxígeno es mayor"
+          }
+        }
+      ],
+      "feedback": {
+        "blood-higher": {
+          "en": "That gradient would favor diffusion in the opposite direction.",
+          "es": "Ese gradiente favorecería la difusión en sentido contrario."
+        },
+        "active": {
+          "en": "Oxygen crosses the respiratory membrane by diffusion down its partial-pressure gradient.",
+          "es": "El oxígeno cruza la membrana respiratoria por difusión a favor de su gradiente de presión parcial."
+        },
+        "gradient": {
+          "en": "Alveolar oxygen partial pressure exceeds that of incoming pulmonary capillary blood.",
+          "es": "La presión parcial alveolar de oxígeno supera la de la sangre capilar pulmonar entrante."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange",
+      "explanation": {
+        "en": "Alveolar oxygen partial pressure exceeds that of incoming pulmonary capillary blood.",
+        "es": "La presión parcial alveolar de oxígeno supera la de la sangre capilar pulmonar entrante."
+      },
+      "next": "dead-space"
+    },
+    {
+      "id": "dead-space",
+      "kind": "choice",
+      "prompt": {
+        "en": "What is anatomical dead space?",
+        "es": "¿Qué es el espacio muerto anatómico?"
+      },
+      "correct": "conducting",
+      "choices": [
+        {
+          "id": "conducting",
+          "label": {
+            "en": "Air in conducting airways that does not reach alveoli",
+            "es": "Aire de las vías de conducción que no llega a los alvéolos"
+          }
+        },
+        {
+          "id": "residual",
+          "label": {
+            "en": "Air remaining after maximal expiration",
+            "es": "Aire que queda tras una espiración máxima"
+          }
+        },
+        {
+          "id": "tidal",
+          "label": {
+            "en": "The total air moved in a quiet breath",
+            "es": "Todo el aire movilizado en una respiración tranquila"
+          }
+        }
+      ],
+      "feedback": {
+        "conducting": {
+          "en": "Air in the conducting zone does not take part in alveolar gas exchange on that breath.",
+          "es": "El aire de la zona de conducción no participa en el intercambio gaseoso alveolar de esa respiración."
+        },
+        "residual": {
+          "en": "That describes residual volume. Anatomical dead space refers to the conducting airways.",
+          "es": "Eso describe el volumen residual. El espacio muerto anatómico se refiere a las vías de conducción."
+        },
+        "tidal": {
+          "en": "That describes tidal volume. Only part of it reaches the alveoli.",
+          "es": "Eso describe el volumen corriente. Solo parte de él llega a los alvéolos."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+      "explanation": {
+        "en": "Air in the conducting zone does not take part in alveolar gas exchange on that breath.",
+        "es": "El aire de la zona de conducción no participa en el intercambio gaseoso alveolar de esa respiración."
+      }
+    }
+  ]
+}

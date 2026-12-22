@@ -10,6 +10,12 @@ const rrWindows = fastSinusRPeaks.slice(1).map((end, index) => ({ start: fastSin
 const fastCycle = cardiacCycle(fastSinusRate, defaults.fillingVolume);
 const referenceCycle = cardiacCycle(defaults.rate, defaults.fillingVolume);
 
+export function FastSinusTrace({ mark }: { mark?: { start: number; end: number } }) {
+  const es = useStudy().preferences.locale === 'es';
+  return <EcgTrace points={fastSinusPoints} duration={fastSinusStripMs} divisions={30} mark={mark}
+      label={es ? 'ECG esquemático con complejos regulares' : 'Schematic ECG with regular complexes'} />;
+}
+
 export function ClinicalSinusEcg() {
   const { preferences } = useStudy();
   const es = preferences.locale === 'es';
@@ -17,8 +23,7 @@ export function ClinicalSinusEcg() {
   const region = mark === 'p' ? fastSinusP : rrWindows[mark];
   return <Card>
     <Type variant="heading">{es ? 'Derivación II · Trazado sintético' : 'Lead II · Synthetic trace'}</Type>
-    <EcgTrace points={fastSinusPoints} duration={fastSinusStripMs} divisions={30} mark={region}
-      label={es ? 'ECG esquemático con complejos regulares y región resaltada' : 'Schematic ECG with regular complexes and highlighted region'} />
+    <FastSinusTrace mark={region} />
     <Row title={es ? 'Onda P' : 'P wave'} selected={mark === 'p'} onPress={() => setMark('p')} testID="fast-pulse-mark-p" />
     {rrWindows.map((window, index) => <Row key={window.start} title={`R${index + 1}–R${index + 2}`}
       selected={mark === index} onPress={() => setMark(index)} testID={`fast-pulse-mark-rr-${index}`} />)}

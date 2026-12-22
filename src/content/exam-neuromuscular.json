@@ -1,0 +1,332 @@
+{
+  "id": "neuromuscular-physiology-exam",
+  "version": 1,
+  "title": {
+    "en": "Nervous system and muscle physiology mock exam",
+    "es": "Simulacro de fisiología nerviosa y muscular"
+  },
+  "specialty": "neuromuscular-physiology",
+  "simulated": false,
+  "status": "PENDING_MEDICAL_REVIEW",
+  "sourceUrls": [
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension"
+  ],
+  "origin": "Original bilingual questions based on cited OpenStax sections.",
+  "start": "saltatory-nodes",
+  "activities": [
+    {
+      "id": "saltatory-nodes",
+      "kind": "choice",
+      "prompt": {
+        "en": "Where is the action potential regenerated along a myelinated axon?",
+        "es": "¿Dónde se regenera el potencial de acción a lo largo de un axón mielinizado?"
+      },
+      "correct": "nodes",
+      "choices": [
+        {
+          "id": "internodes",
+          "label": {
+            "en": "Under the myelin between nodes",
+            "es": "Bajo la mielina entre nodos"
+          }
+        },
+        {
+          "id": "nodes",
+          "label": {
+            "en": "At the nodes of Ranvier",
+            "es": "En los nodos de Ranvier"
+          }
+        },
+        {
+          "id": "terminal",
+          "label": {
+            "en": "Only at the axon terminal",
+            "es": "Solo en la terminal del axón"
+          }
+        }
+      ],
+      "feedback": {
+        "internodes": {
+          "en": "Between nodes, depolarization spreads passively along the axon.",
+          "es": "Entre nodos, la despolarización se propaga de forma pasiva a lo largo del axón."
+        },
+        "nodes": {
+          "en": "Voltage-gated sodium channels at the nodes renew the electrical signal.",
+          "es": "Los canales de sodio dependientes de voltaje de los nodos regeneran la señal eléctrica."
+        },
+        "terminal": {
+          "en": "The signal is renewed at successive nodes before it reaches the terminal.",
+          "es": "La señal se regenera en nodos sucesivos antes de llegar a la terminal."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential",
+      "explanation": {
+        "en": "Voltage-gated sodium channels at the nodes renew the electrical signal.",
+        "es": "Los canales de sodio dependientes de voltaje de los nodos regeneran la señal eléctrica."
+      },
+      "next": "absolute-refractory"
+    },
+    {
+      "id": "absolute-refractory",
+      "kind": "choice",
+      "prompt": {
+        "en": "What prevents a second action potential during the absolute refractory period?",
+        "es": "¿Qué impide un segundo potencial de acción durante el período refractario absoluto?"
+      },
+      "correct": "inactivated",
+      "choices": [
+        {
+          "id": "pump",
+          "label": {
+            "en": "The sodium–potassium pump stops",
+            "es": "Se detiene la bomba sodio-potasio"
+          }
+        },
+        {
+          "id": "inactivated",
+          "label": {
+            "en": "Voltage-gated sodium channels are inactivated",
+            "es": "Los canales de sodio dependientes de voltaje están inactivados"
+          }
+        },
+        {
+          "id": "potassium",
+          "label": {
+            "en": "Potassium efflux alone",
+            "es": "Solo la salida de potasio"
+          }
+        }
+      ],
+      "feedback": {
+        "pump": {
+          "en": "This brief limit reflects channel gating. The pump helps maintain ion gradients over time.",
+          "es": "Este límite breve depende del estado de los canales. La bomba ayuda a mantener los gradientes iónicos a lo largo del tiempo."
+        },
+        "inactivated": {
+          "en": "Inactivated sodium channels must recover before they can open again.",
+          "es": "Los canales de sodio inactivados deben recuperarse antes de poder abrirse de nuevo."
+        },
+        "potassium": {
+          "en": "Continued potassium efflux helps explain the need for a stronger stimulus during the relative refractory period.",
+          "es": "La salida persistente de potasio ayuda a explicar por qué se necesita un estímulo mayor en el período refractario relativo."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential",
+      "explanation": {
+        "en": "Inactivated sodium channels must recover before they can open again.",
+        "es": "Los canales de sodio inactivados deben recuperarse antes de poder abrirse de nuevo."
+      },
+      "next": "presynaptic-calcium"
+    },
+    {
+      "id": "presynaptic-calcium",
+      "kind": "choice",
+      "prompt": {
+        "en": "What directly triggers synaptic vesicle fusion at a typical chemical synapse?",
+        "es": "¿Qué desencadena directamente la fusión de vesículas en una sinapsis química típica?"
+      },
+      "correct": "calcium-in",
+      "choices": [
+        {
+          "id": "sodium-in",
+          "label": {
+            "en": "Sodium entry during the axonal action potential",
+            "es": "Entrada de sodio durante el potencial de acción axonal"
+          }
+        },
+        {
+          "id": "calcium-in",
+          "label": {
+            "en": "Calcium entry into the presynaptic terminal",
+            "es": "Entrada de calcio en la terminal presináptica"
+          }
+        },
+        {
+          "id": "receptor",
+          "label": {
+            "en": "Activation of postsynaptic receptors",
+            "es": "Activación de receptores postsinápticos"
+          }
+        }
+      ],
+      "feedback": {
+        "sodium-in": {
+          "en": "Sodium helps propagate the electrical signal. Calcium entry at the terminal couples that signal to vesicle fusion.",
+          "es": "El sodio ayuda a propagar la señal eléctrica. La entrada de calcio en la terminal conecta esa señal con la fusión vesicular."
+        },
+        "calcium-in": {
+          "en": "Terminal depolarization opens calcium channels. The rise in intracellular calcium triggers fusion and release.",
+          "es": "La despolarización de la terminal abre canales de calcio. El aumento del calcio intracelular desencadena la fusión y la liberación."
+        },
+        "receptor": {
+          "en": "Postsynaptic receptors respond after the released transmitter crosses the cleft.",
+          "es": "Los receptores postsinápticos responden después de que el transmisor liberado cruza la hendidura."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons",
+      "explanation": {
+        "en": "Terminal depolarization opens calcium channels. The rise in intracellular calcium triggers fusion and release.",
+        "es": "La despolarización de la terminal abre canales de calcio. El aumento del calcio intracelular desencadena la fusión y la liberación."
+      },
+      "next": "skeletal-troponin"
+    },
+    {
+      "id": "skeletal-troponin",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which protein binds calcium to expose the myosin-binding sites on skeletal muscle actin?",
+        "es": "¿Qué proteína se une al calcio para exponer los sitios de unión para miosina en la actina del músculo esquelético?"
+      },
+      "correct": "troponin",
+      "choices": [
+        {
+          "id": "tropomyosin",
+          "label": {
+            "en": "Tropomyosin",
+            "es": "Tropomiosina"
+          }
+        },
+        {
+          "id": "troponin",
+          "label": {
+            "en": "Troponin",
+            "es": "Troponina"
+          }
+        },
+        {
+          "id": "myosin",
+          "label": {
+            "en": "Myosin",
+            "es": "Miosina"
+          }
+        }
+      ],
+      "feedback": {
+        "tropomyosin": {
+          "en": "Tropomyosin moves to uncover the sites after calcium binds to troponin.",
+          "es": "La tropomiosina se desplaza y deja libres los sitios después de que el calcio se une a la troponina."
+        },
+        "troponin": {
+          "en": "Calcium binding to troponin changes the position of tropomyosin, allowing myosin to bind actin.",
+          "es": "La unión del calcio a la troponina cambia la posición de la tropomiosina y permite que la miosina se una a la actina."
+        },
+        "myosin": {
+          "en": "Myosin binds the sites after they are exposed. Troponin senses the rise in calcium.",
+          "es": "La miosina se une a los sitios una vez expuestos. La troponina responde al aumento de calcio."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation",
+      "explanation": {
+        "en": "Calcium binding to troponin changes the position of tropomyosin, allowing myosin to bind actin.",
+        "es": "La unión del calcio a la troponina cambia la posición de la tropomiosina y permite que la miosina se una a la actina."
+      },
+      "next": "crossbridge-detachment"
+    },
+    {
+      "id": "crossbridge-detachment",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which event releases a skeletal muscle myosin head from actin during the cross-bridge cycle?",
+        "es": "¿Qué evento separa una cabeza de miosina de la actina durante el ciclo de puentes cruzados en el músculo esquelético?"
+      },
+      "correct": "atp-binding",
+      "choices": [
+        {
+          "id": "phosphate-release",
+          "label": {
+            "en": "Release of inorganic phosphate",
+            "es": "Liberación de fosfato inorgánico"
+          }
+        },
+        {
+          "id": "atp-binding",
+          "label": {
+            "en": "Binding of a new ATP molecule to myosin",
+            "es": "Unión de una nueva molécula de ATP a la miosina"
+          }
+        },
+        {
+          "id": "atp-hydrolysis",
+          "label": {
+            "en": "Hydrolysis of ATP by myosin",
+            "es": "Hidrólisis de ATP por la miosina"
+          }
+        }
+      ],
+      "feedback": {
+        "phosphate-release": {
+          "en": "Phosphate release is associated with the force-generating stroke. Detachment follows ATP binding.",
+          "es": "La liberación de fosfato se asocia al golpe de fuerza. La separación ocurre al unirse ATP."
+        },
+        "atp-binding": {
+          "en": "ATP binding releases myosin from actin. Subsequent ATP hydrolysis prepares the head for another cycle.",
+          "es": "La unión de ATP separa la miosina de la actina. Su hidrólisis posterior prepara la cabeza para otro ciclo."
+        },
+        "atp-hydrolysis": {
+          "en": "Hydrolysis repositions the head after ATP binding has already released it.",
+          "es": "La hidrólisis recoloca la cabeza después de que la unión de ATP ya la ha separado."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation",
+      "explanation": {
+        "en": "ATP binding releases myosin from actin. Subsequent ATP hydrolysis prepares the head for another cycle.",
+        "es": "La unión de ATP separa la miosina de la actina. Su hidrólisis posterior prepara la cabeza para otro ciclo."
+      },
+      "next": "motor-recruitment"
+    },
+    {
+      "id": "motor-recruitment",
+      "kind": "choice",
+      "prompt": {
+        "en": "How does motor unit recruitment increase skeletal muscle force?",
+        "es": "¿Cómo aumenta la fuerza del músculo esquelético el reclutamiento de unidades motoras?"
+      },
+      "correct": "more-units",
+      "choices": [
+        {
+          "id": "bigger-spikes",
+          "label": {
+            "en": "By increasing the amplitude of each motor neuron action potential",
+            "es": "Aumentando la amplitud de cada potencial de acción de la motoneurona"
+          }
+        },
+        {
+          "id": "more-units",
+          "label": {
+            "en": "By activating additional motor neurons and their muscle fibers",
+            "es": "Activando más motoneuronas y las fibras musculares que inervan"
+          }
+        },
+        {
+          "id": "faster-only",
+          "label": {
+            "en": "By increasing only the firing rate of already active units",
+            "es": "Aumentando solo la frecuencia de descarga de las unidades ya activas"
+          }
+        }
+      ],
+      "feedback": {
+        "bigger-spikes": {
+          "en": "Recruitment changes how many motor units are active. It does not rely on larger action potentials.",
+          "es": "El reclutamiento cambia cuántas unidades motoras están activas. No depende de potenciales de acción de mayor amplitud."
+        },
+        "more-units": {
+          "en": "Each recruited motor unit adds the force of the fibers it activates.",
+          "es": "Cada unidad motora reclutada suma la fuerza de las fibras que activa."
+        },
+        "faster-only": {
+          "en": "Faster firing can increase force through summation. Recruitment brings additional units into action.",
+          "es": "Una descarga más frecuente puede aumentar la fuerza por sumación. El reclutamiento incorpora unidades adicionales."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension",
+      "explanation": {
+        "en": "Each recruited motor unit adds the force of the fibers it activates.",
+        "es": "Cada unidad motora reclutada suma la fuerza de las fibras que activa."
+      }
+    }
+  ]
+}

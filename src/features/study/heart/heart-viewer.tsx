@@ -1,8 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { router } from 'expo-router';
+import type { ElbowFrame } from '@/features/muscles/elbow-motion';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { GLView, type ExpoWebGLRenderingContext } from 'expo-gl';
-import { PanResponder, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useStudy } from '@/core/study-store';
 import { Icon, Type } from '@/shared/ui';
+import type { HeartFrame } from '@/features/cardiac/heart-flow';
+import type { TransitFrame } from '@/features/digestive/transit';
+import type { UrineFrame } from '@/features/urinary/urine-flow';
+import { cameraZoom, type CameraPose } from '../model/camera';
+import { getAnatomyCatalog, type AnatomyItem } from '@/content/anatomy-viewer-catalog';
+import { AnatomyStage, useAnatomyLabel } from '../model/anatomy-stage';
+import { useCamera } from '../model/use-camera';
 import { createHeartScene } from './heart-scene';
 
 const initialPose = { yaw: 0, pitch: 0, zoom: 1 };
@@ -13,94 +22,243 @@ const copy = {
     reset: 'Restablecer vista', loading: 'Cargando modelo del corazón', failed: 'No se pudo abrir la vista 3D. Usa la lista de estructuras o la pista de texto.', isolate: 'Aislar', all: 'Mostrar corazón completo', model: 'Modelo interactivo del corazón' }
 };
 
-export function HeartViewer({ target, compact = false, initiallyIsolated = false }: { target?: string; compact?: boolean; initiallyIsolated?: boolean }) {
+export function HeartViewer({ target, compact = false, initiallyIsolated = false, complete = false, frame, breath, digestive = false, transit, urinary = false, urine, nervous = false, endocrine = false, lymphatic = false, lymphPoint, skin = false, reproductive, muscular, elbow, onSelect, fill = false, onMore, structures }: {
+  structures?: readonly AnatomyItem[]; fill?: boolean; onMore?: (id: string) => void; target?: string; onSelect?: (id?: string) => void; compact?: boolean; initiallyIsolated?: boolean; complete?: boolean; frame?: HeartFrame; breath?: number; digestive?: boolean; transit?: TransitFrame; urinary?: boolean; urine?: UrineFrame; nervous?: boolean; endocrine?: boolean; lymphatic?: boolean; skin?: boolean; reproductive?: 'female' | 'male'; muscular?: 'atlas' | 'elbow'; elbow?: ElbowFrame; lymphPoint?: [number, number, number];
+}) {
   const { preferences, dark, colors } = useStudy();
-  const labels = copy[preferences.locale];
+  const es = preferences.locale === 'es';
+  const respiratory = breath !== undefined;
+  const labels = muscular ? { ...copy[preferences.locale],
+    model: es ? 'Modelo muscular interactivo' : 'Interactive muscular model',
+    loading: es ? 'Cargando sistema muscular' : 'Loading muscular model',
+    all: es ? 'Mostrar todos los músculos' : 'Show all muscles'
+  } : reproductive ? { ...copy[preferences.locale],
+    model: es ? 'Modelo reproductor interactivo' : 'Interactive reproductive anatomy',
+    loading: es ? 'Cargando anatomía reproductora' : 'Loading reproductive anatomy',
+    all: es ? 'Mostrar todos los órganos' : 'Show all organs'
+  } : skin ? { ...copy[preferences.locale],
+    model: es ? 'Corte esquemático de piel en 3D' : 'Schematic 3D skin section',
+    loading: es ? 'Cargando corte de piel 3D' : 'Loading 3D skin section',
+    all: es ? 'Mostrar todas las capas' : 'Show all layers'
+  } : lymphatic ? { ...copy[preferences.locale],
+    model: es ? 'Modelo interactivo linfático' : 'Interactive lymphatic model',
+    loading: es ? 'Cargando sistema linfático 3D' : 'Loading 3D lymphatic system',
+    all: es ? 'Mostrar todas las estructuras' : 'Show all structures'
+  } : endocrine ? { ...copy[preferences.locale],
+    model: es ? 'Modelo interactivo del eje tiroideo' : 'Interactive thyroid axis model',
+    loading: es ? 'Cargando eje tiroideo 3D' : 'Loading 3D thyroid axis',
+    all: es ? 'Mostrar todo el eje' : 'Show whole axis'
+  } : nervous ? { ...copy[preferences.locale],
+    model: es ? 'Modelo interactivo del encéfalo y la médula espinal' : 'Interactive brain and spinal cord model',
+    loading: es ? 'Cargando sistema nervioso 3D' : 'Loading 3D nervous system',
+    all: es ? 'Mostrar todas las estructuras' : 'Show all structures'
+  } : urinary ? { ...copy[preferences.locale],
+    model: es ? 'Modelo interactivo del sistema urinario' : 'Interactive urinary system model',
+    loading: es ? 'Cargando sistema urinario 3D' : 'Loading 3D urinary system',
+    all: es ? 'Mostrar todas las estructuras' : 'Show all structures'
+  } : digestive ? { ...copy[preferences.locale],
+    model: es ? 'Modelo interactivo del tubo digestivo' : 'Interactive digestive tract model',
+    loading: es ? 'Cargando sistema digestivo 3D' : 'Loading 3D digestive system',
+    all: es ? 'Mostrar todas las estructuras' : 'Show all structures'
+  } : respiratory ? { ...copy[preferences.locale],
+    model: es ? 'Modelo interactivo de los pulmones' : 'Interactive lung model',
+    loading: es ? 'Cargando pulmones 3D' : 'Loading 3D lungs',
+    all: es ? 'Mostrar todos los componentes' : 'Show all structures'
+  } : copy[preferences.locale];
   const scene = useRef<Awaited<ReturnType<typeof createHeartScene>> | null>(null);
   const active = useRef(true);
-  const pose = useRef({ ...initialPose });
-  const start = useRef({ ...initialPose });
-  const view = useRef({ dark, target, isolated: initiallyIsolated });
+  const generation = useRef(0);
+  const label = useAnatomyLabel();
+  const catalog = useMemo(() => getAnatomyCatalog({
+    complete, respiratory, digestive, urinary, nervous, endocrine, lymphatic, skin, reproductive, muscular,
+  }), [complete, respiratory, digestive, urinary, nervous, endocrine, lymphatic, skin, reproductive, muscular]);
+  const viewerId = muscular ? 'muscular' : reproductive ? 'reproductive' : skin ? 'skin' : lymphatic ? 'lymphatic'
+    : endocrine ? 'endocrine' : nervous ? 'nervous' : urinary ? 'urinary' : digestive ? 'digestive'
+      : respiratory ? 'lungs' : 'heart';
+  const initialView = muscular === 'elbow' ? { ...initialPose, yaw: -.95 } : nervous || endocrine ? { ...initialPose, yaw: .45 } : initialPose;
+  const { viewport, pose, move, stop, reportZoom, reportedZoom, panHandlers } = useCamera(initialView, render);
+  const lastTap = useRef<{ x: number; y: number; at: number; id?: string } | undefined>(undefined);
+  const [selection, setSelection] = useState(target);
+  const previous = useRef<{ pose: CameraPose; selection?: string; isolated: boolean } | undefined>(undefined);
+  const [hasPrevious, setHasPrevious] = useState(false);
+  const view = useRef({ dark, target, isolated: initiallyIsolated, frame, breath, transit, urine, lymphPoint, elbow });
   const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [isolated, setIsolated] = useState(initiallyIsolated);
 
   function render() {
-    const { dark, target, isolated } = view.current;
-    scene.current?.draw(pose.current, dark ? [0.10, 0.12, 0.17] : [0.91, 0.92, 0.95], target, isolated);
+    const { dark, target, isolated, frame, breath, transit, urine, lymphPoint, elbow } = view.current;
+    scene.current?.draw(pose.current, dark ? [0.10, 0.12, 0.17] : [0.91, 0.92, 0.95], target, isolated, frame, breath, transit, urine, lymphPoint, elbow);
+    if (target && !compact) label.update(scene.current?.project(pose.current, target, breath ?? 0, elbow));
   }
 
   useEffect(() => {
-    view.current = { dark, target, isolated };
+    view.current = { dark, target: selection, isolated, frame, breath, transit, urine, lymphPoint, elbow };
     render();
-  }, [dark, target, isolated]);
+  }, [dark, selection, isolated, frame, breath, transit, urine, lymphPoint, elbow]);
+
+  useEffect(() => {
+    if (target === view.current.target) return;
+    if (target) focus(target);
+    else {
+      setSelection(undefined);
+      setIsolated(false);
+      const frame = scene.current?.framing();
+      if (frame) move({ ...pose.current, frame, zoom: 1, offset: [0, 0] });
+    }
+  }, [target]);
 
   useEffect(() => {
     active.current = true;
     return () => {
       active.current = false;
+      generation.current++;
       scene.current?.dispose();
       scene.current = null;
     };
   }, []);
 
   async function load(gl: ExpoWebGLRenderingContext) {
+    const request = ++generation.current;
     try {
-      const next = await createHeartScene(gl);
-      if (!active.current) { next.dispose(); return; }
+      const next = await createHeartScene(gl, complete, respiratory, digestive, urinary, nervous, endocrine, lymphatic, skin, reproductive, muscular);
+      if (!active.current || generation.current !== request) { next.dispose(); return; }
+      scene.current?.dispose();
       scene.current = next;
+      pose.current.frame ??= (view.current.target && (!compact || view.current.isolated)
+        ? next.framing(view.current.target) : undefined) ?? next.framing();
       render();
       setStatus('ready');
     } catch {
-      if (active.current) setStatus('failed');
+      if (active.current && generation.current === request) setStatus('failed');
     }
   }
 
-  const gesture = useRef(PanResponder.create({
-    onMoveShouldSetPanResponder: (_, move) => Math.abs(move.dx) > 5 || Math.abs(move.dy) > 5,
-    onPanResponderGrant: () => { start.current = { ...pose.current }; },
-    onPanResponderMove: (_, move) => {
-      pose.current.yaw = start.current.yaw + move.dx * 0.012;
-      pose.current.pitch = Math.max(-1.4, Math.min(1.4, start.current.pitch + move.dy * 0.012));
-      render();
+  function remember() {
+    previous.current = { pose: { ...pose.current }, selection: view.current.target, isolated: view.current.isolated };
+    setHasPrevious(true);
+  }
+
+  function focus(id: string) {
+    const frame = scene.current?.framing(id);
+    const changed = id !== view.current.target;
+    if (frame && changed) remember();
+    setSelection(id);
+    if (frame) move({ ...pose.current, frame, zoom: 1, offset: [0, 0] });
+  }
+
+  function pick(x: number, y: number, now: number) {
+    const { width, height } = viewport.current;
+    if (!scene.current || !width || !height || x < 0 || y < 0 || x >= width || y >= height) return;
+    const last = lastTap.current;
+    if (last && now - last.at < 300 && Math.hypot(last.x - x, last.y - y) < 25) {
+      lastTap.current = undefined;
+      const selectedId = last.id ?? view.current.target;
+      if (selectedId) { focus(selectedId); return; }
     }
-  })).current;
+    const { dark, target, isolated, frame, breath, transit, urine, lymphPoint, elbow } = view.current;
+    const id = scene.current.draw(pose.current, dark ? [.10, .12, .17] : [.91, .92, .95],
+      target, isolated, frame, breath, transit, urine, lymphPoint, elbow, [x / width, y / height]);
+    lastTap.current = { x, y, at: now, id };
+    if (!id) return;
+    focus(id);
+    onSelect?.(id);
+  }
+
+  function reset() {
+    remember();
+    setSelection(compact ? target : undefined);
+    if (!compact) onSelect?.(undefined);
+    setIsolated(compact && initiallyIsolated);
+    move({ ...initialView, frame: scene.current?.framing(compact && initiallyIsolated ? target : undefined), offset: [0, 0] });
+  }
+
+  function back() {
+    const saved = previous.current;
+    if (!saved) return;
+    previous.current = undefined;
+    setHasPrevious(false);
+    setSelection(saved.selection);
+    onSelect?.(saved.selection);
+    setIsolated(saved.isolated);
+    move(saved.pose);
+  }
 
   const controls = [
     ['arrow.left', labels.left, () => { pose.current.yaw -= Math.PI / 6; }],
     ['arrow.right', labels.right, () => { pose.current.yaw += Math.PI / 6; }],
-    ['minus', labels.zoomOut, () => { pose.current.zoom = Math.max(0.65, pose.current.zoom - 0.18); }],
-    ['plus', labels.zoomIn, () => { pose.current.zoom = Math.min(1.8, pose.current.zoom + 0.18); }],
-    ['arrow.counterclockwise', labels.reset, () => { pose.current = { ...initialPose }; setIsolated(initiallyIsolated); }]
+    ['minus', labels.zoomOut, () => { pose.current.zoom = cameraZoom(pose.current.zoom / 1.22); }],
+    ['plus', labels.zoomIn, () => { pose.current.zoom = cameraZoom(pose.current.zoom * 1.22); }],
   ] as const;
 
-  return <View style={[styles.plate, { backgroundColor: colors.surface, borderColor: colors.line }]}>
-    <View style={{ height: compact ? 174 : 250 }} {...gesture.panHandlers}>
-      <GLView style={styles.fill} onContextCreate={load} accessibilityLabel={labels.model} testID="heart-model" />
-      {status !== 'ready' && <View pointerEvents="none" style={styles.message}>
-        <Type variant="small">{status === 'loading' ? labels.loading : labels.failed}</Type>
+  function switchSurface() {
+    stop();
+    generation.current++;
+    scene.current?.dispose();
+    scene.current = null;
+    setStatus('loading');
+  }
+
+  function choose(id: string) {
+    if (isolated && id !== selection) setIsolated(false);
+    focus(id);
+    onSelect?.(id);
+  }
+
+  function isolate() {
+    if (!selection) return;
+    remember();
+    setIsolated(value => !value);
+    focus(selection);
+  }
+
+  const items = structures ?? catalog.items;
+  const item = items.find(structure => structure.id === selection);
+  const fallback = selection?.replace(/[-_]+/g, ' ');
+  const selected = item ?? (selection && fallback ? { id: selection, en: fallback, es: fallback } : undefined);
+
+  return <View style={[styles.plate, fill && { flex: 1 }, { backgroundColor: colors.surface, borderColor: colors.line }]}>
+    <AnatomyStage onLearn={complete ? () => router.push({ pathname: '/session', params: { lesson: 'heart-orientation' } }) : undefined} fill={fill} onMore={onMore} id={viewerId} compact={compact} ready={status === 'ready'} label={label}
+      selected={selected} system={catalog.system} items={items} isolated={isolated}
+      onChoose={choose} onIsolate={isolate} onModeChange={switchSurface} onLayout={(width, height) => {
+        viewport.current = { width: Math.max(1, width), height: Math.max(1, height) };
+        render();
+      }}
+      renderViewport={expanded => <View style={expanded ? styles.fill : { height: compact ? 174 : 340 }} {...panHandlers}>
+        <GLView pointerEvents="none" style={styles.fill} onContextCreate={load}
+          accessibilityLabel={labels.model} accessibilityValue={{ text: `${reportedZoom}%` }} testID={`${viewerId}-model`} />
+        {status === 'ready' && !compact && <Pressable style={styles.fill} accessible={false}
+          importantForAccessibility="no" onPress={event => pick(event.nativeEvent.locationX, event.nativeEvent.locationY, event.nativeEvent.timestamp)} />}
+        {status !== 'ready' && <View pointerEvents="none" style={styles.message}>
+          <Type variant="small">{status === 'loading' ? labels.loading : labels.failed}</Type>
+        </View>}
       </View>}
-    </View>
-    {status === 'ready' && <>
-      {!compact && <Type variant="small" tone="muted" style={styles.hint}>{labels.drag}</Type>}
-      <View style={styles.controls}>
-        {controls.map(([icon, label, run]) => <Pressable key={icon} accessibilityRole="button" accessibilityLabel={label}
-          testID={`heart-${icon}`} style={styles.control} onPress={() => { run(); render(); }}>
+      renderControls={fullscreen => <>
+        {controls.map(([icon, label, run], index) => (!fullscreen || index >= 2) && <Pressable key={icon}
+          accessibilityRole="button" accessibilityLabel={label} testID={`heart-${icon}`}
+          style={styles.control} onPress={() => { stop(); run(); render(); reportZoom(); }}>
           <Icon name={icon} color={colors.primary} />
         </Pressable>)}
-        {target && <Pressable testID="heart-isolate" accessibilityRole="button" accessibilityLabel={isolated ? labels.all : labels.isolate}
-          accessibilityState={{ selected: isolated }} style={styles.control} onPress={() => setIsolated(value => !value)}>
+        <Pressable testID="heart-arrow.counterclockwise" accessibilityRole="button"
+          accessibilityLabel={es ? 'Vista general' : 'Overview'} style={styles.control} onPress={reset}>
+          <Icon name="arrow.counterclockwise" color={colors.primary} />
+        </Pressable>
+        {!compact && hasPrevious && <Pressable testID="heart-previous-view" accessibilityRole="button"
+          accessibilityLabel={es ? 'Vista anterior' : 'Previous view'} style={styles.control} onPress={back}>
+          <Icon name="arrow.uturn.backward" color={colors.primary} />
+        </Pressable>}
+        {selection && <Pressable testID="heart-isolate" accessibilityRole="button" accessibilityLabel={isolated ? labels.all : labels.isolate}
+          accessibilityState={{ selected: isolated }} style={styles.control} onPress={isolate}>
           <Icon name={isolated ? 'square.stack.fill' : 'viewfinder'} color={colors.primary} />
         </Pressable>}
-      </View>
-    </>}
+      </>} />
   </View>;
+
 }
 
 const styles = StyleSheet.create({
   plate: { borderWidth: 1, borderRadius: 22, overflow: 'hidden' },
-  controls: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
   control: { minWidth: 46, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   fill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
   message: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', padding: 16 },
-  hint: { textAlign: 'center', paddingTop: 8 }
+  hint: { textAlign: 'center', padding: 8 }
 });

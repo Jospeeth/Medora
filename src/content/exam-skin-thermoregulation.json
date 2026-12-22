@@ -1,0 +1,332 @@
+{
+  "id": "skin-thermoregulation-exam",
+  "version": 1,
+  "title": {
+    "en": "Skin and thermoregulation mock exam",
+    "es": "Simulacro de piel y termorregulación"
+  },
+  "specialty": "skin-and-thermoregulation",
+  "simulated": false,
+  "status": "PENDING_MEDICAL_REVIEW",
+  "sourceUrls": [
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-3-functions-of-the-integumentary-system",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-6-energy-and-heat-balance"
+  ],
+  "origin": "Original bilingual questions based on cited OpenStax sections.",
+  "start": "avascular-epidermis",
+  "activities": [
+    {
+      "id": "avascular-epidermis",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which layer at the skin surface lacks blood vessels?",
+        "es": "¿Qué capa en la superficie de la piel carece de vasos sanguíneos?"
+      },
+      "correct": "epidermis",
+      "choices": [
+        {
+          "id": "dermis",
+          "label": {
+            "en": "Dermis",
+            "es": "Dermis"
+          }
+        },
+        {
+          "id": "epidermis",
+          "label": {
+            "en": "Epidermis",
+            "es": "Epidermis"
+          }
+        },
+        {
+          "id": "hypodermis",
+          "label": {
+            "en": "Hypodermis",
+            "es": "Hipodermis"
+          }
+        }
+      ],
+      "feedback": {
+        "dermis": {
+          "en": "The dermis contains blood vessels, including capillary loops just below the epidermis.",
+          "es": "La dermis contiene vasos sanguíneos, entre ellos asas capilares justo por debajo de la epidermis."
+        },
+        "epidermis": {
+          "en": "The epidermis forms the outer epithelial layer. Its living cells receive nutrients by diffusion from the vascular dermis below.",
+          "es": "La epidermis forma la capa epitelial externa. Sus células vivas reciben nutrientes por difusión desde la dermis vascularizada que se encuentra debajo."
+        },
+        "hypodermis": {
+          "en": "The hypodermis contains blood vessels and lies beneath the dermis.",
+          "es": "La hipodermis contiene vasos sanguíneos y se sitúa por debajo de la dermis."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+      "explanation": {
+        "en": "The epidermis forms the outer epithelial layer. Its living cells receive nutrients by diffusion from the vascular dermis below.",
+        "es": "La epidermis forma la capa epitelial externa. Sus células vivas reciben nutrientes por difusión desde la dermis vascularizada que se encuentra debajo."
+      },
+      "next": "eccrine-surface-duct"
+    },
+    {
+      "id": "eccrine-surface-duct",
+      "kind": "choice",
+      "prompt": {
+        "en": "Which gland releases sweat directly onto the skin surface for evaporative cooling?",
+        "es": "¿Qué glándula vierte sudor directamente sobre la superficie de la piel para favorecer el enfriamiento por evaporación?"
+      },
+      "correct": "eccrine",
+      "choices": [
+        {
+          "id": "eccrine",
+          "label": {
+            "en": "Eccrine sweat gland",
+            "es": "Glándula sudorípara ecrina"
+          }
+        },
+        {
+          "id": "apocrine",
+          "label": {
+            "en": "Apocrine sweat gland",
+            "es": "Glándula sudorípara apocrina"
+          }
+        },
+        {
+          "id": "sebaceous",
+          "label": {
+            "en": "Sebaceous gland",
+            "es": "Glándula sebácea"
+          }
+        }
+      ],
+      "feedback": {
+        "eccrine": {
+          "en": "An eccrine duct carries watery sweat to a pore on the skin surface.",
+          "es": "El conducto ecrino lleva el sudor acuoso hasta un poro en la superficie de la piel."
+        },
+        "apocrine": {
+          "en": "Apocrine glands typically empty into hair follicles. Eccrine glands deliver thermoregulatory sweat to surface pores.",
+          "es": "Las glándulas apocrinas suelen desembocar en folículos pilosos. Las ecrinas llevan el sudor termorregulador hasta poros de la superficie."
+        },
+        "sebaceous": {
+          "en": "Sebaceous glands produce sebum, an oily secretion. Eccrine glands produce the watery sweat used for cooling.",
+          "es": "Las glándulas sebáceas producen sebo, una secreción grasa. Las ecrinas producen el sudor acuoso que contribuye al enfriamiento."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin",
+      "explanation": {
+        "en": "An eccrine duct carries watery sweat to a pore on the skin surface.",
+        "es": "El conducto ecrino lleva el sudor acuoso hasta un poro en la superficie de la piel."
+      },
+      "next": "cutaneous-heat-vasodilation"
+    },
+    {
+      "id": "cutaneous-heat-vasodilation",
+      "kind": "choice",
+      "prompt": {
+        "en": "During a rise in body temperature, which vascular response carries more heat from the body core to the skin?",
+        "es": "Cuando sube la temperatura corporal, ¿qué respuesta vascular transporta más calor desde el interior del cuerpo hasta la piel?"
+      },
+      "correct": "skin-vasodilation",
+      "choices": [
+        {
+          "id": "skin-vasoconstriction",
+          "label": {
+            "en": "Cutaneous vasoconstriction",
+            "es": "Vasoconstricción cutánea"
+          }
+        },
+        {
+          "id": "muscle-vasodilation",
+          "label": {
+            "en": "Vasodilation confined to skeletal muscle",
+            "es": "Vasodilatación limitada al músculo esquelético"
+          }
+        },
+        {
+          "id": "skin-vasodilation",
+          "label": {
+            "en": "Cutaneous vasodilation",
+            "es": "Vasodilatación cutánea"
+          }
+        }
+      ],
+      "feedback": {
+        "skin-vasoconstriction": {
+          "en": "Vasoconstriction reduces skin blood flow. Vasodilation increases the amount of warm blood reaching the surface.",
+          "es": "La vasoconstricción reduce el flujo sanguíneo cutáneo. La vasodilatación aumenta la cantidad de sangre caliente que llega a la superficie."
+        },
+        "muscle-vasodilation": {
+          "en": "Vasodilation in muscle increases local perfusion. More blood needs to reach the skin to increase heat delivery to its surface.",
+          "es": "La vasodilatación muscular aumenta la perfusión local. Para llevar más calor a la superficie, debe llegar más sangre a la piel."
+        },
+        "skin-vasodilation": {
+          "en": "Vasodilation increases skin blood flow, carrying more heat outward where it can be dissipated under suitable conditions.",
+          "es": "La vasodilatación aumenta el flujo sanguíneo cutáneo y lleva más calor a la superficie, donde puede disiparse si las condiciones lo permiten."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-3-functions-of-the-integumentary-system",
+      "explanation": {
+        "en": "Vasodilation increases skin blood flow, carrying more heat outward where it can be dissipated under suitable conditions.",
+        "es": "La vasodilatación aumenta el flujo sanguíneo cutáneo y lleva más calor a la superficie, donde puede disiparse si las condiciones lo permiten."
+      },
+      "next": "cutaneous-cold-vasoconstriction"
+    },
+    {
+      "id": "cutaneous-cold-vasoconstriction",
+      "kind": "choice",
+      "prompt": {
+        "en": "In a cold environment, how does cutaneous vasoconstriction help conserve body heat?",
+        "es": "En un ambiente frío, ¿cómo ayuda la vasoconstricción cutánea a conservar el calor corporal?"
+      },
+      "correct": "less-skin-flow",
+      "choices": [
+        {
+          "id": "more-skin-flow",
+          "label": {
+            "en": "It increases blood flow near the skin surface.",
+            "es": "Aumenta el flujo sanguíneo cerca de la superficie de la piel."
+          }
+        },
+        {
+          "id": "less-skin-flow",
+          "label": {
+            "en": "It reduces blood flow near the skin surface.",
+            "es": "Reduce el flujo sanguíneo cerca de la superficie de la piel."
+          }
+        },
+        {
+          "id": "vascular-heat-production",
+          "label": {
+            "en": "It generates heat in the skin as its main effect.",
+            "es": "Su efecto principal es generar calor en la piel."
+          }
+        }
+      ],
+      "feedback": {
+        "more-skin-flow": {
+          "en": "Increasing skin blood flow brings more heat to the surface. Vasoconstriction reduces that flow.",
+          "es": "Al aumentar el flujo sanguíneo cutáneo, llega más calor a la superficie. La vasoconstricción reduce ese flujo."
+        },
+        "less-skin-flow": {
+          "en": "Less warm blood reaches superficial tissues, reducing heat transfer from the core toward the cold environment.",
+          "es": "Llega menos sangre caliente a los tejidos superficiales y se reduce la transferencia de calor desde el interior del cuerpo hacia el ambiente frío."
+        },
+        "vascular-heat-production": {
+          "en": "Its main effect is to limit heat loss by reducing skin blood flow. Shivering is a separate response that increases heat production.",
+          "es": "Su efecto principal es limitar la pérdida de calor al reducir el flujo cutáneo. Los escalofríos son otra respuesta que aumenta la producción de calor."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-3-functions-of-the-integumentary-system",
+      "explanation": {
+        "en": "Less warm blood reaches superficial tissues, reducing heat transfer from the core toward the cold environment.",
+        "es": "Llega menos sangre caliente a los tejidos superficiales y se reduce la transferencia de calor desde el interior del cuerpo hacia el ambiente frío."
+      },
+      "next": "humidity-evaporative-cooling"
+    },
+    {
+      "id": "humidity-evaporative-cooling",
+      "kind": "choice",
+      "prompt": {
+        "en": "At the same air temperature, air movement, and sweat secretion, what happens to evaporative cooling as relative humidity rises?",
+        "es": "Con la misma temperatura del aire, movimiento del aire y secreción de sudor, ¿qué ocurre con el enfriamiento por evaporación cuando aumenta la humedad relativa?"
+      },
+      "correct": "less-evaporation",
+      "choices": [
+        {
+          "id": "more-evaporation",
+          "label": {
+            "en": "More sweat evaporates and cooling increases.",
+            "es": "Se evapora más sudor y aumenta el enfriamiento."
+          }
+        },
+        {
+          "id": "same-evaporation",
+          "label": {
+            "en": "Cooling stays the same because sweat secretion is unchanged.",
+            "es": "El enfriamiento se mantiene porque la secreción de sudor es la misma."
+          }
+        },
+        {
+          "id": "less-evaporation",
+          "label": {
+            "en": "Less sweat evaporates and cooling decreases.",
+            "es": "Se evapora menos sudor y disminuye el enfriamiento."
+          }
+        }
+      ],
+      "feedback": {
+        "more-evaporation": {
+          "en": "At the same temperature, more humid air reduces the transfer of water vapor away from wet skin.",
+          "es": "A la misma temperatura, un aire más húmedo reduce la transferencia de vapor de agua desde la piel mojada."
+        },
+        "same-evaporation": {
+          "en": "The amount secreted and the amount evaporated can differ. Cooling depends on how much sweat actually evaporates.",
+          "es": "La cantidad secretada puede diferir de la cantidad evaporada. El enfriamiento depende de cuánto sudor llega a evaporarse."
+        },
+        "less-evaporation": {
+          "en": "Higher humidity slows evaporation under the stated conditions, so sweat removes less heat from the skin.",
+          "es": "En las condiciones indicadas, una humedad mayor ralentiza la evaporación y el sudor retira menos calor de la piel."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-6-energy-and-heat-balance",
+      "explanation": {
+        "en": "Higher humidity slows evaporation under the stated conditions, so sweat removes less heat from the skin.",
+        "es": "En las condiciones indicadas, una humedad mayor ralentiza la evaporación y el sudor retira menos calor de la piel."
+      },
+      "next": "shivering-heat-production"
+    },
+    {
+      "id": "shivering-heat-production",
+      "kind": "choice",
+      "prompt": {
+        "en": "How does shivering help maintain body temperature in the cold?",
+        "es": "¿Cómo contribuyen los escalofríos a mantener la temperatura corporal en el frío?"
+      },
+      "correct": "muscle-heat",
+      "choices": [
+        {
+          "id": "muscle-heat",
+          "label": {
+            "en": "Involuntary skeletal muscle contractions increase heat production.",
+            "es": "Las contracciones involuntarias del músculo esquelético aumentan la producción de calor."
+          }
+        },
+        {
+          "id": "sweat-evaporation",
+          "label": {
+            "en": "It increases sweat evaporation to warm the skin.",
+            "es": "Aumenta la evaporación del sudor para calentar la piel."
+          }
+        },
+        {
+          "id": "reduced-skin-flow",
+          "label": {
+            "en": "It conserves heat by directly narrowing cutaneous vessels.",
+            "es": "Conserva calor al estrechar directamente los vasos cutáneos."
+          }
+        }
+      ],
+      "feedback": {
+        "muscle-heat": {
+          "en": "Shivering increases muscle activity and metabolic heat production.",
+          "es": "Los escalofríos aumentan la actividad muscular y la producción de calor metabólico."
+        },
+        "sweat-evaporation": {
+          "en": "Evaporation removes heat from the skin. Shivering adds heat through muscle activity.",
+          "es": "La evaporación extrae calor de la piel. Los escalofríos generan calor mediante la actividad muscular."
+        },
+        "reduced-skin-flow": {
+          "en": "Cutaneous vasoconstriction limits heat loss. Shivering increases heat production through repeated muscle contractions.",
+          "es": "La vasoconstricción cutánea limita la pérdida de calor. Los escalofríos aumentan la producción de calor con contracciones musculares repetidas."
+        }
+      },
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-6-energy-and-heat-balance",
+      "explanation": {
+        "en": "Shivering increases muscle activity and metabolic heat production.",
+        "es": "Los escalofríos aumentan la actividad muscular y la producción de calor metabólico."
+      }
+    }
+  ]
+}

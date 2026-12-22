@@ -164,5 +164,5 @@ const inferiorStBeat = [
 export const inferiorStWindow = { start: 320, end: 440 };
 export const inferiorStPoints = {
   III: inferiorStBeat,
-  aVL: inferiorStBeat.map(([time, voltage]) => [time, voltage * -0.55] as const)
+  aVL: inferiorStBeat.map(([time, voltage]) => [time, voltage * -0.44] as const)
 };

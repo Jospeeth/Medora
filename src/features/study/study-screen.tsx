@@ -12,6 +12,8 @@ import { HeartViewer } from './heart/heart-viewer';
 import { useStudy } from '@/core/study-store';
 import { Button, Card, Header, Icon, Meter, Page, Row, Type, vertical } from '@/shared/ui';
 import { space } from '@/shared/theme';
+import { LearningSession } from '@/features/learning/learning-session';
+import { learningPilots } from '@/content/learning-catalog';
 import { SkeletonPlate } from './skeleton-plate';
 
 export function SourcesScreen() {
@@ -48,8 +50,12 @@ export function StructureScreen() {
 export function SessionScreen() {
   const { mode, lesson: lessonId } = useLocalSearchParams<{ mode?: string; lesson?: string }>();
   const { ready } = useStudy();
-  const lesson = findLesson(lessonId);
   if (!ready) return null;
+  if (mode === 'engine') {
+    const pilot = __DEV__ ? learningPilots.find(item => item.id === lessonId) : undefined;
+    return pilot ? <LearningSession key={pilot.id} lesson={pilot} /> : <Redirect href="/learn" />;
+  }
+  const lesson = findLesson(lessonId);
   if (lesson.viewer === 'clinical') return <Redirect href={{ pathname: '/clinical', params: { lesson: lesson.id } }} />;
   return <StudySession key={`${lesson.id}/${mode ?? 'lesson'}`} lesson={lesson} isPractice={mode === 'practice'} />;
 }
@@ -130,17 +136,8 @@ function StudySession({ lesson, isPractice }: { lesson: Lesson; isPractice: bool
       <Meter value={step / questions.length} label={`${step} / ${questions.length}`} />
       {!question ? <>
         <Header overline={t.study.toUpperCase()} title={lesson.title[locale]} subtitle={lesson.objective[locale]} />
-        {lesson.viewer === 'heart' ? <>
-          <HeartViewer target={featured} />
-          <View style={vertical}>
-            {lesson.structures.map(structure => <Row key={structure.id} title={structure.copy[locale].name}
-              selected={featured === structure.id} testID={`feature-${structure.id}`} onPress={() => setFeatured(structure.id)} />)}
-          </View>
-          {featured && <Card>
-            <Type>{lesson.structures.find(structure => structure.id === featured)?.copy[locale].simple}</Type>
-            <Button label={t.advanced} secondary onPress={() => router.push({ pathname: '/structure', params: { id: featured, lesson: lesson.id } })} />
-          </Card>}
-        </> : lesson.viewer === 'molecule' ? <Button secondary label="Molecular Lab" onPress={() => router.push('/molecular')} />
+        {lesson.viewer === 'heart' ? <HeartViewer target={featured} onSelect={setFeatured}
+          onMore={id => router.push({ pathname: '/structure', params: { id, lesson: lesson.id } })} /> : lesson.viewer === 'molecule' ? <Button secondary label="Molecular Lab" onPress={() => router.push('/molecular')} />
           : lesson.viewer === 'ecg' ? <Button secondary label={locale === 'es' ? 'ECG interactivo' : 'Interactive ECG'} onPress={() => router.push('/ecg')} />
           : <SkeletonPlate compact onSelect={structure => router.push({ pathname: '/structure', params: { id: structure.id, lesson: lesson.id } })} />}
         <Card><Type>{lesson.intro[locale]}</Type></Card>

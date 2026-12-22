@@ -23,10 +23,12 @@ export function ClinicalScreen() {
   if (item && entry) return <ClinicalSession key={item.id} clinicalCase={item} caseLesson={entry} />;
   return <Page compact footer={<Button secondary label={t.back} onPress={() => router.back()} />}>
     <Header title="Clinical Lab" />
-    {caseLessons.map(value => <Row key={value.id} title={value.title[preferences.locale]}
-      subtitle={checkpoints[value.id] ? t.resume : value.objective[preferences.locale]}
-      onPress={() => router.push({ pathname: '/clinical', params: { lesson: value.id } })}
-      testID={`open-${value.id}`} />)}
+    <View>
+      {caseLessons.map(value => <Row key={value.id} title={value.title[preferences.locale]}
+        subtitle={checkpoints[value.id] ? t.resume : value.objective[preferences.locale]}
+        onPress={() => router.push({ pathname: '/clinical', params: { lesson: value.id } })}
+        testID={`open-${value.id}`} />)}
+    </View>
   </Page>;
 }
 
@@ -92,7 +94,7 @@ function ClinicalSession({ clinicalCase, caseLesson }: { clinicalCase: ClinicalC
     <Meter value={active ? (step + Number(Boolean(chosen))) / clinicalCase.stages.length : 1}
       label={`${Math.min(step + 1, clinicalCase.stages.length)} / ${clinicalCase.stages.length}`} />
     {active ? <>
-      <Card><Type variant="heading">{active.title[locale]}</Type><Type>{active.finding[locale]}</Type></Card>
+      <View style={vertical}><Type variant="heading">{active.title[locale]}</Type><Type>{active.finding[locale]}</Type></View>
       {step > 0 && <Row title={s.evidence} selected={showPrior} onPress={() => setShowPrior(value => !value)} testID="clinical-prior" />}
       {step > 0 && showPrior && clinicalCase.stages.slice(0, step).map(stage => <Card key={stage.correct}>
         <Type variant="heading">{stage.title[locale]}</Type><Type>{stage.finding[locale]}</Type>

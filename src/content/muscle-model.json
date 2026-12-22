@@ -1,0 +1,196 @@
+{
+  "atlas": [
+    {
+      "id": "trapezius",
+      "en": "Trapezius",
+      "es": "Trapecio",
+      "parts": [
+        "Ascending part of trapezius muscle.l",
+        "Ascending part of trapezius muscle.r",
+        "Descending part of trapezius muscle.l",
+        "Descending part of trapezius muscle.r",
+        "Transverse part of trapezius muscle.l",
+        "Transverse part of trapezius muscle.r"
+      ]
+    },
+    {
+      "id": "deltoid",
+      "en": "Deltoid",
+      "es": "Deltoides",
+      "parts": [
+        "Acromial part of deltoid muscle.l",
+        "Acromial part of deltoid muscle.r",
+        "Clavicular part of deltoid muscle.l",
+        "Clavicular part of deltoid muscle.r",
+        "Scapular spinal part of deltoid muscle.l",
+        "Scapular spinal part of deltoid muscle.r"
+      ]
+    },
+    {
+      "id": "pectoralis",
+      "en": "Pectoralis major",
+      "es": "Pectoral mayor",
+      "parts": [
+        "Clavicular head of pectoralis major muscle.l",
+        "Clavicular head of pectoralis major muscle.r",
+        "Sternocostal head of pectoralis major muscle.l",
+        "Sternocostal head of pectoralis major muscle.r",
+        "(Abdominal part of pectoralis major muscle).l",
+        "(Abdominal part of pectoralis major muscle).r"
+      ]
+    },
+    {
+      "id": "latissimus",
+      "en": "Latissimus dorsi",
+      "es": "Dorsal ancho",
+      "parts": [
+        "Latissimus dorsi muscle.l",
+        "Latissimus dorsi muscle.r"
+      ]
+    },
+    {
+      "id": "biceps",
+      "en": "Biceps brachii",
+      "es": "Bíceps braquial",
+      "parts": [
+        "Long head of biceps brachii.l",
+        "Long head of biceps brachii.r",
+        "Short head of biceps brachii.l",
+        "Short head of biceps brachii.r"
+      ]
+    },
+    {
+      "id": "brachialis",
+      "en": "Brachialis",
+      "es": "Braquial",
+      "parts": [
+        "Brachialis muscle.l",
+        "Brachialis muscle.r"
+      ]
+    },
+    {
+      "id": "triceps",
+      "en": "Triceps brachii",
+      "es": "Tríceps braquial",
+      "parts": [
+        "Long head of triceps brachii.l",
+        "Long head of triceps brachii.r",
+        "Lateral head of triceps brachii.l",
+        "Lateral head of triceps brachii.r",
+        "Medial head of triceps brachii.l",
+        "Medial head of triceps brachii.r"
+      ]
+    },
+    {
+      "id": "abdominis",
+      "en": "Rectus abdominis",
+      "es": "Recto del abdomen",
+      "parts": [
+        "Rectus abdominis muscle.l",
+        "Rectus abdominis muscle.r"
+      ]
+    },
+    {
+      "id": "gluteus",
+      "en": "Gluteus maximus",
+      "es": "Glúteo mayor",
+      "parts": [
+        "Gluteus maximus muscle.l",
+        "Gluteus maximus muscle.r"
+      ]
+    },
+    {
+      "id": "quadriceps",
+      "en": "Rectus femoris",
+      "es": "Recto femoral",
+      "parts": [
+        "Rectus femoris muscle.l",
+        "Rectus femoris muscle.r"
+      ]
+    },
+    {
+      "id": "hamstrings",
+      "en": "Biceps femoris",
+      "es": "Bíceps femoral",
+      "parts": [
+        "Long head of biceps femoris.l",
+        "Long head of biceps femoris.r",
+        "Short head of biceps femoris.l",
+        "Short head of biceps femoris.r"
+      ]
+    },
+    {
+      "id": "gastrocnemius",
+      "en": "Gastrocnemius",
+      "es": "Gastrocnemio",
+      "parts": [
+        "Lateral head of gastrocnemius.l",
+        "Lateral head of gastrocnemius.r",
+        "Medial head of gastrocnemius.l",
+        "Medial head of gastrocnemius.r"
+      ]
+    },
+    {
+      "id": "tibialis",
+      "en": "Tibialis anterior",
+      "es": "Tibial anterior",
+      "parts": [
+        "Tibialis anterior muscle.l",
+        "Tibialis anterior muscle.r"
+      ]
+    }
+  ],
+  "elbow": [
+    {
+      "id": "biceps",
+      "en": "Biceps brachii",
+      "es": "Bíceps braquial",
+      "parts": [
+        "Long head of biceps brachii.r",
+        "Short head of biceps brachii.r"
+      ]
+    },
+    {
+      "id": "brachialis",
+      "en": "Brachialis",
+      "es": "Braquial",
+      "parts": [
+        "Brachialis muscle.r"
+      ]
+    },
+    {
+      "id": "triceps",
+      "en": "Triceps brachii",
+      "es": "Tríceps braquial",
+      "parts": [
+        "Long head of triceps brachii.r",
+        "Lateral head of triceps brachii.r",
+        "Medial head of triceps brachii.r"
+      ]
+    },
+    {
+      "id": "scapula",
+      "parts": [
+        "Scapula.r"
+      ]
+    },
+    {
+      "id": "humerus",
+      "parts": [
+        "Humerus.r"
+      ]
+    },
+    {
+      "id": "radius",
+      "parts": [
+        "Radius.r"
+      ]
+    },
+    {
+      "id": "ulna",
+      "parts": [
+        "Ulna.r"
+      ]
+    }
+  ]
+}
