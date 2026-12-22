@@ -9,11 +9,11 @@ import { Button, Card, Header, Page, Row, Type } from '@/shared/ui';
 import { lymphAt, lymphEnd, lymphStages } from './lymph-flow';
 
 export function LymphaticScreen() {
-  const { target: initialTarget } = useAtlasTarget('/lymphatic');
+  const { target: initialTarget, mode: initialMode } = useAtlasTarget('/lymphatic');
   const { preferences, t } = useStudy();
   const locale = preferences.locale;
   const es = locale === 'es';
-  const [simulation, setSimulation] = useState(!initialTarget);
+  const [simulation, setSimulation] = useState(initialMode === 'simulation' || (initialMode !== 'atlas' && !initialTarget));
   const [selected, setSelected] = useState<string | undefined>(initialTarget ?? 'inguinal');
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);

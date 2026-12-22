@@ -34,7 +34,7 @@ export function useAnatomyLabel() {
 type Label = ReturnType<typeof useAnatomyLabel>;
 type StageProps = {
   compact?: boolean; fill?: boolean; onMore?: (id: string) => void; onLearn?: () => void; ready: boolean; selected?: AnatomyItem; system: AnatomicalText; items: readonly AnatomyItem[];
-  label: Label; isolated: boolean; id: string;
+  label: Label; isolated: boolean; id: string; modelFailed?: boolean;
   onChoose: (id: string) => void; onIsolate: () => void; onModeChange: () => void;
   onLayout: (width: number, height: number) => void;
   renderViewport: (immersive: boolean) => ReactNode;
@@ -153,7 +153,7 @@ export function AnatomyStage(props: StageProps) {
             {sheet === 'details' && selected ? <View style={styles.detailBody}>
               <Type tone="muted">{props.system[locale]}</Type>
               {selected.description && <Type>{selected.description[locale]}</Type>}
-              {largeText && <View style={styles.actions}>
+              {largeText && props.ready && <View style={styles.actions}>
                 {action('scope', es ? 'Enfocar estructura' : 'Focus structure',
                   () => { props.onChoose(selected.id); close(); }, 'sheet-focus')}
                 {action('viewfinder', es ? 'Alternar aislamiento' : 'Toggle isolation',
@@ -174,7 +174,16 @@ export function AnatomyStage(props: StageProps) {
                   const active = item.id === selected?.id;
                   return <Pressable key={item.id} testID={`${props.id}-structures-${item.id}`} accessibilityRole="button"
                     accessibilityState={{ selected: active }}
-                    onPress={() => { props.onChoose(item.id); returnFocus.current = 'label'; close(); }}
+                    onPress={() => {
+                      props.onChoose(item.id);
+                      if (props.modelFailed) {
+                        openSheet('details', 'structures');
+                        focusForVoiceOver(sheetHeading);
+                      } else {
+                        returnFocus.current = 'label';
+                        close();
+                      }
+                    }}
                     style={[styles.row, { borderBottomColor: colors.line, backgroundColor: active ? colors.tint : colors.surface }]}>
                     <Type style={styles.grow}>{item[locale]}</Type>
                     {active && <Icon name="checkmark" color={colors.primary} size={16} />}
@@ -230,8 +239,8 @@ export function AnatomyStage(props: StageProps) {
           </Animated.View>
         </>}
       </View>
-      {(props.ready || fullscreen) && <View pointerEvents="box-none" style={!props.compact ? styles.floating : undefined}>
-        {!props.compact && !largeText && !controlsHidden && details && selected && <Animated.View style={[styles.details, { backgroundColor: colors.surface, opacity }]}>
+      {(props.ready || fullscreen || (props.modelFailed && !props.compact)) && <View pointerEvents="box-none" style={!props.compact ? styles.floating : undefined}>
+        {props.ready && !props.compact && !largeText && !controlsHidden && details && selected && <Animated.View style={[styles.details, { backgroundColor: colors.surface, opacity }]}>
           <View style={styles.sheetHeading}>
             <View style={styles.grow}>
               <Type variant="heading">{selected[locale]}</Type>
@@ -251,14 +260,14 @@ export function AnatomyStage(props: StageProps) {
         </Animated.View>}
         <View style={[styles.actions, !props.compact && { backgroundColor: colors.surface, borderRadius: radius.floating }]}>
           {props.ready && !controlsHidden && props.renderControls(fullscreen)}
-          {props.ready && !props.compact && props.items.length > 0 && <Pressable
+          {(props.ready || props.modelFailed) && !props.compact && props.items.length > 0 && <Pressable
             ref={structuresButton} accessibilityRole="button" testID={`${props.id}-open-structures`}
             onPress={() => { setQuery(''); openSheet('picker', 'structures'); }}
             style={[styles.action, { flexDirection: 'row', gap: 6, paddingHorizontal: 10, backgroundColor: colors.tint }]}>
             <Icon name="list.bullet" color={colors.primary} size={16} />
             <Type variant="small" tone="primary">{es ? 'Estructuras' : 'Structures'}</Type>
           </Pressable>}
-          {!props.compact && !fullscreen && action('arrow.up.left.and.arrow.down.right',
+          {props.ready && !props.compact && !fullscreen && action('arrow.up.left.and.arrow.down.right',
             es ? 'Pantalla completa' : 'Full screen', toggleImmersive, 'fullscreen')}
         </View>
       </View>}

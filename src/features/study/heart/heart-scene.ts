@@ -14,6 +14,9 @@ type RGB = [number, number, number];
 import { fitModel, projectModelPoint, type CameraPose } from '../model/camera';
 import { createModelPicker, pickingColor, type ModelTap } from '../model/picking';
 async function bundledModel(complete: boolean, respiratory: boolean, digestive: boolean, urinary: boolean, nervous: boolean, endocrine: boolean, lymphatic: boolean, skin: boolean, reproductive?: 'female' | 'male', muscular?: 'atlas' | 'elbow') {
+  if (!__DEV__ && (muscular || reproductive || skin || lymphatic || endocrine)) {
+    throw new Error('This anatomy model is restricted to development builds');
+  }
   const asset = Asset.fromModule(__DEV__ && muscular === 'atlas' ? require('../../../../assets/muscular-atlas.glb')
     : __DEV__ && muscular === 'elbow' ? require('../../../../assets/muscular-elbow.glb')
     : __DEV__ && reproductive === 'female' ? require('../../../../assets/reproductive-female.glb')

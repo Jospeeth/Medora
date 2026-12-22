@@ -23,11 +23,11 @@ const actions = {
 };
 
 export function NervousScreen() {
-  const { target: initialTarget } = useAtlasTarget('/nervous');
+  const { target: initialTarget, mode: initialMode } = useAtlasTarget('/nervous');
   const { colors, preferences, t } = useStudy();
   const locale = preferences.locale;
   const labels = actions[locale];
-  const [simulation, setSimulation] = useState(false);
+  const [simulation, setSimulation] = useState(initialMode === 'simulation');
   const [myelinated, setMyelinated] = useState(true);
   const [position, setPosition] = useState(0);
   const [playing, setPlaying] = useState(false);

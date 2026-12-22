@@ -217,7 +217,7 @@ export function HeartViewer({ target, compact = false, initiallyIsolated = false
   const selected = item ?? (selection && fallback ? { id: selection, en: fallback, es: fallback } : undefined);
 
   return <View style={[styles.plate, fill && { flex: 1 }, { backgroundColor: colors.surface, borderColor: colors.line }]}>
-    <AnatomyStage onLearn={complete ? () => router.push({ pathname: '/session', params: { lesson: 'heart-orientation' } }) : undefined} fill={fill} onMore={onMore} id={viewerId} compact={compact} ready={status === 'ready'} label={label}
+    <AnatomyStage onLearn={complete ? () => router.push({ pathname: '/session', params: { lesson: 'heart-orientation' } }) : undefined} fill={fill} onMore={onMore} id={viewerId} compact={compact} ready={status === 'ready'} modelFailed={status === 'failed'} label={label}
       selected={selected} system={catalog.system} items={items} isolated={isolated}
       onChoose={choose} onIsolate={isolate} onModeChange={switchSurface} onLayout={(width, height) => {
         viewport.current = { width: Math.max(1, width), height: Math.max(1, height) };

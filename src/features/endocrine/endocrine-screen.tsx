@@ -15,7 +15,7 @@ const labels = {
 };
 
 export function EndocrineScreen() {
-  const { target: initialTarget } = useAtlasTarget('/endocrine');
+  const { target: initialTarget, mode: initialMode } = useAtlasTarget('/endocrine');
   const { preferences, t, colors } = useStudy();
   const locale = preferences.locale;
   const es = locale === 'es';
@@ -23,7 +23,7 @@ export function EndocrineScreen() {
   const [scenario, setScenario] = useState<Perturbation>('baseline');
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [simulation, setSimulation] = useState(false);
+  const [simulation, setSimulation] = useState(initialMode === 'simulation');
   const readings = thyroidFeedback(scenario, step);
   useFocusEffect(useCallback(() => () => setPlaying(false), []));
   useEffect(() => {

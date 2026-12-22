@@ -48,3 +48,11 @@ The repository documents [PubChem PUG REST](https://pubchem.ncbi.nlm.nih.gov/doc
 BodyParts3D 4.0 PART-OF enumera la piel como FMA7163, representación BP10155. La licencia del archivo permite uso comercial con atribución CC BY 4.0. El índice confirma el candidato, pero la malla sigue pendiente de verificación binaria, cobertura y alineación con los huesos de la misma versión. Verificar los fragmentos del compuesto, unidades, orientación, límites y puntos de control en cabeza, manos, pies y tronco antes de añadir el modelo. El corte esquemático local sigue siendo la referencia para las capas y anexos.
 
 [Catálogo PART-OF](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_parts_list_e.txt) · [Descarga y versión](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) · [Licencia y atribución](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)
+
+### Resultado de la comprobación de registro
+
+El compuesto FMA7163 corresponde al OBJ `FJ2810` en el catálogo PART-OF. Se verificó la integridad del ZIP oficial y se identificaron 102 467 vértices, 203 382 triángulos y 1 512 aristas con una sola cara incidente. Las sondas en húmero, muslo, cráneo y tronco hallaron dos superficies próximas por lado. La malla original no se puede tratar como un volumen simple cerrado.
+
+`python3 scripts/audit-skin-registration.py /ruta/a/partof_BP3D_4.0_obj_99.zip` aplica la misma orientación que el constructor del esqueleto. La prueba proyecta sobre el plano frontal y compara con las intersecciones anterior y posterior de la piel, con un margen de 2 mm. De 24 310 vértices muestreados en los 199 huesos de origen, 27 quedaron fuera, todos en ambos temporales, ambos cigomáticos y el esfenoides. Las otras siete regiones pasaron esta prueba de proyección. Una segunda muestra reducida todavía encontró ocho puntos fuera con 10 mm de margen. Los siete huesos suplementarios de otro origen quedaron fuera de esta prueba.
+
+**Estado:** pendiente de validación. La capa corporal queda excluida del paquete. El siguiente paso es revisar los sectores craneofaciales afectados en vistas frontal y lateral para distinguir aberturas del modelo de intersecciones reales, identificar la superficie externa conservando la procedencia y repetir la comprobación con los 206 huesos.

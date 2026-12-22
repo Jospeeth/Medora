@@ -9,11 +9,11 @@ import { Button, Card, Header, Page, Type } from '@/shared/ui';
 import { elbowFrame, maxElbowAngle, type ElbowFrame } from './elbow-motion';
 
 export function MuscularScreen() {
-  const { target: initialTarget } = useAtlasTarget('/muscular');
+  const { target: initialTarget, mode: initialMode } = useAtlasTarget('/muscular');
   const { preferences, t } = useStudy();
   const locale = preferences.locale;
   const es = locale === 'es';
-  const [simulation, setSimulation] = useState(false);
+  const [simulation, setSimulation] = useState(initialMode === 'simulation');
   const [selected, setSelected] = useState<string | undefined>(initialTarget);
   const [angle, setAngle] = useState(0);
   const [direction, setDirection] = useState<ElbowFrame['direction']>('flexion');

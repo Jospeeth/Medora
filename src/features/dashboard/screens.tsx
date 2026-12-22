@@ -103,7 +103,7 @@ export function ExploreScreen() {
     <Header title={t.atlas} subtitle={t.atlasSub} />
     {atlasModels.filter(model => __DEV__ || !model.development).map(model => <Row key={model.path}
       title={model.title[preferences.locale]} icon={model.icon} testID={`open-${model.path.slice(1)}`}
-      onPress={() => router.push(model.path)} />)}
+      onPress={() => router.push(model.process ? { pathname: model.path, params: { mode: 'atlas' } } : model.path)} />)}
   </Page>;
 }
 

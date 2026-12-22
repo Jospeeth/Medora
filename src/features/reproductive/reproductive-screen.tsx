@@ -13,11 +13,11 @@ import { CycleChart } from './cycle-chart';
 type Mode = keyof typeof anatomy | 'cycle';
 
 export function ReproductiveScreen() {
-  const { target: initialTarget, male } = useAtlasTarget('/reproductive');
+  const { target: initialTarget, mode: initialMode, male } = useAtlasTarget('/reproductive');
   const { preferences, t } = useStudy();
   const locale = preferences.locale;
   const es = locale === 'es';
-  const [mode, setMode] = useState<Mode>(male ? 'male' : 'female');
+  const [mode, setMode] = useState<Mode>(initialMode === 'simulation' ? 'cycle' : male ? 'male' : 'female');
   const [selected, setSelected] = useState<string | undefined>(initialTarget);
   const [day, setDay] = useState(1);
   const [playing, setPlaying] = useState(false);

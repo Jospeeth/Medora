@@ -10,21 +10,35 @@
 | Motor de aprendizaje | Dos pilotos JSON y tres lecciones 6A en desarrollo, con evaluación, reanudación por actividad y repaso FSRS | Prueba interactiva en iOS y revisión médica antes de la publicación |
 | Localización | Interfaz y catálogo ES/EN, modo claro y oscuro | Pruebas completas con VoiceOver y texto ampliado |
 
-- **Sistema digestivo 3D.** Exploración y aislamiento de estructuras, reproducción y avance por etapas del tránsito desde el esófago hasta el recto, con peristalsis didáctica sincronizada. Modelo local en español e inglés.
-
-- **Sistema urinario 3D.** Dos riñones, dos uréteres, vejiga y uretra seleccionables. Seis etapas reproducibles y consultables por separado, con esquema animado de la filtración y del intercambio tubular. Disponible sin conexión en español e inglés.
-
-- **Sistema nervioso central 3D.** Encéfalo y médula hasta el cono con rotación, ampliación, selección y aislamiento. Simulación por etapas del potencial de acción y de la sinapsis química. Comparación de conducción con y sin mielina. Disponible en español e inglés sin conexión.
-
-- **Eje tiroideo 3D.** Hipotálamo, hipófisis y tiroides seleccionables y aislables. Simulación local con tres niveles iniciales, reproducción, pausa y avance manual. Disponible en desarrollo hasta revisión y aprobación.
-
-- **Sistema linfático e inmunitario 3D.** Ganglios, timo, bazo y ángulo venoso izquierdo seleccionables. Animación y pasos de un trayecto esquemático de drenaje. Disponible en desarrollo hasta revisión médica.
-
-- **Piel 3D.** Corte esquemático seleccionable y aislable con tres capas, folículo, glándulas ecrina y sebácea, y vasos dérmicos. Comparación de frío, estado neutro y calor con humedad variable. Disponible en desarrollo.
-
-- **Sistema reproductor 3D.** Atlas masculino y femenino interno con vistas rotables y aislamiento. Ciclo menstrual didáctico con fases ováricas y uterinas y cuatro curvas hormonales. Disponible en desarrollo.
-
-- **Sistema muscular 3D.** Atlas bilateral de 13 grupos y simulación de flexión y extensión del codo derecho, con selección, aislamiento, reproducción y pasos de 15°. Disponible en desarrollo.
-
 - **Búsqueda de Aprender.** Índice local de vistas 3D, estructuras del atlas y lecciones, con resultados directos, filtros, relevancia, tolerancia a tildes y erratas e historial local. La cobertura por entidad depende de los catálogos existentes. Quedan pendientes un vocabulario anatómico más amplio y completar las relaciones de órgano y región para los sistemas con metadatos parciales.
 - **Explorar.** Catálogo de visores 3D. Las fichas y la lámina 2D que usan las lecciones de osteología se mantienen en el flujo educativo.
+
+## Inventario anatómico y control de regresiones
+
+### Comparación de versiones
+
+Se revisaron los commits `d1e3a5c` y `a0d5fad`, las referencias locales, el reflog, los objetos Git recuperables y las ramas y etiquetas anunciadas por `origin`. El commit anterior ya contenía el corazón 3D y las lecciones de osteología. Los ocho módulos solicitados, sus rutas, los scripts de construcción y sus modelos aparecen juntos en `a0d5fad`. El historial publicado no contiene las etapas intermedias del atlas.
+
+Como evidencia adicional se compararon los GLB de los paquetes de simulador conservados en `/private/tmp`, incluidos `medora-muscle`, `medora-integrated-viewer`, `medora-redesign-qa` y `medora-organ-qa`. Los GLB presentes coinciden por SHA-256 con los archivos del repositorio. El registro de QA de `medora-organ-qa` confirma la selección de estructuras en los ocho módulos y en ambas variantes reproductoras. La comparación de mallas, rutas y capacidades registradas de los paquetes de QA no mostró pérdidas frente al código actual. Los paquetes de desarrollo exponen once módulos. Release expone seis y excluye los cinco módulos de vista previa y sus GLB mediante `__DEV__`.
+
+### Cobertura por sistema
+
+La columna de modelos cuenta nodos GLB por recurso. Algunos nodos agrupan varias mallas, como el atlas muscular bilateral y las regiones medulares. Los catálogos enlazados contienen los IDs y las etiquetas EN/ES. Los visores comparten selección directa, etiquetas sobre la escena, cámara con enfoque, aislamiento, ficha, selector flotante y modo de pantalla completa. En Aprender, los resultados de proceso enlazan a las simulaciones existentes. Explorar abre la vista anatómica de cada sistema.
+
+| Sistema y acceso | Modelos e IDs | Función y contenido existentes | Estado y trabajo pendiente |
+|---|---|---|---|
+| Muscular · Desarrollo | 13 grupos bilaterales y 7 piezas del codo derecho en [catálogo](src/content/muscle-model.json) | Flexión y extensión, reproducción, pasos de 15°, activación y notas funcionales | **Parcial.** Ampliar músculo superficial y profundo, tendones y fascias con mallas atribuidas. **Validación:** eje, deformación y descripción de la activación. **Optimización:** medir el atlas de 4,6 MB y el codo por separado. |
+| Reproductor · Desarrollo | 7 nodos femeninos y 6 masculinos en [catálogo](src/content/reproductive-model.json) | Selector de modelo, notas por órgano, fases uterina y ovárica y cuatro curvas hormonales didácticas | **Parcial.** Faltan recursos para anatomía externa y relaciones pélvicas por variante. **Validación:** cobertura por pieza, escalas y fases. |
+| Tegumentario · Desarrollo | 7 piezas del [corte de piel](src/content/skin.ts) | Corte original esquemático con capas, folículo, glándulas y vasos. Frío, calor y humedad con respuesta cualitativa | **Parcial.** Superficie corporal, uñas, receptores y capas regionales pendientes. La malla FJ2810 es candidata y requiere resolver el registro craneofacial antes de integrarla. **Validación:** corte y termorregulación. [Prueba de registro](docs/MEDICAL_SOURCES.md#resultado-de-la-comprobación-de-registro) |
+| Linfático · Desarrollo | 6 nodos en [catálogo](src/content/lymphatic-model.json) | Ganglios regionales, bazo, timo y ángulo venoso izquierdo. Trayecto didáctico con reproducción y pasos | **Parcial.** Faltan mallas de la red linfática y de otros órganos y regiones. **Validación:** registro del recorrido y términos de atribución. |
+| Endocrino · Desarrollo | 3 nodos del [eje tiroideo](src/content/endocrine-axis.ts) | Hipotálamo, hipófisis y tiroides. Retroalimentación cualitativa de TRH, TSH y T₃/T₄ con perturbaciones | **Parcial.** La posición relativa de la tiroides es esquemática. Ampliar glándulas y otros ejes con mallas registradas. **Validación:** posición, dinámica didáctica y revisión de licencia SPL. |
+| Nervioso central · Release y desarrollo | 12 nodos en [catálogo](src/content/nervous-model.json) | Encéfalo, ventrículos, tronco y regiones medulares. Potencial de acción, mielina y sinapsis en esquema animado | **Parcial.** Faltan nervios periféricos, craneales y sistema autónomo, entre otras ampliaciones del roadmap. **Validación:** unión bulbo-medular y agrupación de segmentos. **Optimización:** perfilar carga y memoria del GLB de 6,2 MB. |
+| Urinario · Release y desarrollo | 6 nodos en [catálogo](src/content/urinary-model.json) | Riñones, uréteres, vejiga y uretra. Formación y drenaje por etapas con esquema de nefrona | **Parcial.** Faltan corteza y médula seleccionables, nefrona 3D y variantes uretrales. **Validación:** recorrido dentro de las luces y alcance del modelo uretral. |
+| Digestivo · Release y desarrollo | 13 nodos en [catálogo](src/content/digestive-model.json) | Tránsito del esófago al recto, apéndice, vesícula y páncreas. Pasos, reproducción y peristalsis aproximada | **Parcial.** Faltan cavidad oral, hígado, canal anal y capas internas. **Validación:** trayecto intestinal, transición ileocecal y deformación. |
+| Esquelético · Release y desarrollo | 206 huesos en [catálogo](src/content/skeleton-atlas.json) | **Implementado para el alcance de 206 huesos:** regiones, selección por ID, rodilla y práctica de identificación | **Parcial como sistema completo.** Faltan articulaciones, ligamentos, cartílago y capas internas. **Validación:** mallas suplementarias y cinemática. |
+| Cardiovascular · Release y desarrollo | 23 nodos del [atlas cardíaco](src/content/heart-complete.json), además de válvulas didácticas del visor | Corazón seleccionable, flujo y ciclo sincronizados, ECG y lección de orientación | **Parcial.** Faltan árboles vasculares completos y continuidad sistémica y pulmonar. **Validación:** alcance de válvulas, vasos y simulación. |
+| Respiratorio · Release y desarrollo | 9 nodos en [catálogo](src/content/respiratory-model.json) | Lóbulos, vía proximal y diafragma con ciclo de ventilación tranquila | **Parcial.** Faltan la vía superior y distal, alvéolos, pleura e intercambio gaseoso. **Validación:** mecánica y registro de piezas. |
+
+**Pendientes de recuperación.** Ninguna capacidad histórica localizada necesita reconstrucción. Las coberturas adicionales de la tabla requieren localizar un recurso atribuido, revisar sus derechos por activo, verificar orientación y registro anatómico y solo entonces integrarlo. Las diferencias observadas entre compilaciones corresponden a acceso editorial y a la vista inicial del laboratorio. Los módulos de vista previa requieren revisión médica humana y aprobación editorial antes de habilitarlos en Release.
+
+**Puerta de regresión.** Comparar con este inventario cualquier cambio de catálogo, visor, recursos o empaquetado. Verificar en el simulador la visibilidad de cada modo de compilación, la búsqueda por sistema, estructura y proceso, la selección y el enfoque, la pantalla completa y los controles de la simulación. Revisar ES/EN, temas claro/oscuro, texto ampliado y VoiceOver. Si cambia un GLB, comprobar sus IDs, derechos y atribución, medir carga y memoria y repetir la revisión anatómica de la pieza y de sus trayectorias. Registrar resultados y carencias en [pruebas](TESTING.md), [validación científica](MEDICAL_CONTENT_VALIDATION.md) y [roadmap](ROADMAP.md).

@@ -24,11 +24,11 @@ const actions = {
 };
 
 export function DigestiveScreen() {
-  const { target: initialTarget } = useAtlasTarget('/digestive');
+  const { target: initialTarget, mode: initialMode } = useAtlasTarget('/digestive');
   const { colors, preferences, t } = useStudy();
   const locale = preferences.locale;
   const labels = actions[locale];
-  const [simulation, setSimulation] = useState(!initialTarget);
+  const [simulation, setSimulation] = useState(initialMode === 'simulation' || (initialMode !== 'atlas' && !initialTarget));
   const [position, setPosition] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState<string | undefined>(initialTarget);

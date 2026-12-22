@@ -11,19 +11,20 @@ type AtlasDestination = {
   items: readonly (AnatomyItem & { region?: string })[];
   icon: IconName;
   development?: boolean;
+  process?: AnatomicalText;
   alternate?: readonly AnatomyItem[];
 };
 
 export const atlasDestinations = [
-  { path: '/muscular', title: text('3D muscular system', 'Sistema muscular 3D'), icon: 'cube', development: true, ...getAnatomyCatalog({ muscular: 'atlas' }) },
-  { path: '/reproductive', title: text('3D reproductive system', 'Sistema reproductor 3D'), icon: 'cube', development: true, ...getAnatomyCatalog({ reproductive: 'female' }), alternate: getAnatomyCatalog({ reproductive: 'male' }).items },
-  { path: '/skin', title: text('3D skin', 'Piel en 3D'), icon: 'cube', development: true, ...getAnatomyCatalog({ skin: true }) },
-  { path: '/lymphatic', title: text('3D lymphatic system', 'Sistema linfático 3D'), icon: 'cube', development: true, ...getAnatomyCatalog({ lymphatic: true }) },
-  { path: '/endocrine', title: text('3D thyroid axis', 'Eje tiroideo 3D'), icon: 'cube', development: true, ...getAnatomyCatalog({ endocrine: true }) },
+  { path: '/muscular', process: text('Elbow flexion and extension', 'Flexión y extensión del codo'), title: text('3D muscular system', 'Sistema muscular 3D'), icon: 'cube', development: true, ...getAnatomyCatalog({ muscular: 'atlas' }) },
+  { path: '/reproductive', process: text('Menstrual cycle', 'Ciclo menstrual'), title: text('3D reproductive system', 'Sistema reproductor 3D'), icon: 'cube', development: true, ...getAnatomyCatalog({ reproductive: 'female' }), alternate: getAnatomyCatalog({ reproductive: 'male' }).items },
+  { path: '/skin', process: text('Skin thermoregulation', 'Termorregulación cutánea'), title: text('3D skin', 'Piel en 3D'), icon: 'cube', development: true, ...getAnatomyCatalog({ skin: true }) },
+  { path: '/lymphatic', process: text('Lymph drainage', 'Drenaje linfático'), title: text('3D lymphatic system', 'Sistema linfático 3D'), icon: 'cube', development: true, ...getAnatomyCatalog({ lymphatic: true }) },
+  { path: '/endocrine', process: text('Thyroid feedback', 'Retroalimentación tiroidea'), title: text('3D thyroid axis', 'Eje tiroideo 3D'), icon: 'cube', development: true, ...getAnatomyCatalog({ endocrine: true }) },
   { path: '/lungs', title: text('3D lungs and breathing', 'Pulmones 3D y respiración'), icon: 'lungs', ...getAnatomyCatalog({ respiratory: true }) },
-  { path: '/nervous', title: text('3D nervous system', 'Sistema nervioso 3D'), icon: 'cube', ...getAnatomyCatalog({ nervous: true }) },
-  { path: '/urinary', title: text('3D urinary system', 'Sistema urinario 3D'), icon: 'cube', ...getAnatomyCatalog({ urinary: true }) },
-  { path: '/digestive', title: text('3D digestive system', 'Sistema digestivo 3D'), icon: 'cube', ...getAnatomyCatalog({ digestive: true }) },
+  { path: '/nervous', process: text('Action potential and synapse', 'Potencial de acción y sinapsis'), title: text('3D nervous system', 'Sistema nervioso 3D'), icon: 'cube', ...getAnatomyCatalog({ nervous: true }) },
+  { path: '/urinary', process: text('Urine formation and transport', 'Formación y transporte de orina'), title: text('3D urinary system', 'Sistema urinario 3D'), icon: 'cube', ...getAnatomyCatalog({ urinary: true }) },
+  { path: '/digestive', process: text('Digestive transit and peristalsis', 'Tránsito digestivo y peristalsis'), title: text('3D digestive system', 'Sistema digestivo 3D'), icon: 'cube', ...getAnatomyCatalog({ digestive: true }) },
   { path: '/heart-lab', title: text('3D heart and cardiac cycle', 'Corazón 3D y ciclo cardíaco'), icon: 'heart', ...getAnatomyCatalog({ complete: true }) },
   { path: '/skeleton-atlas', title: text('3D skeleton', 'Esqueleto 3D'), icon: 'figure.stand', system: text('Skeletal system', 'Sistema esquelético'), items: skeletalItems },
 ] as const satisfies readonly AtlasDestination[];

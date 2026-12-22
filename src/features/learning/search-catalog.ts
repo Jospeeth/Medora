@@ -33,7 +33,8 @@ const organs: Partial<Record<(typeof atlasModels)[number]['path'], AnatomicalTex
 const visible = atlasModels.filter(model => __DEV__ || !model.development);
 const models: SearchItem[] = visible.flatMap(model => {
   const organ = organs[model.path];
-  const item: SearchItem = { id: model.path, kind: 'model', title: model.title, system: model.system, organ, href: model.path };
+  const item: SearchItem = { id: model.path, kind: 'model', title: model.title, system: model.system, organ,
+    href: model.process ? { pathname: model.path, params: { mode: 'atlas' } } : model.path };
   const structures: SearchItem[] = [model.items, model.alternate ?? []].flatMap((items, index) => items.map(structure => {
     const { region } = structure as { region?: string };
     const mode = model.path === '/reproductive' ? (index === 1 ? 'male' : 'female') : undefined;
@@ -43,7 +44,11 @@ const models: SearchItem[] = visible.flatMap(model => {
       keywords: [structure.group?.en ?? '', structure.group?.es ?? '', structure.description?.en ?? '', structure.description?.es ?? ''],
       href: { pathname: model.path, params: { target: structure.id, ...(mode ? { model: mode } : {}) } } };
   }));
-  return [item, ...structures];
+  const process: SearchItem[] = model.process ? [{
+    id: `${model.path}:process`, kind: 'process', title: model.process, system: model.system, organ,
+    href: { pathname: model.path, params: { mode: 'simulation' } },
+  }] : [];
+  return [item, ...structures, ...process];
 });
 const entries: SearchItem[] = [
   ...models,

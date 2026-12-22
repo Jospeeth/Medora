@@ -508,3 +508,17 @@ Los componentes comunes usan los tokens de tema existentes, con tipografía del 
 
 - Pasaron TypeScript, 103 pruebas y Xcode Release para el simulador. En la Release se buscó `sternm` en Aprender y se abrió el esternón directamente en el atlas 3D.
 - Tras reiniciar se comprobó el historial reciente. Explorar mostró el catálogo 3D sin accesos al esqueleto 2D ni al grupo de laboratorios. SQLite migró a la versión 5, devolvió `ok` y el volcado de los datos preexistentes conservó su huella al excluir la tabla nueva de historial.
+
+## Tegumentario · Comprobación de la superficie corporal
+
+- La comprobación del OBJ FJ2810 de BodyParts3D 4.0 detectó discrepancias en cinco huesos craneofaciales. La Release mantiene el recurso tegumentario existente y excluye la superficie corporal candidata. [Resultados y procedimiento](docs/MEDICAL_SOURCES.md#resultado-de-la-comprobación-de-registro)
+- La compilación Release firmada se instaló y abrió en el iPhone 15 Plus. Tras el arranque, SQLite informó versión 5 e integridad `ok`. La huella de los datos preexistentes coincidió al excluir la nueva tabla de historial de búsqueda.
+
+## Continuidad funcional del atlas
+
+- Las compilaciones Xcode Debug y Release para simulador, TypeScript y las 103 pruebas pasaron. Las pruebas unitarias por sistema verifican IDs del GLB, atribuciones y etapas de las simulaciones. El inventario y las condiciones de aceptación están en [la matriz anatómica](FEATURE_MATRIX.md#inventario-anatómico-y-control-de-regresiones).
+- Con el paquete de desarrollo embebido, Explorar abrió los ocho módulos auditados con el selector Estructuras y la opción de pantalla completa. Se buscó y enfocó el apéndice vermiforme en Digestivo y se conservó su etiqueta y ficha al entrar en pantalla completa. En Aprender, las búsquedas de peristalsis y retroalimentación tiroidea abrieron los controles de sus simulaciones.
+- Con Release se comprobó el catálogo reducido y la ausencia de resultados de retroalimentación tiroidea. El paquete contenía los ocho GLB del catálogo Release, incluidos los recursos utilizados por las lecciones de corazón y osteología, y excluía los siete GLB de los cinco módulos de vista previa. La huella de la base de datos, omitiendo el historial de búsqueda ejercitado, coincidió antes y después. SQLite devolvió `ok`.
+- En una copia temporal del paquete de simulador se sustituyó el GLB de piel por bytes inválidos. Se comprobó el mensaje de error y se abrió la ficha de la dermis con su descripción y referencia. Los controles de cámara permanecieron ocultos mientras la escena estaba indisponible.
+- Se comprobó Explorar en inglés con apariencia del sistema y se repitió en español con apariencia oscura. En español se abrió el atlas muscular y la búsqueda de termorregulación cutánea llevó a los controles de respuesta térmica.
+- Quedan pendientes la revisión médica y editorial del inventario, la aceptación completa con VoiceOver y texto ampliado y el perfil comparable de rendimiento por escena. Esta comprobación se limitó a simuladores.

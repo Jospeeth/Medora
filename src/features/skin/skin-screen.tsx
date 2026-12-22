@@ -15,12 +15,12 @@ const conditions = [
 ] as const;
 
 export function SkinScreen() {
-  const { target: initialTarget } = useAtlasTarget('/skin');
+  const { target: initialTarget, mode: initialMode } = useAtlasTarget('/skin');
   const { preferences, colors, t } = useStudy();
   const locale = preferences.locale;
   const es = locale === 'es';
   const [selected, setSelected] = useState<(typeof skinStructures)[number]['id']>(skinStructures.find(item => item.id === initialTarget)?.id ?? 'epidermis');
-  const [simulation, setSimulation] = useState(false);
+  const [simulation, setSimulation] = useState(initialMode === 'simulation');
   const [condition, setCondition] = useState<ThermalCondition>('neutral');
   const [humid, setHumid] = useState(false);
   const response = skinResponse(condition, humid);
