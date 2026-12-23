@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
-import { AccessibilityInfo, Animated, Modal, Pressable, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, Keyboard, KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Linking } from 'react-native';
 import { selectionAsync } from 'expo-haptics';
@@ -7,7 +7,7 @@ import { interaction, radius, space } from '@/shared/theme';
 import type { AnatomyItem, AnatomicalText } from '@/content/anatomy-viewer-catalog';
 import { useStudy } from '@/core/study-store';
 import { Icon, Type, type IconName } from '@/shared/ui';
-import { placeAnatomyLabel, type Point } from './camera';
+import { anatomicalViews, placeAnatomyLabel, type AnatomicalView, type Point } from './camera';
 
 export function useAnatomyLabel() {
   const badge = useRef(new Animated.ValueXY()).current;
@@ -35,10 +35,11 @@ type Label = ReturnType<typeof useAnatomyLabel>;
 type StageProps = {
   compact?: boolean; fill?: boolean; onMore?: (id: string) => void; onLearn?: () => void; ready: boolean; selected?: AnatomyItem; system: AnatomicalText; items: readonly AnatomyItem[];
   label: Label; isolated: boolean; id: string; modelFailed?: boolean;
+  onOrient?: (view: AnatomicalView) => void;
   onChoose: (id: string) => void; onIsolate: () => void; onModeChange: () => void;
   onLayout: (width: number, height: number) => void;
   renderViewport: (immersive: boolean) => ReactNode;
-  renderControls: (immersive: boolean) => ReactNode;
+  renderControls: () => ReactNode;
 };
 
 export function AnatomyStage(props: StageProps) {
@@ -50,19 +51,21 @@ export function AnatomyStage(props: StageProps) {
   const [immersive, setImmersive] = useState(false);
   const [controlsHidden, setControlsHidden] = useState(false);
   const [details, setDetails] = useState(false);
-  const [sheet, setSheet] = useState<'picker' | 'details'>();
+  const [sheet, setSheet] = useState<'picker' | 'details' | 'views'>();
   const [sheetVisible, setSheetVisible] = useState(false);
   const sheetHeading = useRef<ComponentRef<typeof View>>(null);
+  const viewsButton = useRef<ComponentRef<typeof View>>(null);
   const structuresButton = useRef<ComponentRef<typeof View>>(null);
   const labelButton = useRef<ComponentRef<typeof View>>(null);
   const moreButton = useRef<ComponentRef<typeof View>>(null);
-  const returnFocus = useRef<'structures' | 'label' | 'more'>('structures');
+  const returnFocus = useRef<'structures' | 'label' | 'more' | 'views'>('structures');
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
   const opacity = useRef(new Animated.Value(1)).current;
   const reduced = useRef(true);
   const selected = props.selected;
   const title = es ? 'Estructuras' : 'Structures';
+  const viewsTitle = es ? 'Vistas anatómicas' : 'Anatomical views';
 
   useEffect(() => {
     let active = true;
@@ -91,7 +94,7 @@ export function AnatomyStage(props: StageProps) {
     }).catch(() => undefined);
   }
 
-  function openSheet(next: 'picker' | 'details', source: typeof returnFocus.current) {
+  function openSheet(next: 'picker' | 'details' | 'views', source: typeof returnFocus.current) {
     returnFocus.current = source;
     setExpanded(largeText);
     setSheet(next);
@@ -124,15 +127,15 @@ export function AnatomyStage(props: StageProps) {
     if (!sheet) return null;
     function restoreFocus() {
       const target = returnFocus.current === 'label' ? labelButton
-        : returnFocus.current === 'more' ? moreButton : structuresButton;
+        : returnFocus.current === 'more' ? moreButton : returnFocus.current === 'views' ? viewsButton : structuresButton;
       focusForVoiceOver(target);
     }
     const close = () => {
       setSheetVisible(false);
       if (immersive) requestAnimationFrame(restoreFocus);
     };
-    const heading = sheet === 'picker' ? title : selected?.[locale];
-    const body = <View style={[styles.sheetRoot, immersive && StyleSheet.absoluteFill]}
+    const heading = sheet === 'picker' ? title : sheet === 'views' ? viewsTitle : selected?.[locale];
+    const body = <KeyboardAvoidingView behavior="padding" style={[styles.sheetRoot, immersive && StyleSheet.absoluteFill]}
       onLayout={immersive ? () => focusForVoiceOver(sheetHeading) : undefined}>
         <Pressable style={StyleSheet.absoluteFill} accessible={false} importantForAccessibility="no" onPress={close} />
         <View accessibilityViewIsModal onAccessibilityEscape={close} style={[styles.sheet, { backgroundColor: colors.surface,
@@ -148,9 +151,15 @@ export function AnatomyStage(props: StageProps) {
           {sheet === 'picker' && props.items.length >= 7 && <TextInput
             testID={`${props.id}-structure-search`} accessibilityLabel={es ? 'Buscar estructuras' : 'Search structures'}
             placeholder={es ? 'Buscar estructuras' : 'Search structures'} placeholderTextColor={colors.muted}
-            value={query} onChangeText={setQuery} style={[styles.search, { color: colors.text, borderColor: colors.line }]} />}
+            value={query} onFocus={() => setExpanded(true)} onChangeText={setQuery} style={[styles.search, { color: colors.text, borderColor: colors.line }]} />}
           <ScrollView keyboardShouldPersistTaps="handled">
-            {sheet === 'details' && selected ? <View style={styles.detailBody}>
+            {sheet === 'views' ? (Object.keys(anatomicalViews) as AnatomicalView[]).map(view =>
+              <Pressable key={view} testID={`${props.id}-view-${view}`} accessibilityRole="button"
+                onPress={() => { props.onOrient?.(view); close(); }}
+                style={[styles.row, { borderBottomColor: colors.line }]}>
+                <Type>{anatomicalViews[view][locale]}</Type>
+              </Pressable>)
+              : sheet === 'details' && selected ? <View style={styles.detailBody}>
               <Type tone="muted">{props.system[locale]}</Type>
               {selected.description && <Type>{selected.description[locale]}</Type>}
               {largeText && props.ready && <View style={styles.actions}>
@@ -175,6 +184,7 @@ export function AnatomyStage(props: StageProps) {
                   return <Pressable key={item.id} testID={`${props.id}-structures-${item.id}`} accessibilityRole="button"
                     accessibilityState={{ selected: active }}
                     onPress={() => {
+                      Keyboard.dismiss();
                       props.onChoose(item.id);
                       if (props.modelFailed) {
                         openSheet('details', 'structures');
@@ -193,7 +203,7 @@ export function AnatomyStage(props: StageProps) {
             </>}
           </ScrollView>
         </View>
-      </View>;
+      </KeyboardAvoidingView>;
     if (immersive) return sheetVisible ? body : null;
     return <Modal transparent visible={sheetVisible} onRequestClose={close}
       onShow={() => focusForVoiceOver(sheetHeading)} onDismiss={restoreFocus}
@@ -259,7 +269,9 @@ export function AnatomyStage(props: StageProps) {
           </View>
         </Animated.View>}
         <View style={[styles.actions, !props.compact && { backgroundColor: colors.surface, borderRadius: radius.floating }]}>
-          {props.ready && !controlsHidden && props.renderControls(fullscreen)}
+          {props.ready && !controlsHidden && props.renderControls()}
+          {props.ready && !props.compact && !controlsHidden && props.onOrient && action('cube', viewsTitle,
+            () => openSheet('views', 'views'), 'open-views', undefined, viewsButton)}
           {(props.ready || props.modelFailed) && !props.compact && props.items.length > 0 && <Pressable
             ref={structuresButton} accessibilityRole="button" testID={`${props.id}-open-structures`}
             onPress={() => { setQuery(''); openSheet('picker', 'structures'); }}

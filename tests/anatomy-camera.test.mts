@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cameraZoom, fitModel, interpolateCamera, panAndZoom, placeAnatomyLabel, projectModelPoint } from '../src/features/study/model/camera.ts';
+import { cameraZoom, fitModel, interpolateCamera, orientCamera, panAndZoom, placeAnatomyLabel, projectModelPoint } from '../src/features/study/model/camera.ts';
 
 test('camera fits a small structure independently of the full atlas and bounds manual zoom', () => {
   const full = fitModel([{ position: new Float32Array([-1, -1, -1, 1, 1, 1]) }]);
@@ -47,4 +47,18 @@ test('the projection keeps scale undistorted across viewports and the label stay
     assert.ok(label.pin[0] >= 8 && label.pin[0] <= 312);
     assert.ok(label.pin[1] >= 8 && label.pin[1] <= 592);
   }
+});
+
+test('anatomical views keep the focus and zoom and turn by the shortest angle', () => {
+  const frame = { center: [0, 0, 0], scale: 1 };
+  const from = { yaw: 4 * Math.PI + 0.1, pitch: .4, zoom: 2, frame, offset: [.1, .2] as const };
+  const next = orientCamera(from, 'left');
+  assert.ok(Math.abs(next.yaw - from.yaw) < Math.PI);
+  assert.equal(next.pitch, 0);
+  assert.equal(next.zoom, from.zoom);
+  assert.equal(next.frame, frame);
+  assert.equal(next.offset, from.offset);
+  const center = projectModelPoint([0, 0, 0], next, frame, 300, 500);
+  const projected = projectModelPoint([1, 0, 0], next, frame, 300, 500);
+  assert.ok(Math.hypot(projected[0] - center[0], projected[1] - center[1]) < 1e-9);
 });

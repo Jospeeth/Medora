@@ -1,3 +1,4 @@
+import { registeredBodyItems, registeredBodySystem } from '@/content/registered-body-catalog';
 import { router } from 'expo-router';
 import type { ElbowFrame } from '@/features/muscles/elbow-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -8,7 +9,7 @@ import { Icon, Type } from '@/shared/ui';
 import type { HeartFrame } from '@/features/cardiac/heart-flow';
 import type { TransitFrame } from '@/features/digestive/transit';
 import type { UrineFrame } from '@/features/urinary/urine-flow';
-import { cameraZoom, type CameraPose } from '../model/camera';
+import { cameraZoom, orientCamera, type CameraPose } from '../model/camera';
 import { getAnatomyCatalog, type AnatomyItem } from '@/content/anatomy-viewer-catalog';
 import { AnatomyStage, useAnatomyLabel } from '../model/anatomy-stage';
 import { useCamera } from '../model/use-camera';
@@ -22,13 +23,17 @@ const copy = {
     reset: 'Restablecer vista', loading: 'Cargando modelo del corazón', failed: 'No se pudo abrir la vista 3D. Usa la lista de estructuras o la pista de texto.', isolate: 'Aislar', all: 'Mostrar corazón completo', model: 'Modelo interactivo del corazón' }
 };
 
-export function HeartViewer({ target, compact = false, initiallyIsolated = false, complete = false, frame, breath, digestive = false, transit, urinary = false, urine, nervous = false, endocrine = false, lymphatic = false, lymphPoint, skin = false, reproductive, muscular, elbow, onSelect, fill = false, onMore, structures }: {
-  structures?: readonly AnatomyItem[]; fill?: boolean; onMore?: (id: string) => void; target?: string; onSelect?: (id?: string) => void; compact?: boolean; initiallyIsolated?: boolean; complete?: boolean; frame?: HeartFrame; breath?: number; digestive?: boolean; transit?: TransitFrame; urinary?: boolean; urine?: UrineFrame; nervous?: boolean; endocrine?: boolean; lymphatic?: boolean; skin?: boolean; reproductive?: 'female' | 'male'; muscular?: 'atlas' | 'elbow'; elbow?: ElbowFrame; lymphPoint?: [number, number, number];
+export function HeartViewer({ target, compact = false, initiallyIsolated = false, complete = false, frame, breath, digestive = false, transit, urinary = false, urine, nervous = false, endocrine = false, lymphatic = false, lymphPoint, skin = false, registeredBody = false, reproductive, muscular, elbow, onSelect, fill = false, onMore, structures }: {
+  structures?: readonly AnatomyItem[]; fill?: boolean; onMore?: (id: string) => void; target?: string; onSelect?: (id?: string) => void; compact?: boolean; initiallyIsolated?: boolean; complete?: boolean; frame?: HeartFrame; breath?: number; digestive?: boolean; transit?: TransitFrame; urinary?: boolean; urine?: UrineFrame; nervous?: boolean; endocrine?: boolean; lymphatic?: boolean; skin?: boolean; registeredBody?: boolean; reproductive?: 'female' | 'male'; muscular?: 'atlas' | 'elbow'; elbow?: ElbowFrame; lymphPoint?: [number, number, number];
 }) {
   const { preferences, dark, colors } = useStudy();
   const es = preferences.locale === 'es';
   const respiratory = breath !== undefined;
-  const labels = muscular ? { ...copy[preferences.locale],
+  const labels = registeredBody ? { ...copy[preferences.locale],
+    model: es ? 'Piel, sacro y cóccix en 3D' : '3D skin, sacrum and coccyx',
+    loading: es ? 'Cargando capas registradas' : 'Loading registered layers',
+    all: es ? 'Mostrar todas las capas' : 'Show all layers'
+  } : muscular ? { ...copy[preferences.locale],
     model: es ? 'Modelo muscular interactivo' : 'Interactive muscular model',
     loading: es ? 'Cargando sistema muscular' : 'Loading muscular model',
     all: es ? 'Mostrar todos los músculos' : 'Show all muscles'
@@ -69,13 +74,13 @@ export function HeartViewer({ target, compact = false, initiallyIsolated = false
   const active = useRef(true);
   const generation = useRef(0);
   const label = useAnatomyLabel();
-  const catalog = useMemo(() => getAnatomyCatalog({
+  const catalog = useMemo(() => registeredBody ? { system: registeredBodySystem, items: registeredBodyItems } : getAnatomyCatalog({
     complete, respiratory, digestive, urinary, nervous, endocrine, lymphatic, skin, reproductive, muscular,
-  }), [complete, respiratory, digestive, urinary, nervous, endocrine, lymphatic, skin, reproductive, muscular]);
-  const viewerId = muscular ? 'muscular' : reproductive ? 'reproductive' : skin ? 'skin' : lymphatic ? 'lymphatic'
+  }), [complete, respiratory, digestive, urinary, nervous, endocrine, lymphatic, skin, reproductive, muscular, registeredBody]);
+  const viewerId = registeredBody ? 'registered-body' : muscular ? 'muscular' : reproductive ? 'reproductive' : skin ? 'skin' : lymphatic ? 'lymphatic'
     : endocrine ? 'endocrine' : nervous ? 'nervous' : urinary ? 'urinary' : digestive ? 'digestive'
       : respiratory ? 'lungs' : 'heart';
-  const initialView = muscular === 'elbow' ? { ...initialPose, yaw: -.95 } : nervous || endocrine ? { ...initialPose, yaw: .45 } : initialPose;
+  const initialView = muscular === 'elbow' ? { ...initialPose, yaw: -.95 } : nervous || endocrine || registeredBody ? { ...initialPose, yaw: .45 } : initialPose;
   const { viewport, pose, move, stop, reportZoom, reportedZoom, panHandlers } = useCamera(initialView, render);
   const lastTap = useRef<{ x: number; y: number; at: number; id?: string } | undefined>(undefined);
   const [selection, setSelection] = useState(target);
@@ -120,7 +125,7 @@ export function HeartViewer({ target, compact = false, initiallyIsolated = false
   async function load(gl: ExpoWebGLRenderingContext) {
     const request = ++generation.current;
     try {
-      const next = await createHeartScene(gl, complete, respiratory, digestive, urinary, nervous, endocrine, lymphatic, skin, reproductive, muscular);
+      const next = await createHeartScene(gl, complete, respiratory, digestive, urinary, nervous, endocrine, lymphatic, skin, reproductive, muscular, registeredBody);
       if (!active.current || generation.current !== request) { next.dispose(); return; }
       scene.current?.dispose();
       scene.current = next;
@@ -219,6 +224,7 @@ export function HeartViewer({ target, compact = false, initiallyIsolated = false
   return <View style={[styles.plate, fill && { flex: 1 }, { backgroundColor: colors.surface, borderColor: colors.line }]}>
     <AnatomyStage onLearn={complete ? () => router.push({ pathname: '/session', params: { lesson: 'heart-orientation' } }) : undefined} fill={fill} onMore={onMore} id={viewerId} compact={compact} ready={status === 'ready'} modelFailed={status === 'failed'} label={label}
       selected={selected} system={catalog.system} items={items} isolated={isolated}
+      onOrient={nervous || muscular === 'atlas' ? (view => { remember(); move(orientCamera(pose.current, view)); }) : undefined}
       onChoose={choose} onIsolate={isolate} onModeChange={switchSurface} onLayout={(width, height) => {
         viewport.current = { width: Math.max(1, width), height: Math.max(1, height) };
         render();
@@ -232,8 +238,8 @@ export function HeartViewer({ target, compact = false, initiallyIsolated = false
           <Type variant="small">{status === 'loading' ? labels.loading : labels.failed}</Type>
         </View>}
       </View>}
-      renderControls={fullscreen => <>
-        {controls.map(([icon, label, run], index) => (!fullscreen || index >= 2) && <Pressable key={icon}
+      renderControls={() => <>
+        {controls.map(([icon, label, run]) => <Pressable key={icon}
           accessibilityRole="button" accessibilityLabel={label} testID={`heart-${icon}`}
           style={styles.control} onPress={() => { stop(); run(); render(); reportZoom(); }}>
           <Icon name={icon} color={colors.primary} />

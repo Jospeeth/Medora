@@ -24,3 +24,9 @@ Medora es una app educativa de medicina para iOS con React Native, Expo Router, 
 | Estado y prioridades | [Visión](PRODUCT_VISION.md), [roadmap](ROADMAP.md), [matriz](FEATURE_MATRIX.md), [próxima tarea](NEXT_TASK.md) |
 | Fuentes, APIs y activos | [Candidatos y APIs](docs/MEDICAL_SOURCES.md), [procedencia y atribución](ASSET_LICENSES.md) |
 | Autoría, ingesta, derechos y publicación | [Esquema](docs/CONTENT_SCHEMA.md), [flujo de validación](docs/MEDICAL_VALIDATION.md), [revisiones por contenido](MEDICAL_CONTENT_VALIDATION.md) |
+
+## Activación de Token Guardian
+
+- Activa automáticamente `$token-guardian` al iniciar tareas de implementación, depuración, refactorización, pruebas, exploración del repositorio o traspaso de sesión. Carga `~/.agents/skills/token-guardian/SKILL.md`.
+- Usa `BALANCED` por defecto, `AGGRESSIVE` para correcciones localizadas y `ULTRA` para cambios pequeños y triviales. Para cambios de alto riesgo, usa `BALANCED` con verificación ampliada y consulta `references/ios-safety.md` de la skill.
+- Mantén las verificaciones de seguridad y privacidad, arquitectura, integridad de datos y precisión del contenido médico educativo en todos los modos. Aplica las directrices existentes y amplía la revisión cuando el riesgo lo requiera.

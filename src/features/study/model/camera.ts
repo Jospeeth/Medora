@@ -2,6 +2,20 @@ export type Point = readonly [number, number];
 export type CameraFrame = { center: readonly number[]; scale: number };
 export type CameraPose = { yaw: number; pitch: number; zoom: number; offset?: Point; frame?: CameraFrame };
 
+export const anatomicalViews = {
+  anterior: { en: 'Anterior', es: 'Anterior', yaw: 0 },
+  posterior: { en: 'Posterior', es: 'Posterior', yaw: Math.PI },
+  left: { en: 'Left lateral', es: 'Lateral izquierda', yaw: -Math.PI / 2 },
+  right: { en: 'Right lateral', es: 'Lateral derecha', yaw: Math.PI / 2 },
+} as const;
+
+export type AnatomicalView = keyof typeof anatomicalViews;
+
+export function orientCamera(pose: CameraPose, view: AnatomicalView): CameraPose {
+  const delta = anatomicalViews[view].yaw - pose.yaw;
+  return { ...pose, yaw: pose.yaw + Math.atan2(Math.sin(delta), Math.cos(delta)), pitch: 0 };
+}
+
 export function fitModel(parts: readonly { position: Float32Array }[], coverage = 1.65): CameraFrame {
   const low = [Infinity, Infinity, Infinity];
   const high = [-Infinity, -Infinity, -Infinity];

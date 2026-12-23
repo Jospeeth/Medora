@@ -7,12 +7,38 @@ export function pickingColor(index: number): [number, number, number] {
   return [(id & 255) / 255, ((id >> 8) & 255) / 255, ((id >> 16) & 255) / 255];
 }
 
-// Shift the drawing viewport so the touched pixel lands in a single-sample 1×1 buffer.
+const pickRadius = 2;
+const pickSize = pickRadius * 2 + 1;
+
+export function nearestPick(pixels: Uint8Array, size: number) {
+  const center = Math.floor(size / 2);
+  let bestDistance = center * center + 1;
+  let bestId = -1;
+  let ambiguous = false;
+  for (let row = 0; row < size; row++) {
+    for (let column = 0; column < size; column++) {
+      const offset = (row * size + column) * 4;
+      const id = pixels[offset] | pixels[offset + 1] << 8 | pixels[offset + 2] << 16;
+      if (!id) continue;
+      const distance = (row - center) ** 2 + (column - center) ** 2;
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        bestId = id - 1;
+        ambiguous = false;
+      } else if (distance === bestDistance && bestId !== id - 1) {
+        ambiguous = true;
+      }
+    }
+  }
+  return ambiguous ? -1 : bestId;
+}
+
+// Shift the viewport so the touched pixel lands at the center of a small non-MSAA buffer.
 export function createModelPicker(gl: ExpoWebGLRenderingContext) {
   const framebuffer = gl.createFramebuffer();
   const color = gl.createTexture();
   const depth = gl.createRenderbuffer();
-  const pixel = new Uint8Array(4);
+  const pixel = new Uint8Array(pickSize * pickSize * 4);
   if (!framebuffer || !color || !depth) {
     gl.deleteFramebuffer(framebuffer);
     gl.deleteTexture(color);
@@ -23,10 +49,10 @@ export function createModelPicker(gl: ExpoWebGLRenderingContext) {
   gl.bindTexture(gl.TEXTURE_2D, color);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, pickSize, pickSize, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, color, 0);
   gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
-  gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, 1, 1);
+  gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, pickSize, pickSize);
   gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
   const ready = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -43,16 +69,16 @@ export function createModelPicker(gl: ExpoWebGLRenderingContext) {
     begin([x, y]: ModelTap) {
       const width = gl.drawingBufferWidth, height = gl.drawingBufferHeight;
       gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
-      gl.viewport(-Math.min(width - 1, Math.floor(x * width)),
-        -Math.min(height - 1, Math.floor((1 - y) * height)), width, height);
+      gl.viewport(pickRadius - Math.min(width - 1, Math.floor(x * width)),
+        pickRadius - (height - 1 - Math.min(height - 1, Math.floor(y * height))), width, height);
       gl.disable(gl.BLEND);
       gl.disable(gl.DITHER);
     },
     finish() {
-      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      gl.readPixels(0, 0, pickSize, pickSize, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.enable(gl.DITHER);
-      return (pixel[0] | pixel[1] << 8 | pixel[2] << 16) - 1;
+      return nearestPick(pixel, pickSize);
     },
     dispose,
   };

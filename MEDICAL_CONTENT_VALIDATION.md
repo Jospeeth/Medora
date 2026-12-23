@@ -170,3 +170,7 @@ Quince preguntas bilingües distribuidas entre los sistemas esquelético y artic
 ## Fichas funcionales del visor 3D · PENDING_MEDICAL_REVIEW
 
 Se completaron las descripciones bilingües del catálogo. Las fichas conservan los identificadores de las estructuras y enlazan la sección de referencia correspondiente. Queda pendiente la revisión médica humana. [Anatomía cardíaca](https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy) · [Sistema nervioso central](https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system) · [Cráneo](https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull) · [Musculatura de las extremidades superiores](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs)
+
+## Capas corporales HRA · PENDING_MEDICAL_REVIEW
+
+Vista de QA con piel, sacro y cóccix del mismo Visible Human Male en sus coordenadas originales. Las intersecciones y la envolvente se comprobaron en el GLB empaquetado. Queda pendiente la revisión anatómica humana y la aprobación editorial. El recurso figura en [atribuciones](ASSET_LICENSES.md#capas-corporales-registradas--report-qa) y [verificación geométrica](docs/MEDICAL_SOURCES.md#conjunto-alternativo-del-mismo-sujeto).

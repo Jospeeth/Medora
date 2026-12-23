@@ -1,3 +1,4 @@
+import { registeredBodySource } from '@/content/registered-body-catalog';
 import { useAtlasTarget } from '@/features/anatomy/use-atlas-target';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -20,7 +21,9 @@ export function SkinScreen() {
   const locale = preferences.locale;
   const es = locale === 'es';
   const [selected, setSelected] = useState<(typeof skinStructures)[number]['id']>(skinStructures.find(item => item.id === initialTarget)?.id ?? 'epidermis');
-  const [simulation, setSimulation] = useState(initialMode === 'simulation');
+  const [mode, setMode] = useState<'anatomy' | 'simulation' | 'registered'>(initialMode === 'simulation' ? 'simulation' : 'anatomy');
+  const simulation = mode === 'simulation';
+  const registered = mode === 'registered';
   const [condition, setCondition] = useState<ThermalCondition>('neutral');
   const [humid, setHumid] = useState(false);
   const response = skinResponse(condition, humid);
@@ -32,14 +35,19 @@ export function SkinScreen() {
 
   if (!__DEV__) return <Redirect href="/" />;
   return <Page fixed={!simulation} footer={<Button secondary label={t.back} onPress={() => router.back()} />}>
-    <Header title={es ? 'Piel en 3D' : '3D skin'} subtitle={es ? 'Corte didáctico sin escala' : 'Teaching cutaway, not to scale'} />
+    <Header title={es ? 'Piel en 3D' : '3D skin'} subtitle={registered ? (es ? 'Piel, sacro y cóccix del mismo sujeto' : 'Skin, sacrum and coccyx from one subject')
+      : (es ? 'Corte didáctico sin escala' : 'Teaching cutaway, not to scale')} />
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-      <Button label={es ? 'Anatomía' : 'Anatomy'} secondary={simulation} onPress={() => setSimulation(false)} />
+      <Button label={es ? 'Anatomía' : 'Anatomy'} secondary={mode !== 'anatomy'} onPress={() => setMode('anatomy')} />
       <Button label={es ? 'Termorregulación' : 'Thermoregulation'} secondary={!simulation}
-        testID="skin-simulation" onPress={() => setSimulation(true)} />
+        testID="skin-simulation" onPress={() => setMode('simulation')} />
+      {__DEV__ && process.env.EXPO_PUBLIC_MEDORA_REPORT_QA === '1' && <Button
+        label={es ? 'Capas corporales · QA' : 'Body layers · QA'} secondary={!registered}
+        testID="skin-body-layers" onPress={() => setMode('registered')} />}
     </View>
-    <HeartViewer fill={!simulation} onSelect={simulation ? undefined : id => { const item = skinStructures.find(structure => structure.id === id); if (item) setSelected(item.id); }} key={simulation ? 'simulation' : 'anatomy'} skin target={simulation
-      ? condition === 'heat' ? 'eccrine' : 'vessels' : selected} />
+    {registered ? <><HeartViewer key="registered" fill registeredBody />
+      <Type variant="small" tone="muted">{registeredBodySource}</Type></> : <HeartViewer fill={!simulation} onSelect={simulation ? undefined : id => { const item = skinStructures.find(structure => structure.id === id); if (item) setSelected(item.id); }} key={simulation ? 'simulation' : 'anatomy'} skin target={simulation
+      ? condition === 'heat' ? 'eccrine' : 'vessels' : selected} />}
     {simulation ? <Card>
       <Type variant="heading">{es ? 'Respuesta térmica' : 'Thermal response'}</Type>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>

@@ -522,3 +522,41 @@ Los componentes comunes usan los tokens de tema existentes, con tipografía del 
 - En una copia temporal del paquete de simulador se sustituyó el GLB de piel por bytes inválidos. Se comprobó el mensaje de error y se abrió la ficha de la dermis con su descripción y referencia. Los controles de cámara permanecieron ocultos mientras la escena estaba indisponible.
 - Se comprobó Explorar en inglés con apariencia del sistema y se repitió en español con apariencia oscura. En español se abrió el atlas muscular y la búsqueda de termorregulación cutánea llevó a los controles de respuesta térmica.
 - Quedan pendientes la revisión médica y editorial del inventario, la aceptación completa con VoiceOver y texto ampliado y el perfil comparable de rendimiento por escena. Esta comprobación se limitó a simuladores.
+
+## Report QA · continuidad del visor y del progreso
+
+- Se regeneró el paquete JavaScript de desarrollo y se instaló únicamente en el simulador Medora Report QA sobre la base nativa de simulador ya compilada. Explorar mostró los once módulos. En español, el módulo Piel abrió el corte esquemático, seleccionó Dermis en Estructuras y conservó su etiqueta y ficha al entrar en pantalla completa.
+- Tras la migración a SQLite 5, `PRAGMA integrity_check` devolvió `ok` y el volcado preexistente coincidió al excluir la tabla nueva y vacía de historial de búsqueda. Pasaron TypeScript y las 103 pruebas. La capa corporal candidata sigue fuera del paquete por el [cruce confirmado en los cortes del cóccix](docs/MEDICAL_SOURCES.md#cortes-locales-de-órbitas-y-cóccix).
+
+## Capas corporales registradas · Medora Report QA
+
+- `python3 scripts/check-registered-body-layers.py assets/registered-body-layers.glb` confirmó que las tres mallas son cerradas por incidencia de aristas, que ninguna caja de triángulo de piel se solapa con las de los huesos y que todos los vértices del sacro y cóccix quedan dentro de las envolventes frontal y lateral. Las cajas de ambos huesos tampoco se solapan.
+- Compiló Xcode para iOS Simulator. Se comprobó que el paquete Release excluye el GLB. El paquete de desarrollo se generó con `EXPO_PUBLIC_MEDORA_REPORT_QA=1` y se instaló sobre el simulador Medora Report QA.
+- En español y tema oscuro, Piel en 3D → Capas corporales · QA mostró la piel translúcida con el sacro y el cóccix. Se verificaron selección en Estructuras, enfoque, etiqueta, información contextual, aislamiento y pantalla completa para ambos huesos. Termorregulación se abrió desde el mismo módulo y SQLite devolvió `ok` con el volcado idéntico. Pasaron TypeScript y las 103 pruebas.
+- Pendientes la revisión anatómica humana, la aceptación completa con VoiceOver, tamaños ampliados y las mediciones de rendimiento. La prueba no incluyó superposición con el esqueleto de otro sujeto.
+
+## Auditoría de superposición global del atlas
+
+- `scripts/audit-body-overlay.py` evaluó los 206 huesos con ajustes rígido y uniforme, referencias reservadas y búsqueda de contactos de triángulos. Se comprobó que el algoritmo recupera una rotación, traslación y escala conocidas en un caso sintético. Ambos ajustes anatómicos fallaron las comprobaciones de alineación y cruce. La superposición no se instaló en Report QA. Pasaron TypeScript y las 103 pruebas. [Resultados geométricos](docs/MEDICAL_SOURCES.md#registro-global-sobre-el-atlas-de-206-huesos)
+
+## Consolidación de anatomía · Visor y recuperación
+
+- TypeScript, 103 pruebas y Xcode Release para simulador pasaron. El paquete Release excluyó los GLB de piel de desarrollo, atlas muscular y capas de Report QA. Se generó un paquete local de desarrollo para probar los visores en Medora Report QA.
+- Se abrieron las once rutas anatómicas y se verificó que las once cargaron su visor y ofrecieron pantalla completa. En español se activaron ambos botones de giro en pantalla completa en Esqueleto y Digestivo. Al volver se mantuvo el acceso a los controles normales.
+- Una copia temporal con `skeleton-atlas.glb` dañado mostró el error y Reintentar. El selector compartido permitió escribir «esternón» y tocar el resultado con el teclado abierto. Se abrió la ficha con su referencia. Se restauró el paquete válido y SQLite devolvió `ok` con el volcado idéntico.
+- La prueba de teclado y controles usó el árbol de accesibilidad del simulador. Quedan pendientes la aceptación manual completa con VoiceOver, texto ampliado y Reduce Motion, además de iPad y perfilado por escena.
+
+## Vistas anatómicas y precisión de selección · Report QA
+
+- Pasaron TypeScript, 105 pruebas y la compilación iOS para simulador. Las pruebas añadidas cubren el píxel exacto, la tolerancia cuando se toca el fondo, el rechazo de empates, y el giro por el camino angular más corto sin perder enfoque ni zoom.
+- En Esqueleto, Nervioso y Muscular se abrieron las vistas anterior, posterior y ambas laterales en pantalla completa. Se conservó el zoom del 122 % al cambiar a posterior. Se verificó la vista anterior del historial, la salida de pantalla completa y la huella idéntica de SQLite.
+- La selección directa sobre la malla abrió la etiqueta y la ficha contextual en los tres visores en pantalla completa. Se verificaron el esternón, el hemisferio cerebral izquierdo y el pectoral mayor. Para Nervioso y Muscular se relanzó la app antes de abrir cada atlas.
+- Se registraron tres giros horizontales de aproximadamente 2,10 s por modelo en pantalla completa, sin selección activa. Una sonda temporal midió las llamadas a dibujo del visor, el intervalo entre ellas y el tiempo síncrono de envío desde JavaScript. La compilación normal se reinstaló al terminar.
+
+| Escena | FPS de envío por giro | P95 del intervalo por giro | P95 del envío síncrono JS |
+|---|---|---|---|
+| Esqueleto | 58,59 / 59,53 / 60,00 | 16,91 / 16,75 / 16,79 ms | 0,01–0,02 ms |
+| Nervioso | 59,52 / 60,00 / 51,43 | 16,70 / 16,79 / 33,49 ms | 0,04 ms |
+| Muscular | 60,00 / 60,00 / 60,00 | 16,79 / 16,85 / 16,79 ms | 0,05 ms |
+
+La cadencia medida es de envío a Expo GL en simulador. Quedan pendientes la presentación real de GPU, memoria, latencia táctil extremo a extremo y las comprobaciones manuales de VoiceOver y Reduce Motion. [Expo GLView SDK 58](https://docs.expo.dev/versions/v58.0.0/sdk/gl-view/)

@@ -53,3 +53,28 @@ Se mantienen los hitos anteriores y las restricciones editoriales de cada visor.
 | 18 | Aceptación | Pendiente de validación. Revisión anatómica humana, derechos comerciales por activo, validación editorial, pruebas funcionales, accesibilidad, offline y rendimiento por estructura y sistema. |
 
 El inventario seleccionable por ID se deriva de [los catálogos del visor](src/content/anatomy-viewer-catalog.ts) y del [inventario esquelético](src/content/skeleton-atlas.json). Las anotaciones conservan la procedencia de cada activo y su situación editorial en [licencias](ASSET_LICENSES.md) y [validación médica](MEDICAL_CONTENT_VALIDATION.md).
+
+## Consolidación de anatomía
+
+La etapa prioriza anatomía y su integración educativa. La aceptación de las lecciones y del visor existentes forma parte de esta etapa. El desarrollo de otras áreas médicas se retoma después de aceptar el alcance anatómico.
+
+1. **Consolidación.** Completar el inventario y la auditoría por sistema, registrar procedencia, pruebas y exposición Development/Release. Mantener las restricciones editoriales.
+2. **Visor compartido.** Validar primero las alternativas a gestos, la recuperación de errores y la selección. Después incorporar vistas anatómicas y navegación de cámara progresiva con comprobación en Report QA.
+3. **Cobertura y estudio.** Completar por región las estructuras descritas en el inventario. Vincular cada lote con fichas, una actividad de identificación y repaso usando los contratos existentes. Aceptar el piloto anatómico antes de extenderlo.
+4. **Superposición y simulación.** Limitar el piloto a escenas registradas. Activar capas, opacidad y cortes cuando una escena cumpla continuidad y ausencia de cruces. Verificar los controles y el alcance didáctico de cada simulación.
+5. **Optimización y aceptación.** Medir carga, memoria, latencia y cadencia de las escenas densas. Incorporar cambios de geometría solo si una medición muestra el cuello de botella. Comprobar ES/EN, claro/oscuro, VoiceOver, Dynamic Type, Reduce Motion y offline. Evaluar iPad antes de habilitarlo. Cerrar revisión médica y editorial antes de publicación.
+
+La progresión se registra mediante el inventario de estructuras, activos y pruebas. Guardado de vistas, colecciones y enlaces académicos quedan para después de validar el flujo principal. [Inventario](FEATURE_MATRIX.md#auditoría-técnica-de-los-activos-anatómicos)
+
+## Evolución de la plataforma de aprendizaje
+
+La superposición corporal completa queda bloqueada por la cobertura y el registro de los activos. La siguiente entrega ejecutable es la aceptación del piloto de aprendizaje existente en Report QA. Después, validar el visor compartido y diseñar el piloto de dominio por objetivos. Las demás entregas se activan al verificar sus dependencias. Los once módulos y su disponibilidad por compilación se controlan en la [matriz](FEATURE_MATRIX.md#inventario-anatómico-y-control-de-regresiones).
+
+| Entrega | Base reutilizable | Condición para avanzar |
+|---|---|---|
+| Capa tegumentaria y atlas superpuesto | Catálogo de 206 huesos, procedencia por GLB, decodificador local y selector del visor | Vista de tres superficies del mismo sujeto disponible en Report QA. Para reabrir la superposición completa, exigir máscaras con procedencia común y cobertura de cabeza y extremidades, referencias de control independientes, continuidad entre regiones y comprobación de cruces antes de instalar. [Evidencia del bloqueo](docs/MEDICAL_SOURCES.md#máscaras-adicionales-y-control-independiente-de-continuidad) |
+| Visor compartido y consolidación de los once sistemas | `AnatomyStage`, cámara e identificación de estructuras por ID | Aceptar pantalla completa, giro y zoom con alternativas a gestos, enfoque, selección táctil, etiquetas, fichas y aislamiento en ES/EN con VoiceOver, texto ampliado y temas claro y oscuro. Incorporar opacidad por capa junto con una escena registrada y medir memoria, carga y P95 antes de ampliar el alcance. [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/accessibility) |
+| Dominio por objetivos y repaso personalizado | Motor de aprendizaje, intentos de evaluación, checkpoints versionados y FSRS | Probar un objetivo con evidencia de aprendizaje y una dificultad adaptativa explicable. Verificar reanudación offline, datos históricos y repetición después de errores. |
+| Laboratorios con el motor común | Moldes de actividad del motor, Molecular Lab, visualización y cola de repaso | Empezar con un piloto de Histology Lab y repasar su aceptación antes de extender a Cell Lab, Embryology Lab y Pathology Lab. Evaluar Genetics Lab, Radiology Lab, Pharmacology Lab y Microbiology Lab según procedencia de activos y necesidades del visor. Cada piloto requiere un objetivo, una actividad, evaluación y revisión médica y de derechos por activo. |
+| Pacientes virtuales y fisiología conectada | Clinical Lab, evidencia por ID y simuladores cardíaco, respiratorio y demás motores locales | Extender un caso ficticio con decisiones que cambien hallazgos y consecuencias revisables. Probar una conexión fisiológica con unidades, límites y sincronización comunes, y comprobar la reanudación con los contratos existentes. |
+| Tutor contextual | Tutor local de errores, contenido versionado y registro de validación | Validar recuperación restringida a contenido aprobado, citas por versión y una respuesta explícita cuando falta evidencia. El flujo actual de repaso debe seguir disponible offline. Requiere aprobación editorial y de cualquier servicio nuevo antes de distribuir. |

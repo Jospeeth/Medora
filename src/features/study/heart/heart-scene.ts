@@ -13,11 +13,16 @@ type GL = ExpoWebGLRenderingContext;
 type RGB = [number, number, number];
 import { fitModel, projectModelPoint, type CameraPose } from '../model/camera';
 import { createModelPicker, pickingColor, type ModelTap } from '../model/picking';
-async function bundledModel(complete: boolean, respiratory: boolean, digestive: boolean, urinary: boolean, nervous: boolean, endocrine: boolean, lymphatic: boolean, skin: boolean, reproductive?: 'female' | 'male', muscular?: 'atlas' | 'elbow') {
+async function bundledModel(complete: boolean, respiratory: boolean, digestive: boolean, urinary: boolean, nervous: boolean, endocrine: boolean, lymphatic: boolean, skin: boolean, reproductive?: 'female' | 'male', muscular?: 'atlas' | 'elbow', registeredBody = false) {
+  if (registeredBody && (!__DEV__ || process.env.EXPO_PUBLIC_MEDORA_REPORT_QA !== '1')) {
+    throw new Error('This anatomy model is restricted to Report QA');
+  }
   if (!__DEV__ && (muscular || reproductive || skin || lymphatic || endocrine)) {
     throw new Error('This anatomy model is restricted to development builds');
   }
-  const asset = Asset.fromModule(__DEV__ && muscular === 'atlas' ? require('../../../../assets/muscular-atlas.glb')
+  const asset = Asset.fromModule(__DEV__ && process.env.EXPO_PUBLIC_MEDORA_REPORT_QA === '1' && registeredBody
+    ? require('../../../../assets/registered-body-layers.glb')
+    : __DEV__ && muscular === 'atlas' ? require('../../../../assets/muscular-atlas.glb')
     : __DEV__ && muscular === 'elbow' ? require('../../../../assets/muscular-elbow.glb')
     : __DEV__ && reproductive === 'female' ? require('../../../../assets/reproductive-female.glb')
     : __DEV__ && reproductive === 'male' ? require('../../../../assets/reproductive-male.glb')
@@ -148,8 +153,8 @@ const skinColors: Record<string, RGB> = {
   follicle: [.20, .10, .08], sebaceous: [.72, .47, .17], eccrine: [.18, .43, .62], vessels: [.7, .12, .17]
 };
 
-export async function createHeartScene(gl: GL, complete = false, respiratory = false, digestive = false, urinary = false, nervous = false, endocrine = false, lymphatic = false, skin = false, reproductive?: 'female' | 'male', muscular?: 'atlas' | 'elbow') {
-  const meshes = decodeModel(await bundledModel(complete, respiratory, digestive, urinary, nervous, endocrine, lymphatic, skin, reproductive, muscular));
+export async function createHeartScene(gl: GL, complete = false, respiratory = false, digestive = false, urinary = false, nervous = false, endocrine = false, lymphatic = false, skin = false, reproductive?: 'female' | 'male', muscular?: 'atlas' | 'elbow', registeredBody = false) {
+  const meshes = decodeModel(await bundledModel(complete, respiratory, digestive, urinary, nervous, endocrine, lymphatic, skin, reproductive, muscular, registeredBody));
   function fit(parts: typeof meshes) {
     const low = [Infinity, Infinity, Infinity];
     const high = [-Infinity, -Infinity, -Infinity];
@@ -161,7 +166,7 @@ export async function createHeartScene(gl: GL, complete = false, respiratory = f
       }
     }
     return { center: high.map((value, i) => (value + low[i]) / 2),
-      scale: (respiratory ? 1.49 : 1.65) / Math.max(...high.map((value, i) => value - low[i])) };
+      scale: (registeredBody ? 1.36 : respiratory ? 1.49 : 1.65) / Math.max(...high.map((value, i) => value - low[i])) };
   }
   const fullFit = fit(meshes);
   const matches = (id: string, target?: string) => id === target ||
@@ -169,7 +174,7 @@ export async function createHeartScene(gl: GL, complete = false, respiratory = f
     (target === 'aorta' && ['ascending-aorta', 'aortic-arch'].includes(id));
   const regionFits = new Map<string, ReturnType<typeof fitModel>>();
   function framing(target?: string) {
-    if (!target) return fullFit;
+    if (!target || (registeredBody && target === 'body-skin')) return fullFit;
     const cached = regionFits.get(target);
     if (cached) return cached;
     const parts = meshes.filter(mesh => matches(mesh.id, target));
@@ -197,7 +202,7 @@ export async function createHeartScene(gl: GL, complete = false, respiratory = f
 
   const { vertices, triangles, ranges } = uploadMeshBuffers(gl, meshes);
   const geometry = meshes.map((mesh, index) => ({
-    id: mesh.id, color: muscular ? (['scapula','humerus','radius','ulna'].includes(mesh.id)
+    id: mesh.id, color: registeredBody && mesh.id === 'body-skin' ? [.20, .54, .59] as RGB : muscular ? (['scapula','humerus','radius','ulna'].includes(mesh.id)
       ? [.74, .62, .47] as RGB : [.59, .25, .25] as RGB) : reproductive ? (mesh.id.includes('ovary') || mesh.id === 'testes' ? [.67, .43, .32] as RGB : [.64, .27, .37] as RGB)
       : skin ? (skinColors[mesh.id] ?? [.45, .24, .21]) : lymphatic ? (mesh.id === 'venous-angle' ? [.21, .38, .67] as RGB : [.26, .58, .42] as RGB)
       : endocrine ? (mesh.id === 'thyroid' ? [.62, .24, .31] as RGB
@@ -291,7 +296,11 @@ export async function createHeartScene(gl: GL, complete = false, respiratory = f
         mesh.firstIndex * Uint32Array.BYTES_PER_ELEMENT);
     }
     if (tap && picker) {
-      active.forEach(drawMesh);
+      if (registeredBody) {
+        active.forEach((mesh, index) => { if (mesh.id === 'body-skin') drawMesh(mesh, index); });
+        gl.clear(gl.DEPTH_BUFFER_BIT);
+        active.forEach((mesh, index) => { if (mesh.id !== 'body-skin') drawMesh(mesh, index); });
+      } else active.forEach(drawMesh);
       const mesh = active[picker.finish()];
       if (mesh && (mesh.id === 'ascending-aorta' || mesh.id === 'aortic-arch')) return 'aorta';
       return mesh?.valve ?? mesh?.id;
@@ -375,6 +384,15 @@ export async function createHeartScene(gl: GL, complete = false, respiratory = f
         }
         gl.enable(gl.DEPTH_TEST);
       }
+      gl.disable(gl.BLEND);
+    } else if (registeredBody && !isolated) {
+      gl.uniform1f(uOpacity, 1);
+      active.filter(mesh => mesh.id !== 'body-skin').forEach(drawMesh);
+      gl.enable(gl.BLEND);
+      gl.depthMask(false);
+      gl.uniform1f(uOpacity, .18);
+      active.filter(mesh => mesh.id === 'body-skin').forEach(drawMesh);
+      gl.depthMask(true);
       gl.disable(gl.BLEND);
     } else {
       gl.uniform1f(uOpacity, 1);

@@ -7,7 +7,7 @@ import { skeletalItems as bones } from '@/content/skeleton-function-notes';
 import { useStudy } from '@/core/study-store';
 import { Button, Card, Header, Icon, Page, Row, Type } from '@/shared/ui';
 import { kneeBones, maxKneeFlexion, type AtlasPose } from './atlas-motion';
-import { cameraZoom, type CameraPose } from '@/features/study/model/camera';
+import { cameraZoom, orientCamera, type CameraPose } from '@/features/study/model/camera';
 import { AnatomyStage, useAnatomyLabel } from '@/features/study/model/anatomy-stage';
 import { useCamera } from '@/features/study/model/use-camera';
 import { createAtlasScene, type AtlasView } from './atlas-scene';
@@ -198,10 +198,11 @@ export function AtlasScreen() {
       </Pressable>)}
     </ScrollView>}
     <View style={{ flex: knee ? undefined : 1, borderWidth: 1, borderColor: colors.line, borderRadius: 22, overflow: 'hidden', backgroundColor: colors.surface }}>
-      <AnatomyStage onLearn={() => router.push({ pathname: '/session', params: { lesson: 'skeletal-orientation' } })} fill={!knee} id="skeleton" ready={status === 'ready'} selected={selected} label={label}
+      <AnatomyStage onLearn={() => router.push({ pathname: '/session', params: { lesson: 'skeletal-orientation' } })} fill={!knee} id="skeleton" ready={status === 'ready'} modelFailed={status === 'failed'} selected={selected} label={label}
         system={{ en: 'Skeletal system', es: 'Sistema esquelético' }}
         items={(knee ? bones.filter(bone => kneeSet.has(bone.id)) : regionBones)
           .map(bone => ({ ...bone, group: regions[bone.region as Region] }))}
+        onOrient={view => { remember(); move(orientCamera(pose.current, view)); }}
         isolated={isolated} onIsolate={isolate} onModeChange={switchSurface} onChoose={choose}
         onLayout={(width, height) => {
           viewport.current = { width: Math.max(1, width), height: Math.max(1, height) };
@@ -227,12 +228,19 @@ export function AtlasScreen() {
             lastTap.current = { x: locationX, y: locationY, at: now, id };
             if (id) choose(id);
           }} />
-        {status === 'loading' && <View pointerEvents="none" style={{ position: 'absolute', inset: 0, alignItems: 'center', justifyContent: 'center' }}>
-          <Type>{es ? 'Cargando modelo 3D…' : 'Loading 3D model…'}</Type>
+        {status !== 'ready' && <View pointerEvents="box-none"
+          style={{ position: 'absolute', inset: 0, alignItems: 'center', justifyContent: 'center', gap: 8, padding: 16 }}>
+          {status === 'loading' ? <Type>{es ? 'Cargando modelo 3D…' : 'Loading 3D model…'}</Type> : <>
+            <Type accessibilityRole="alert">{es ? 'El modelo 3D no pudo abrirse.' : 'The 3D model could not open.'}</Type>
+            <Button label={t.retry} testID="skeleton-retry" onPress={() => {
+              setStatus('loading');
+              setAttempt(value => value + 1);
+            }} />
+          </>}
         </View>}
       </View>}
-      renderControls={fullscreen => <>
-        {controls.map(([icon, title, run], index) => (!fullscreen || index >= 2) && <Pressable key={icon} accessibilityRole="button" accessibilityLabel={title}
+      renderControls={() => <>
+        {controls.map(([icon, title, run]) => <Pressable key={icon} accessibilityRole="button" accessibilityLabel={title}
           onPress={() => { stop(); run(); render(); reportZoom(); }} testID={`skeleton-${icon}`}
           style={{ minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' }}>
           <Icon name={icon} color={colors.primary} />
@@ -251,10 +259,6 @@ export function AtlasScreen() {
         </Pressable>}
       </>} />
     </View>
-    {status === 'failed' && <Card>
-      <Type>{es ? 'El modelo 3D no pudo abrirse.' : 'The 3D model could not open.'}</Type>
-      <Button label={t.retry} onPress={() => { setStatus('loading'); setAttempt(value => value + 1); }} />
-    </Card>}
     {knee && <Card>
       <Type variant="heading" accessibilityLiveRegion={playing ? 'none' : 'polite'} testID="knee-angle">
         {es ? 'Flexión' : 'Flexion'} · {angle}°
